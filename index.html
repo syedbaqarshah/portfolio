@@ -3,574 +3,540 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Baqar Shah – E-Commerce Operations & MarTech Specialist</title>
-  <meta name="description" content="Portfolio of Baqar Shah: E-Commerce Operations, MarTech Infrastructure, and AI Personalization Specialist based in Wildau / Berlin." />
+  <title>Baqar Shah | E-Commerce Operations & Performance Marketing Specialist</title>
+  <meta name="description" content="E-Commerce and Performance Marketing professional in Wildau, Germany. M.A. candidate at TH Wildau. $5.3M+ multi-channel GMV, $380K+ paid media managed, +25% conversion improvement." />
+  <meta name="author" content="Syed Muhammad Baqar Ali Shah" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f0f0f" />
+  <link rel="canonical" href="https://syedbaqarshah.github.io/portfolio/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Baqar Shah | E-Commerce Operations & Performance Marketing Specialist" />
+  <meta property="og:description" content="Marketplace growth, paid media, and data-driven e-commerce. M.A. candidate, TH Wildau, Germany." />
+  <meta property="og:url" content="https://syedbaqarshah.github.io/portfolio/" />
+  <meta property="og:image" content="https://syedbaqarshah.github.io/portfolio/headshot.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Tailwind CSS & Lucide Icons -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Syed Muhammad Baqar Ali Shah",
+    "alternateName": "Baqar Shah",
+    "jobTitle": "E-Commerce Operations & Performance Marketing Specialist",
+    "url": "https://syedbaqarshah.github.io/portfolio/",
+    "image": "https://syedbaqarshah.github.io/portfolio/headshot.jpg",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "TH Wildau" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Wildau", "addressCountry": "DE" },
+    "knowsAbout": ["E-Commerce Operations","Performance Marketing","Amazon PPC","Meta Ads","Marketplace Management","Conversion Rate Optimization","Marketing Analytics","AI Personalization"],
+    "sameAs": ["https://www.linkedin.com/in/syedbaqar/"]
+  }
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- D3.js for Mind Map -->
-  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.469.0"></script>
+  <script defer src="https://d3js.org/d3.v7.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 
-  <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Space Grotesk', 'sans-serif'],
-            serif: ['Lora', 'serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-            hand: ['Caveat', 'cursive'],
-          },
-          colors: {
-            brand: { 300: '#fdba74', 400: '#fb923c', 500: '#f97316', 900: '#7c2d12', 950: '#431407' },
-            surface: { 900: '#171717', 950: '#0a0a0a' }
-          }
-        }
-      }
+      theme: { extend: {
+        fontFamily: { sans: ['Space Grotesk','sans-serif'], serif: ['Lora','serif'], mono: ['JetBrains Mono','monospace'], hand: ['Caveat','cursive'] },
+        colors: { brand: { 300:'#fdba74', 400:'#fb923c', 500:'#f97316', 900:'#7c2d12', 950:'#431407' }, surface: { 900:'#171717', 950:'#0a0a0a' } }
+      } }
     }
   </script>
 
   <style>
     html { scroll-padding-top: 5rem; }
     body {
-      background-color: #0f0f0f; color: #f3f4f6;
-      background-image: radial-gradient(at 50% 0%, rgba(249, 115, 22, 0.05) 0px, transparent 60%), radial-gradient(at 100% 100%, rgba(251, 146, 60, 0.03) 0px, transparent 50%);
+      background-color:#0f0f0f; color:#f3f4f6;
+      background-image: radial-gradient(at 50% 0%, rgba(249,115,22,.05) 0, transparent 60%), radial-gradient(at 100% 100%, rgba(251,146,60,.03) 0, transparent 50%);
     }
-    
-    /* Interactive Canvas for Water Effect */
-    #water-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 40;
-    }
+    a:focus-visible, button:focus-visible { outline:2px solid #fb923c; outline-offset:3px; border-radius:6px; }
+    #water-canvas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:40; }
+    .glass-nav { background:rgba(15,15,15,.85); backdrop-filter:blur(16px); border-bottom:1px solid rgba(255,255,255,.05); }
 
-    .glass-nav { background: rgba(15, 15, 15, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.05); }
-    .card-spotlight { position: relative; background: rgba(23, 23, 23, 0.7); backdrop-filter: blur(12px); overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
-    .timeline-line::before { content: ''; position: absolute; top: 0; bottom: 0; left: 19px; width: 2px; background: linear-gradient(to bottom, #fb923c 0%, #334155 85%, transparent 100%); }
+    /* Cards with cursor spotlight */
+    .card-spotlight { position:relative; background:rgba(23,23,23,.7); backdrop-filter:blur(12px); overflow:hidden; border:1px solid rgba(255,255,255,.08); }
+    .card-spotlight::after { content:''; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .3s;
+      background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%), rgba(251,146,60,.13), transparent 60%); }
+    .card-spotlight:hover::after { opacity:1; }
+    .hover-elevate { transition:transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s ease, border-color .3s ease; }
+    .hover-elevate:hover { transform:translateY(-4px); box-shadow:0 12px 30px -10px rgba(249,115,22,.2); border-color:rgba(251,146,60,.4); }
 
-    /* Universal Hover Elevation */
-    .hover-elevate { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease; }
-    .hover-elevate:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 12px 30px -10px rgba(249, 115, 22, 0.15); border-color: rgba(251, 146, 60, 0.4); }
-    
-    /* D3 Mind Map SVG */
-    #d3-container svg { cursor: grab; }
-    #d3-container svg:active { cursor: grabbing; }
-    .node circle { stroke: #171717; stroke-width: 2px; transition: all 0.3s; }
-    .node circle:hover { stroke: #fb923c; stroke-width: 4px; filter: drop-shadow(0 0 12px #fb923c); }
-    .link { stroke: rgba(251, 146, 60, 0.25); stroke-width: 1.5px; }
+    .timeline-line::before { content:''; position:absolute; top:0; bottom:0; left:19px; width:2px; background:linear-gradient(to bottom,#fb923c 0%,#334155 85%,transparent 100%); }
 
-    /* Moving Mountain Icon on Scroll Line */
-    .hiker-icon {
-      position: absolute;
-      right: -14px;
-      top: 6px;
-      width: 30px;
-      height: 30px;
-      filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.8));
-      pointer-events: none;
-    }
+    /* Scroll reveal */
+    .reveal { opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s cubic-bezier(.16,1,.3,1); }
+    .reveal.in { opacity:1; transform:none; }
 
-    /* Headshot Orbital Particle System */
-    .orbit-container { position: relative; }
-    .orbit-ring {
-      position: absolute;
-      inset: -20px;
-      border-radius: 2.2rem;
-      border: 1px dashed rgba(251, 146, 60, 0.35);
-      pointer-events: none;
-      animation: rotateRing 22s linear infinite;
-    }
-    .orbit-particle {
-      position: absolute;
-      top: -6px;
-      left: 50%;
-      width: 12px;
-      height: 12px;
-      border-radius: 9999px;
-      background-color: #fb923c;
-      box-shadow: 0 0 16px #fb923c, 0 0 30px #f97316;
-      transform: translateX(-50%);
-    }
-    @keyframes rotateRing {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
+    /* Scroll rocket */
+    .scroll-rocket { position:absolute; right:-18px; top:-9px; width:36px; height:22px; filter:drop-shadow(0 2px 4px rgba(0,0,0,.8)); pointer-events:none; }
+    .flame { transform-origin:8px 12px; animation:flicker .18s ease-in-out infinite alternate; }
+    @keyframes flicker { from { transform:scaleX(.7); } to { transform:scaleX(1.25); } }
 
-    /* Flight path dashed line animation (Pakistan -> Germany) */
-    .flight-path-line { stroke-dasharray: 6 6; animation: dashMove 28s linear infinite; }
-    @keyframes dashMove { to { stroke-dashoffset: -600; } }
-    .flight-plane {
-      offset-path: path("M 780 240 L 720 190 C 600 90, 400 55, 220 85");
-      animation: planeFlyForward 12s ease-in-out infinite;
-    }
-    @keyframes planeFlyForward {
-      0% { offset-distance: 0%; transform: scale(0.85); }
-      50% { transform: scale(1.15); }
-      100% { offset-distance: 100%; transform: scale(0.85); }
+    /* Hero orbit */
+    .orbit-ring { position:absolute; inset:-20px; border-radius:2.2rem; border:1px dashed rgba(251,146,60,.35); pointer-events:none; animation:rotateRing 22s linear infinite; }
+    .orbit-particle { position:absolute; top:-6px; left:50%; width:12px; height:12px; border-radius:9999px; background:#fb923c; box-shadow:0 0 16px #fb923c,0 0 30px #f97316; transform:translateX(-50%); }
+    @keyframes rotateRing { to { transform:rotate(360deg); } }
+    #tilt { transition:transform .15s ease-out; transform-style:preserve-3d; }
+
+    /* Map */
+    #map-wrap svg { display:block; max-width:100%; }
+    .graticule { fill:none; stroke:rgba(148,163,184,.08); stroke-width:.6; }
+    .country { fill:#1c2433; stroke:#334155; stroke-width:.6; transition:fill .3s; }
+    .country.hl { fill:rgba(251,146,60,.28); stroke:#fb923c; stroke-width:1; }
+    .map-label { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:12.5px; fill:#f3f4f6; paint-order:stroke; stroke:#0f0f0f; stroke-width:4px; stroke-linejoin:round; }
+    .badge circle { fill:#fb923c; stroke:#0f0f0f; stroke-width:2; transition:all .2s; }
+    .badge text { font:700 12px 'JetBrains Mono',monospace; fill:#0a0a0a; pointer-events:none; }
+    .badge.active circle { fill:#fff7ed; stroke:#fb923c; stroke-width:3.5; }
+    .pulse-ring { transform-box:fill-box; transform-origin:center; animation:pulseRing 2s ease-out infinite; }
+    @keyframes pulseRing { from { transform:scale(.6); opacity:.9; } to { transform:scale(2.6); opacity:0; } }
+
+    /* Knowledge graph */
+    #d3-container svg { display:block; }
+    .g-link { stroke:rgba(251,146,60,.28); stroke-width:1.5px; transition:opacity .25s; }
+    .g-node { cursor:grab; transition:opacity .25s; }
+    .g-node:active { cursor:grabbing; }
+    .g-label { paint-order:stroke; stroke:#0f0f0f; stroke-width:4px; stroke-linejoin:round; font-family:'Space Grotesk',sans-serif; pointer-events:none; }
+
+    /* Gallery: colour by default on touch devices */
+    @media (hover:none) { .gal-img { filter:none !important; } }
+
+    /* Modal */
+    .modal-open { overflow:hidden; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+      .reveal { opacity:1; transform:none; }
     }
   </style>
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body class="selection:bg-brand-500/30 selection:text-white font-sans antialiased overflow-x-hidden">
 
-  <!-- AUDIO INTERACTION TOAST -->
-  <div id="audio-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] bg-surface-900 border border-brand-500/50 rounded-full px-6 py-2 shadow-[0_0_15px_rgba(251,146,60,0.3)] animate-bounce cursor-pointer flex items-center gap-3">
-    <span class="relative flex h-3 w-3">
-      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
-      <span class="relative inline-flex rounded-full h-3 w-3 bg-brand-500"></span>
-    </span>
-    <p class="text-sm font-mono text-brand-300">Click anywhere to start experience</p>
-  </div>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-brand-400 focus:text-surface-950 focus:px-4 focus:py-2 focus:rounded-lg">Skip to content</a>
 
-  <!-- WATER RIPPLE CANVAS OVERLAY -->
-  <canvas id="water-canvas"></canvas>
+  <canvas id="water-canvas" aria-hidden="true"></canvas>
 
-  <!-- SCROLL PROGRESS INDICATOR -->
-  <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-brand-500 to-amber-300 z-[60] transition-all duration-75" style="width: 0%;">
-    <svg class="hiker-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-      <path d="M2 27 L12 9 L17 17 L21 11 L30 27 Z" fill="#f97316" stroke="#7c2d12" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M12 9 L9.5 13.5 L12 12.5 L14 14 Z" fill="#fff7ed"/>
-      <path d="M21 11 V3" stroke="#fdba74" stroke-width="1.8" stroke-linecap="round"/>
-      <path d="M21 3 L27 5.5 L21 8 Z" fill="#fb923c" stroke="#7c2d12" stroke-width="1"/>
+  <!-- SCROLL PROGRESS + ROCKET -->
+  <div id="scroll-progress" class="fixed left-0 top-16 h-[3px] bg-gradient-to-r from-brand-500 to-amber-300 z-[60]" style="width:0%;" aria-hidden="true">
+    <svg class="scroll-rocket" viewBox="0 0 40 24" xmlns="http://www.w3.org/2000/svg">
+      <path class="flame" d="M0 12 L9 7.5 L9 16.5 Z" fill="#fbbf24"/>
+      <path d="M10 6 L5 1 L17 6 Z" fill="#fb923c" stroke="#7c2d12" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M10 18 L5 23 L17 18 Z" fill="#fb923c" stroke="#7c2d12" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M9 6 H26 Q38 12 26 18 H9 Z" fill="#f3f4f6" stroke="#7c2d12" stroke-width="1.2" stroke-linejoin="round"/>
+      <circle cx="22" cy="12" r="3.2" fill="#fb923c" stroke="#7c2d12" stroke-width="1"/>
     </svg>
   </div>
 
-  <!-- TOP NAVIGATION BAR -->
+  <!-- NAV -->
   <header class="fixed top-0 inset-x-0 z-50 glass-nav">
-    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      
-      <div class="flex items-center gap-3">
-        <a href="#top" class="font-bold tracking-tight text-xl text-white font-serif hover:text-brand-400 transition flex items-center gap-2">
-          Baqar Shah.
-        </a>
-      </div>
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4" aria-label="Main">
+      <a href="#top" class="font-bold tracking-tight text-xl text-white font-serif hover:text-brand-400 transition">Baqar Shah.</a>
 
-      <!-- Clean De-cluttered Nav Links -->
       <div class="hidden md:flex items-center gap-7 text-xs uppercase tracking-wider font-mono text-slate-300">
-        <a href="#about" class="hover:text-brand-400 transition" data-i18n="nav_story">Story</a>
-        <a href="#flightpath" class="hover:text-brand-400 transition" data-i18n="nav_trajectory">Trajectory</a>
-        <a href="#journey" class="hover:text-brand-400 transition" data-i18n="nav_experience">Experience</a>
-        <a href="#evidence" class="hover:text-brand-400 transition" data-i18n="nav_evidence">Evidence</a>
-        <button onclick="toggleLanguage()" class="hover:text-brand-400 transition font-bold" id="lang-btn">EN|DE</button>
+        <a href="#about" data-nav="about" class="nav-link hover:text-brand-400 transition" data-i18n="nav_story">Story</a>
+        <a href="#flightpath" data-nav="flightpath" class="nav-link hover:text-brand-400 transition" data-i18n="nav_trajectory">Trajectory</a>
+        <a href="#journey" data-nav="journey" class="nav-link hover:text-brand-400 transition" data-i18n="nav_experience">Experience</a>
+        <a href="#evidence" data-nav="evidence" class="nav-link hover:text-brand-400 transition" data-i18n="nav_evidence">Evidence</a>
+        <button onclick="toggleLanguage()" class="hover:text-brand-400 transition font-bold py-2" id="lang-btn" aria-label="Switch language">EN|DE</button>
       </div>
 
-      <!-- Action Items -->
       <div class="hidden md:flex items-center gap-3">
-        <button id="sound-btn" onclick="toggleAudio(event)" class="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-surface-900 px-3.5 py-1.5 text-xs font-mono text-slate-300 hover:border-brand-400 hover:text-brand-400 transition">
-          <i data-lucide="music" id="sound-icon" class="w-3.5 h-3.5 text-slate-400"></i>
-        </button>
-
-        <a href="cv.pdf" download="Baqar_Shah_CV.pdf" class="inline-flex items-center gap-1.5 rounded-lg bg-brand-400 px-3.5 py-1.5 font-semibold text-surface-950 hover:bg-brand-500 hover:shadow-[0_0_15px_rgba(251,146,60,0.4)] transition text-xs font-mono">
+        <a href="cv.pdf" download="Baqar_Shah_CV.pdf" class="inline-flex items-center gap-1.5 rounded-lg bg-brand-400 px-4 py-2 font-semibold text-surface-950 hover:bg-brand-500 hover:shadow-[0_0_15px_rgba(251,146,60,.4)] transition text-xs font-mono">
           <i data-lucide="download" class="w-3.5 h-3.5"></i> CV
         </a>
       </div>
 
-      <!-- Mobile Menu Trigger -->
-      <button id="menu-btn" class="md:hidden p-2 rounded-lg border border-slate-800 text-slate-300" aria-label="Toggle Menu">
+      <button id="menu-btn" class="md:hidden p-3 rounded-lg border border-slate-800 text-slate-300" aria-label="Toggle menu" aria-expanded="false">
         <i data-lucide="menu" class="w-5 h-5"></i>
       </button>
     </nav>
-
-    <!-- Mobile Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden border-b border-slate-800 bg-surface-950 px-6 py-4 space-y-3 text-sm text-slate-300 font-mono uppercase">
-      <a href="#about" class="block py-1 hover:text-brand-400">Story</a>
-      <a href="#flightpath" class="block py-1 hover:text-brand-400">Trajectory</a>
-      <a href="#journey" class="block py-1 hover:text-brand-400">Experience</a>
-      <a href="#evidence" class="block py-1 hover:text-brand-400">Evidence</a>
-      <a href="cv.pdf" download class="block py-1 text-brand-400 font-bold">Download CV (PDF)</a>
+    <div id="mobile-menu" class="hidden md:hidden border-b border-slate-800 bg-surface-950 px-6 py-4 space-y-1 text-sm text-slate-300 font-mono uppercase">
+      <a href="#about" class="block py-3 hover:text-brand-400" data-i18n="nav_story">Story</a>
+      <a href="#flightpath" class="block py-3 hover:text-brand-400" data-i18n="nav_trajectory">Trajectory</a>
+      <a href="#journey" class="block py-3 hover:text-brand-400" data-i18n="nav_experience">Experience</a>
+      <a href="#evidence" class="block py-3 hover:text-brand-400" data-i18n="nav_evidence">Evidence</a>
+      <button onclick="toggleLanguage()" class="block py-3 font-bold hover:text-brand-400">EN | DE</button>
+      <a href="cv.pdf" download class="block py-3 text-brand-400 font-bold">Download CV (PDF)</a>
     </div>
   </header>
 
-  <!-- AMBIENT STREAM -->
-  <audio id="bg-audio" loop preload="auto">
+  <!-- AUDIO (muted by default, no autoplay, loads only on click) -->
+  <audio id="bg-audio" loop preload="none">
     <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
   </audio>
+  <button id="sound-btn" onclick="toggleAudio()" class="fixed bottom-5 right-5 z-[70] w-12 h-12 rounded-full border border-slate-700 bg-surface-900/90 backdrop-blur flex items-center justify-center text-slate-300 hover:border-brand-400 hover:text-brand-400 transition shadow-lg" aria-label="Toggle background music (off)" aria-pressed="false">
+    <i data-lucide="volume-x" id="sound-icon" class="w-5 h-5"></i>
+  </button>
 
-  <!-- LIGHTBOX MODAL -->
-  <div id="lightbox-modal" class="fixed inset-0 z-[100] bg-surface-950/95 backdrop-blur-xl hidden flex items-center justify-center p-4">
-    <button onclick="closeLightbox()" class="absolute top-6 right-6 p-2 rounded-full border border-slate-700 bg-surface-900 text-slate-300 hover:text-white transition z-10"><i data-lucide="x" class="w-6 h-6"></i></button>
-    <button onclick="prevSlide()" id="lb-prev" class="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full border border-slate-700 bg-surface-900/80 text-white hover:border-brand-400 transition z-10"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
-    <div class="max-w-5xl max-h-[85vh] flex flex-col items-center">
-      <img id="lightbox-img" src="" alt="Artifact" class="max-h-[75vh] w-auto rounded-xl object-contain shadow-2xl border border-slate-800" />
-      <p id="lightbox-caption" class="mt-4 font-mono text-xs text-brand-400"></p>
+  <!-- LIGHTBOX -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[100] bg-surface-950/95 backdrop-blur-xl hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button onclick="closeLightbox()" class="absolute top-5 right-5 p-3 rounded-full border border-slate-700 bg-surface-900 text-slate-300 hover:text-white transition z-10" aria-label="Close"><i data-lucide="x" class="w-6 h-6"></i></button>
+    <button onclick="prevSlide()" id="lb-prev" class="absolute left-3 top-1/2 -translate-y-1/2 p-3 rounded-full border border-slate-700 bg-surface-900/80 text-white hover:border-brand-400 transition z-10" aria-label="Previous"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+    <div class="max-w-5xl max-h-[88vh] flex flex-col items-center">
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] max-w-full w-auto rounded-xl object-contain shadow-2xl border border-slate-800" />
+      <p id="lightbox-caption" class="mt-4 font-mono text-xs text-brand-400 text-center"></p>
     </div>
-    <button onclick="nextSlide()" id="lb-next" class="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full border border-slate-700 bg-surface-900/80 text-white hover:border-brand-400 transition z-10"><i data-lucide="chevron-right" class="w-6 h-6"></i></button>
+    <button onclick="nextSlide()" id="lb-next" class="absolute right-3 top-1/2 -translate-y-1/2 p-3 rounded-full border border-slate-700 bg-surface-900/80 text-white hover:border-brand-400 transition z-10" aria-label="Next"><i data-lucide="chevron-right" class="w-6 h-6"></i></button>
   </div>
 
-  <main id="top">
-    <!-- HERO SECTION -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-32 pb-16 md:pt-44 md:pb-20 hover-elevate">
+  <!-- CASE STUDY MODAL -->
+  <div id="case-modal" class="fixed inset-0 z-[100] bg-surface-950/95 backdrop-blur-xl hidden overflow-y-auto" role="dialog" aria-modal="true" aria-label="Case study">
+    <div class="min-h-full flex items-start sm:items-center justify-center p-4 sm:p-8">
+      <div class="relative w-full max-w-3xl card-spotlight rounded-2xl p-6 sm:p-8 border border-brand-500/30" id="case-body"></div>
+    </div>
+  </div>
+
+  <main id="main">
+    <span id="top"></span>
+    <!-- HERO -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-12 md:pt-40 md:pb-16">
       <div class="grid lg:grid-cols-12 gap-12 items-center">
-        
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-3.5 py-1 text-xs sm:text-sm font-medium text-brand-400">
-            <i data-lucide="sparkles" class="w-4 h-4"></i>
-            <span data-i18n="hero_badge">The biggest campaign I managed was starting over in Germany.</span>
-          </div>
-
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08] font-serif">
-            <span data-i18n="hero_title1">E-Commerce Operations</span> <br />
-            <span class="text-brand-400 italic" data-i18n="hero_title2">&amp; MarTech Specialist</span>
+        <div class="lg:col-span-7 space-y-5">
+          <h1 class="leading-[1.05]">
+            <span class="block text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white font-serif">Baqar Shah</span>
+            <span class="block mt-3 text-2xl sm:text-3xl lg:text-4xl font-semibold text-brand-400 italic font-serif" data-i18n="h1_role">E-Commerce Operations &amp; Performance Marketing Specialist</span>
           </h1>
+          <p class="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed" data-i18n="hero_pos">Scaling marketplaces, paid acquisition, and data-driven growth across international markets.</p>
+          <p class="text-sm font-mono text-slate-400" data-i18n="hero_degree">M.A. Candidate · European Business Management · TH Wildau, Germany</p>
 
-          <p class="text-base sm:text-lg text-slate-400 max-w-xl leading-relaxed" data-i18n="hero_desc">
-            Bridging 4+ years of hands-on marketplace scaling with European business compliance, predictive AI personalization research, and automated growth funnels.
-          </p>
-
-          <div class="grid grid-cols-4 gap-2 py-3 max-w-xl border-t border-slate-800/80 font-mono mt-6">
-            <div>
-              <p class="text-lg sm:text-xl font-bold text-brand-400">$5.3M+</p>
-              <p class="text-[10px] text-slate-500 uppercase" data-i18n="stat1">Multi-Channel GMV</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 max-w-2xl">
+            <div class="card-spotlight rounded-xl p-4">
+              <p class="text-2xl font-bold text-brand-400 font-mono count" data-to="5.3" data-dec="1" data-prefix="$" data-suffix="M+">$5.3M+</p>
+              <p class="text-[11px] text-slate-400 mt-1 leading-snug" data-i18n="m1">Multi-Channel GMV (supported)</p>
             </div>
-            <div>
-              <p class="text-lg sm:text-xl font-bold text-white">€380K+</p>
-              <p class="text-[10px] text-slate-500 uppercase" data-i18n="stat2">Managed Ad Spend</p>
+            <div class="card-spotlight rounded-xl p-4">
+              <p class="text-2xl font-bold text-white font-mono count" data-to="380" data-dec="0" data-prefix="$" data-suffix="K+">$380K+</p>
+              <p class="text-[11px] text-slate-400 mt-1 leading-snug" data-i18n="m2">Paid Media Managed</p>
             </div>
-            <div>
-              <p class="text-lg sm:text-xl font-bold text-brand-400">6,282</p>
-              <p class="text-[10px] text-slate-500 uppercase" data-i18n="stat3">Active Listings</p>
+            <div class="card-spotlight rounded-xl p-4">
+              <p class="text-2xl font-bold text-brand-400 font-mono count" data-to="25" data-dec="0" data-prefix="+" data-suffix="%">+25%</p>
+              <p class="text-[11px] text-slate-400 mt-1 leading-snug" data-i18n="m3">Conversion Rate Improvement</p>
             </div>
-            <div>
-              <p class="text-lg sm:text-xl font-bold text-white">1.00 CGPA</p>
-              <p class="text-[10px] text-brand-400 uppercase font-bold" data-i18n="stat4">MBA (Pakistan)</p>
+            <div class="card-spotlight rounded-xl p-4">
+              <p class="text-2xl font-bold text-white font-mono count" data-to="6282" data-dec="0" data-prefix="" data-suffix="">6,282</p>
+              <p class="text-[11px] text-slate-400 mt-1 leading-snug" data-i18n="m4">Active Listings</p>
             </div>
           </div>
-          <p class="text-xs text-slate-500 max-w-xl leading-relaxed mt-2" data-i18n="hero_subtext">
-            *Metrics reflect verified operational scale across independent retail catalogs. The 1.00 CGPA (Summa Cum Laude) was achieved during my MBA in Pakistan, setting the academic foundation for my ongoing M.Sc. in Germany.
-          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-3">
+            <a href="cv.pdf" download="Baqar_Shah_CV.pdf" class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-400 px-6 min-h-[48px] font-semibold text-surface-950 hover:bg-brand-500 hover:shadow-[0_0_20px_rgba(251,146,60,.45)] transition">
+              <i data-lucide="download" class="w-4 h-4"></i> <span data-i18n="cta_cv">Download CV (PDF)</span>
+            </a>
+            <a href="https://www.linkedin.com/in/syedbaqar/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-600 px-6 min-h-[48px] font-medium text-slate-100 hover:border-brand-400 hover:text-brand-400 transition">
+              <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+            </a>
+            <a href="mailto:baaqi55@gmail.com" class="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-600 px-6 min-h-[48px] font-medium text-slate-100 hover:border-brand-400 hover:text-brand-400 transition">
+              <i data-lucide="mail" class="w-4 h-4"></i> <span data-i18n="cta_contact">Contact</span>
+            </a>
+          </div>
         </div>
 
-        <!-- PROFILE FRAME WITH PARTICLE ORBIT BALL -->
-        <div class="lg:col-span-5 flex justify-center lg:justify-end">
-          <div class="orbit-container w-64 sm:w-80 aspect-[4/5] group">
-            <div class="orbit-ring">
-              <div class="orbit-particle"></div>
-            </div>
+        <div class="lg:col-span-5 flex justify-center lg:justify-end" style="perspective:900px">
+          <div id="tilt" class="relative w-64 sm:w-80 aspect-[4/5] group">
+            <div class="orbit-ring"><div class="orbit-particle"></div></div>
             <div class="relative h-full w-full rounded-2xl border border-slate-800 bg-surface-900 overflow-hidden shadow-2xl z-20">
-              <img 
-                src="headshot.jpg" 
-                alt="Baqar Shah" 
-                class="h-full w-full object-cover object-center filter grayscale contrast-105 group-hover:grayscale-0 transition-all duration-700" 
-              />
+              <img src="headshot.jpg" alt="Portrait of Baqar Shah" width="640" height="800" class="gal-img h-full w-full object-cover object-center grayscale contrast-105 group-hover:grayscale-0 transition-all duration-700" />
               <div class="absolute inset-0 bg-gradient-to-t from-surface-950 via-transparent to-transparent opacity-85"></div>
               <div class="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-surface-950/85 border border-slate-800/80 backdrop-blur-md">
-                <p class="text-xs font-mono text-brand-400 font-semibold" data-i18n="hero_card_title">M.Sc. Candidate · TH Wildau</p>
+                <p class="text-xs font-mono text-brand-400 font-semibold" data-i18n="hero_card_title">M.A. Candidate · TH Wildau</p>
                 <p class="text-xs text-slate-300" data-i18n="hero_card_desc">European Business Management</p>
               </div>
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- THE NANGA PARBAT MENTALITY -->
-    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/80 hover-elevate">
-      <div class="card-spotlight p-8 md:p-10 rounded-2xl">
+    <!-- PROFESSIONAL PROFILE (crawlable text) -->
+    <section id="profile" class="max-w-6xl mx-auto px-4 sm:px-6 pb-12 reveal">
+      <div class="border-l-2 border-brand-400 pl-5 max-w-3xl">
+        <h2 class="text-xs font-mono uppercase tracking-widest text-brand-400" data-i18n="prof_h">Professional Profile</h2>
+        <p class="mt-2 text-sm text-slate-300 leading-relaxed" data-i18n="prof_p">Baqar Shah is an E-Commerce and Performance Marketing professional based in Wildau, Germany, currently pursuing an M.A. in European Business Management at TH Wildau. With 4+ years at Semicolon Tech, he coordinated marketplace operations across 6,282 active listings, managed $380,000+ in paid media for North American and UK retail accounts, and contributed to $5.3M+ in reported multi-channel GMV, improving conversion rates by 25%.</p>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-slate-800/80 reveal">
+      <p class="font-serif text-2xl sm:text-3xl text-white italic mb-8 max-w-3xl" data-i18n="hook">The biggest campaign I managed was starting over in Germany.</p>
+      <div class="card-spotlight p-6 sm:p-10 rounded-2xl">
         <div class="grid md:grid-cols-2 gap-10 items-center">
           <div>
-            <span class="text-xs font-mono text-brand-400 tracking-widest uppercase" data-i18n="mtn_sub">Perspective & Character</span>
+            <span class="text-xs font-mono text-brand-400 tracking-widest uppercase" data-i18n="mtn_sub">Perspective &amp; Character</span>
             <h2 class="text-3xl font-bold tracking-tight text-white mt-2 mb-4 font-serif" data-i18n="mtn_title">The Mountain of Destiny</h2>
             <div class="space-y-4 text-slate-300 text-sm leading-relaxed">
-              <p data-i18n="mtn_p1">
-                In climbing history, Nanga Parbat is famously known as the <em>Schicksalsberg</em> (Mountain of Destiny)—a place of extreme ambition and unforgiving risk. While I haven't conquered its peak, my expeditions through the surrounding high-altitude valleys taught me the ultimate lesson in risk management. Up there, weather changes in minutes, and survival depends entirely on agile contingency planning.
-              </p>
-              <p class="text-slate-400" data-i18n="mtn_p2">
-                Scaling high-velocity e-commerce operations presents the exact same dynamic. When ad algorithms crash, supply chains break, or acquisition costs spike, panic isn't an option. You trust your data, adapt the system, and keep climbing. I bring this exact resilience to European marketing operations.
-              </p>
+              <p data-i18n="mtn_p1">Nanga Parbat is known in climbing history as the <em>Schicksalsberg</em> — the “Mountain of Destiny” — a place of extreme ambition and unforgiving risk. I haven’t conquered its peak, but my expeditions through the surrounding high-altitude valleys taught me risk management first-hand: weather changes in minutes, and survival depends on agile contingency planning.</p>
+              <p class="text-slate-400" data-i18n="mtn_p2">I apply the same discipline to e-commerce growth: identifying operational risks early, reallocating budget on performance data, and adapting marketplace strategy when conditions change.</p>
             </div>
           </div>
-          <!-- Nanga Parbat photos -->
           <div class="grid grid-cols-2 gap-3 relative">
-            <img src="nanga-tent.jpg" onclick="openLightboxArtifact('nanga-tent.jpg', 'Expedition Base Camp')"
-                 class="rounded-xl border border-slate-700 object-cover aspect-square cursor-pointer hover-elevate" alt="Base Camp">
+            <img src="nanga-tent.jpg" loading="lazy" onclick="openLightboxArtifact('nanga-tent.jpg','Expedition base camp near Nanga Parbat')" class="rounded-xl border border-slate-700 object-cover aspect-square cursor-pointer hover-elevate" alt="Expedition tent at base camp near Nanga Parbat">
             <div class="space-y-3">
-              <img src="nanga-group.jpg" onclick="openLightboxArtifact('nanga-group.jpg', 'The Expedition Team')"
-                   class="rounded-xl border border-slate-700 object-cover aspect-square cursor-pointer hover-elevate" alt="The Team">
-              <img src="nanga-summit.jpg" onclick="openLightboxArtifact('nanga-summit.jpg', 'High Altitude Ascent')"
-                   class="rounded-xl border border-slate-700 object-cover aspect-[4/3] cursor-pointer hover-elevate" alt="The Ascent">
+              <img src="nanga-group.jpg" loading="lazy" onclick="openLightboxArtifact('nanga-group.jpg','The expedition team')" class="rounded-xl border border-slate-700 object-cover aspect-square cursor-pointer hover-elevate" alt="Expedition team group photo in the mountains">
+              <img src="nanga-summit.jpg" loading="lazy" onclick="openLightboxArtifact('nanga-summit.jpg','High-altitude ascent')" class="rounded-xl border border-slate-700 object-cover aspect-[4/3] cursor-pointer hover-elevate" alt="High-altitude ascent view of Nanga Parbat">
             </div>
-            <div class="absolute -bottom-4 right-6 transform -rotate-6">
-              <p class="font-hand text-3xl text-brand-400 tracking-wide drop-shadow-md" data-i18n="mtn_note">The Ultimate Test</p>
+            <div class="absolute -bottom-5 right-4 -rotate-6 pointer-events-none">
+              <p class="font-hand text-3xl text-brand-400 tracking-wide drop-shadow-md" data-i18n="mtn_note">Operational Resilience</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FLIGHT PATH (JHELUM -> ISLAMABAD -> GERMANY) -->
-    <section id="flightpath" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/80 hover-elevate">
-      <div class="mb-8">
-        <span class="text-xs font-mono text-brand-400 tracking-widest uppercase" data-i18n="flight_sub">Global Trajectory</span>
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1 font-serif" data-i18n="flight_title">Intercontinental Flight Path</h2>
+    <!-- TRAJECTORY WITH REAL MAP -->
+    <section id="flightpath" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-slate-800/80 reveal">
+      <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono text-brand-400 tracking-widest uppercase" data-i18n="flight_sub">Global Trajectory</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1 font-serif" data-i18n="flight_title">From Jhelum to Berlin</h2>
+        </div>
+        <button id="replay-btn" class="self-start inline-flex items-center gap-2 rounded-lg border border-slate-700 px-4 min-h-[44px] text-xs font-mono text-slate-300 hover:border-brand-400 hover:text-brand-400 transition">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i> <span data-i18n="replay">Replay flight</span>
+        </button>
       </div>
 
-      <div class="card-spotlight p-6 sm:p-8 rounded-2xl border border-slate-800 relative overflow-hidden">
-        <div class="relative w-full overflow-x-auto pb-4">
-          <svg viewBox="0 0 1000 320" class="min-w-[750px] w-full text-slate-700" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Continental Projections -->
-            <path d="M 120 40 Q 220 30 280 80 T 310 160 T 210 240 T 110 180 Z" fill="rgba(30, 41, 59, 0.45)" stroke="rgba(51, 65, 85, 0.5)" stroke-width="1.2"/>
-            <path d="M 360 80 Q 520 40 680 60 T 800 160 T 700 270 T 470 260 T 370 170 Z" fill="rgba(30, 41, 59, 0.45)" stroke="rgba(51, 65, 85, 0.5)" stroke-width="1.2"/>
-            
-            <!-- Route: Jhelum (780,240) -> Islamabad (720,190) -> Germany (220,85) -->
-            <path d="M 780 240 L 720 190 C 600 90, 400 55, 220 85" stroke="rgba(51, 65, 85, 0.6)" stroke-width="2"/>
-            <path d="M 780 240 L 720 190 C 600 90, 400 55, 220 85" stroke="#fb923c" stroke-width="2.5" class="flight-path-line"/>
+      <div class="card-spotlight p-3 sm:p-5 rounded-2xl">
+        <div id="map-wrap" class="w-full min-h-[250px] flex items-center justify-center text-sm text-slate-500 font-mono">Loading map…</div>
+      </div>
 
-            <g transform="translate(780, 240)">
-              <circle r="8" fill="#0f0f0f" stroke="#fb923c" stroke-width="3"/>
-              <text x="-15" y="24" fill="#f3f4f6" font-family="'Inter'" font-weight="700" font-size="12">Jhelum, PK</text>
-              <text x="-15" y="38" fill="#94a3b8" font-family="'JetBrains Mono'" font-size="10" data-i18n="node1_desc">B.Com Operations</text>
-            </g>
-
-            <g transform="translate(720, 190)">
-              <circle r="8" fill="#0f0f0f" stroke="#fb923c" stroke-width="3"/>
-              <text x="-35" y="-18" fill="#f3f4f6" font-family="'Inter'" font-weight="700" font-size="12">Islamabad, PK</text>
-              <text x="-35" y="-6" fill="#fb923c" font-family="'JetBrains Mono'" font-size="10" data-i18n="node2_desc">MBA Summa Cum Laude</text>
-            </g>
-
-            <g transform="translate(220, 85)">
-              <circle r="12" fill="#0f0f0f" stroke="#fb923c" stroke-width="3" class="animate-pulse"/>
-              <text x="-10" y="-20" fill="#f3f4f6" font-family="'Inter'" font-weight="700" font-size="13">Wildau / Berlin, DE</text>
-              <text x="-10" y="-6" fill="#fb923c" font-family="'JetBrains Mono'" font-size="10" data-i18n="node3_desc">M.Sc. European Business Management</text>
-            </g>
-
-            <!-- Airplane -->
-            <g class="flight-plane text-brand-400">
-              <path d="M 0 -12 L 8 8 L 0 4 L -8 8 Z" fill="#fb923c" stroke="#7c2d12" stroke-width="1.5" transform="rotate(-115)"/>
-            </g>
-          </svg>
+      <div class="grid md:grid-cols-3 gap-4 mt-5">
+        <div class="step-card card-spotlight rounded-xl p-4 hover-elevate" data-step="0" tabindex="0">
+          <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-brand-400 text-surface-950 font-mono font-bold flex items-center justify-center">1</span><div><p class="font-bold text-white">Jhelum, PK</p><p class="text-[11px] font-mono text-slate-400" data-i18n="s1_t">B.Com · Operations foundation</p></div></div>
+        </div>
+        <div class="step-card card-spotlight rounded-xl p-4 hover-elevate" data-step="1" tabindex="0">
+          <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-brand-400 text-surface-950 font-mono font-bold flex items-center justify-center">2</span><div><p class="font-bold text-white">Islamabad, PK</p><p class="text-[11px] font-mono text-brand-300" data-i18n="s2_t">MBA (Pakistan) · Summa Cum Laude · CGPA 4.00/4.00</p></div></div>
+        </div>
+        <div class="step-card card-spotlight rounded-xl p-4 hover-elevate" data-step="2" tabindex="0">
+          <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-brand-400 text-surface-950 font-mono font-bold flex items-center justify-center">3</span><div><p class="font-bold text-white">Wildau / Berlin, DE</p><p class="text-[11px] font-mono text-brand-300" data-i18n="s3_t">M.A. European Business Management</p></div></div>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE STAIRCASE (Latest to Oldest) -->
-    <section id="journey" class="max-w-4xl mx-auto px-4 sm:px-6 py-20 border-t border-slate-800/80">
-      <div class="mb-12">
+    <!-- EXPERIENCE -->
+    <section id="journey" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/80">
+      <div class="mb-12 reveal">
         <span class="text-xs font-mono text-brand-400 tracking-widest uppercase" data-i18n="exp_sub">Career Progression</span>
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-1 font-serif" data-i18n="exp_title">The Experience Staircase</h2>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-1 font-serif" data-i18n="exp_title">Professional Experience</h2>
       </div>
-
-      <div class="relative timeline-line space-y-12">
-        
-        <!-- TH Wildau -->
-        <div class="relative pl-10 group hover-elevate hover:translate-x-2 transition-transform">
+      <div class="relative timeline-line space-y-10">
+        <div class="relative pl-10 reveal">
           <div class="absolute left-3.5 top-1.5 h-3.5 w-3.5 rounded-full bg-brand-400 ring-4 ring-surface-950 animate-pulse"></div>
-          <div class="card-spotlight p-6 rounded-2xl border border-brand-500/40 bg-surface-900/60">
+          <div class="card-spotlight hover-elevate p-6 rounded-2xl border border-brand-500/40">
             <span class="text-xs font-mono text-brand-400 font-semibold uppercase" data-i18n="job1_date">Apr 2026 – Present · Germany</span>
-            <h3 class="text-lg font-bold text-white mt-1" data-i18n="job1_title">M.Sc. European Business Management · TH Wildau</h3>
-            <p class="text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="job1_desc">
-              Advancing technical expertise in Data Science and Artificial Intelligence, International Marketing Strategy, and EU Regulatory Frameworks (GDPR/DSA), building high-converting, compliant automated personalization engines.
-            </p>
+            <h3 class="text-lg font-bold text-white mt-1" data-i18n="job1_title">M.A. European Business Management · TH Wildau</h3>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="job1_desc">Advancing expertise in Data Science and Artificial Intelligence, International Marketing Strategy, and EU regulatory frameworks (GDPR/DSA) for compliant, data-driven personalization.</p>
           </div>
         </div>
-
-        <!-- Semicolon Growth Marketing -->
-        <div class="relative pl-10 group hover-elevate hover:translate-x-2 transition-transform">
-          <div class="absolute left-3.5 top-1.5 h-3.5 w-3.5 rounded-full bg-slate-800 border-2 border-brand-400 group-hover:scale-150 group-hover:bg-brand-400 transition-all"></div>
-          <div class="card-spotlight p-6 rounded-2xl border border-slate-800/80">
+        <div class="relative pl-10 reveal">
+          <div class="absolute left-3.5 top-1.5 h-3.5 w-3.5 rounded-full bg-slate-800 border-2 border-brand-400"></div>
+          <div class="card-spotlight hover-elevate p-6 rounded-2xl">
             <span class="text-xs font-mono text-brand-400 font-semibold uppercase" data-i18n="job2_date">Jul 2023 – Mar 2026 · Semicolon Tech</span>
             <h3 class="text-lg font-bold text-white mt-1" data-i18n="job2_title">Growth Marketing Manager</h3>
-            <p class="text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="job2_desc">
-              Directed international digital growth across North American and British retail accounts. Managed over €380,000+ in cumulative ad spend across Meta Ads and Amazon Sponsored Products. Elevated conversion rates by 25% and scaled acquisition by 76% YoY.
-            </p>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="job2_desc">Directed international digital growth across North American and British retail accounts. Managed $380,000+ in cumulative ad spend across Meta Ads and Amazon Sponsored Products. Improved conversion rates by 25% and grew customer acquisition 76% year over year.</p>
           </div>
         </div>
-
-        <!-- Semicolon E-Com PM -->
-        <div class="relative pl-10 group hover-elevate hover:translate-x-2 transition-transform">
-          <div class="absolute left-3.5 top-1.5 h-3.5 w-3.5 rounded-full bg-slate-800 border-2 border-brand-400 group-hover:scale-150 group-hover:bg-brand-400 transition-all"></div>
-          <div class="card-spotlight p-6 rounded-2xl border border-slate-800/80">
+        <div class="relative pl-10 reveal">
+          <div class="absolute left-3.5 top-1.5 h-3.5 w-3.5 rounded-full bg-slate-800 border-2 border-brand-400"></div>
+          <div class="card-spotlight hover-elevate p-6 rounded-2xl">
             <span class="text-xs font-mono text-brand-400 font-semibold uppercase" data-i18n="job3_date">Aug 2020 – Jun 2023 · Semicolon Tech</span>
             <h3 class="text-lg font-bold text-white mt-1" data-i18n="job3_title">E-Commerce Project Manager</h3>
-            <p class="text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="job3_desc">
-              Managed catalog operations and storefront launches across Shopify, Amazon, and eBay, orchestrating over 12,000+ SKUs. Streamlined multi-channel product rollouts and drove 92% sales expansion through cohort segmentation.
-            </p>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="job3_desc">Managed catalog operations and storefront launches across Shopify, Amazon, and eBay, coordinating 12,000+ SKUs. Streamlined multi-channel product rollouts and drove 92% sales growth through cohort segmentation.</p>
           </div>
         </div>
-
-        <!-- Meezan Bank -->
-        <div class="relative pl-10 group hover-elevate hover:translate-x-2 transition-transform">
-          <div class="absolute left-3.5 top-1.5 h-3.5 w-3.5 rounded-full bg-slate-800 border-2 border-slate-600 group-hover:scale-150 group-hover:bg-brand-400 transition-all"></div>
-          <div class="card-spotlight p-6 rounded-2xl border border-slate-800/80">
+        <div class="relative pl-10 reveal">
+          <div class="absolute left-3.5 top-1.5 h-3.5 w-3.5 rounded-full bg-slate-800 border-2 border-slate-600"></div>
+          <div class="card-spotlight hover-elevate p-6 rounded-2xl">
             <span class="text-xs font-mono text-slate-400 font-semibold uppercase" data-i18n="job4_date">Jul 2019 – Aug 2019 · Meezan Bank Ltd.</span>
-            <h3 class="text-lg font-bold text-white mt-1" data-i18n="job4_title">Operations & Retail Banking Intern</h3>
-            <p class="text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="job4_desc">
-              Completed an 8-week rotational internship covering branch cash-flow reconciliation, client compliance verification, and commercial banking systems, building a rigorous operational foundation.
-            </p>
+            <h3 class="text-lg font-bold text-white mt-1" data-i18n="job4_title">Operations &amp; Retail Banking Intern</h3>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="job4_desc">Completed an 8-week rotational internship covering branch cash-flow reconciliation, client compliance verification, and commercial banking systems.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- D3.JS INTERACTIVE MIND MAP -->
-    <section id="mindmap" class="max-w-7xl mx-auto px-4 sm:px-6 py-20 border-t border-slate-800/80 hover-elevate">
+    <!-- KNOWLEDGE GRAPH -->
+    <section id="mindmap" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/80 reveal">
       <div class="mb-8">
         <span class="text-xs font-mono text-brand-400 tracking-widest uppercase" data-i18n="graph_sub">System Map</span>
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-1 font-serif" data-i18n="graph_title">Interactive Knowledge Graph</h2>
-        <p class="text-xs text-slate-400 mt-2 font-mono" data-i18n="graph_desc">Drag, pull, and zoom nodes to explore the operational ecosystem.</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-1 font-serif" data-i18n="graph_title">How My Skills Connect to Results</h2>
+        <p class="text-xs text-slate-400 mt-2 font-mono hidden lg:block" data-i18n="graph_desc">Hover a cluster to see how it works. Drag any node, it springs back.</p>
       </div>
-      
-      <div class="card-spotlight p-2 rounded-2xl w-full h-[650px] cursor-move" id="d3-container"></div>
+
+      <!-- Desktop interactive graph -->
+      <div class="hidden lg:block card-spotlight rounded-2xl">
+        <div id="d3-container" class="w-full" style="height:660px"></div>
+        <div class="px-6 pb-5 -mt-2"><p id="graph-info" class="text-sm text-slate-300 min-h-[40px] border-t border-slate-800 pt-3" data-default="1">Hover a cluster to see how it connects to the outcomes below.</p></div>
+      </div>
+
+      <!-- Mobile / tablet static fallback -->
+      <div class="lg:hidden grid sm:grid-cols-3 gap-4">
+        <div class="card-spotlight rounded-xl p-5"><p class="font-bold text-orange-400 mb-2">Marketplace Operations</p><p class="text-sm text-slate-300 leading-relaxed">Shopify · TikTok Shop · eBay US · Catalog management · Supply chain</p></div>
+        <div class="card-spotlight rounded-xl p-5"><p class="font-bold text-amber-300 mb-2">Paid Media</p><p class="text-sm text-slate-300 leading-relaxed">Meta Ads (CBO) · Amazon Ads · A/B testing · CRO · CRM (HubSpot / Klaviyo)</p></div>
+        <div class="card-spotlight rounded-xl p-5"><p class="font-bold text-rose-300 mb-2">Data &amp; AI</p><p class="text-sm text-slate-300 leading-relaxed">GA4 · SmartPLS (SEM) · Predictive AI · Python / SQL · Data visualization</p></div>
+      </div>
+
+      <!-- Outcomes layer -->
+      <div class="mt-5">
+        <p class="text-[11px] font-mono uppercase tracking-widest text-slate-500 mb-3 flex items-center gap-2"><i data-lucide="arrow-down" class="w-3.5 h-3.5 text-brand-400"></i> <span data-i18n="outcomes">Outcomes</span></p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div class="card-spotlight rounded-xl p-4 text-center"><p class="text-lg font-mono font-bold text-brand-400">$5.3M+</p><p class="text-[11px] text-slate-400" data-i18n="o1">GMV (supported)</p></div>
+          <div class="card-spotlight rounded-xl p-4 text-center"><p class="text-lg font-mono font-bold text-white">+25%</p><p class="text-[11px] text-slate-400" data-i18n="o2">Conversion</p></div>
+          <div class="card-spotlight rounded-xl p-4 text-center"><p class="text-lg font-mono font-bold text-brand-400">+76% YoY</p><p class="text-[11px] text-slate-400" data-i18n="o3">Acquisition efficiency</p></div>
+          <div class="card-spotlight rounded-xl p-4 text-center"><p class="text-lg font-mono font-bold text-white">6,282</p><p class="text-[11px] text-slate-400" data-i18n="o4">Operational scale (listings)</p></div>
+        </div>
+      </div>
     </section>
 
-    <!-- OPERATIONAL CASE STUDIES & ARTIFACTS -->
-    <section id="evidence" class="max-w-6xl mx-auto px-4 sm:px-6 py-20 border-t border-slate-800/80">
-      <div class="mb-12">
+    <!-- CASE STUDIES -->
+    <section id="evidence" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/80">
+      <div class="mb-10 reveal">
         <span class="text-xs font-mono text-brand-400 tracking-widest uppercase" data-i18n="ev_sub">Verified Evidence</span>
         <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-1 font-serif" data-i18n="ev_title">Operational Case Studies</h2>
       </div>
-
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-        
-        <div class="md:col-span-8 card-spotlight p-6 rounded-2xl hover-elevate flex flex-col justify-between">
-          <div>
-            <div class="flex items-center gap-2 mb-3"><i data-lucide="bar-chart-3" class="w-6 h-6 text-brand-400"></i><h3 class="text-xl font-bold text-white font-serif" data-i18n="case1_title">Multi-Channel Scaling</h3></div>
-            <p class="text-sm text-slate-400 leading-relaxed mb-4" data-i18n="case1_desc">
-              Directed digital growth across North American and UK retail accounts. Orchestrated high-velocity sales across TikTok Shop and eBay US, managing massive catalogs and achieving a verified <strong class='text-brand-400'>$5.3M+ GMV</strong>.
-            </p>
+        <article class="md:col-span-7 card-spotlight hover-elevate rounded-2xl overflow-hidden flex flex-col reveal">
+          <img src="proof-tiktok.jpg" loading="lazy" alt="TikTok Shop analytics dashboard showing reported GMV" class="h-40 w-full object-cover object-top border-b border-slate-800">
+          <div class="p-6 flex flex-col flex-1">
+            <p class="text-[11px] font-mono text-brand-400 uppercase">Jul 2023 – Mar 2026 · Semicolon Tech</p>
+            <h3 class="text-xl font-bold text-white font-serif mt-1" data-i18n="c1_t">TikTok Shop &amp; eBay US: Multi-Channel Scaling</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mt-2 flex-1" data-i18n="c1_r">Coordinated marketplace operations across 6,282 active listings, contributing to $5.3M+ in reported GMV.</p>
+            <button onclick="openCase('tiktok')" class="mt-4 self-start inline-flex items-center gap-2 rounded-lg bg-surface-900 border border-slate-700 px-4 min-h-[44px] text-xs font-mono text-brand-300 hover:bg-brand-500 hover:text-white transition"><i data-lucide="eye" class="w-4 h-4"></i> <span data-i18n="open_case">Open case study</span></button>
           </div>
-          <div class="flex flex-wrap gap-2 text-[10px] font-mono mt-4">
-            <button onclick="openLightboxArtifact('proof-tiktok.jpg', 'TikTok Shop Analytics: $5.3M+ GMV Verified')" class="bg-surface-900 px-2 py-1.5 rounded text-brand-300 border border-slate-700 hover:bg-brand-500 hover:text-white transition flex items-center gap-1"><i data-lucide="eye" class="w-3 h-3"></i> View TikTok $5.3M GMV</button>
-            <button onclick="openLightboxArtifact('proof-ebay.jpg', 'eBay Seller Dashboard: 6,200+ Active Listings')" class="bg-surface-900 px-2 py-1.5 rounded text-brand-300 border border-slate-700 hover:bg-brand-500 hover:text-white transition flex items-center gap-1"><i data-lucide="eye" class="w-3 h-3"></i> View eBay 6k+ Listings</button>
+        </article>
+        <article class="md:col-span-5 card-spotlight hover-elevate rounded-2xl overflow-hidden flex flex-col reveal">
+          <img src="proof-meta.jpg" loading="lazy" alt="Meta Ads Manager campaign overview" class="h-40 w-full object-cover object-top border-b border-slate-800">
+          <div class="p-6 flex flex-col flex-1">
+            <p class="text-[11px] font-mono text-brand-400 uppercase">Jul 2023 – Mar 2026 · Semicolon Tech</p>
+            <h3 class="text-xl font-bold text-white font-serif mt-1" data-i18n="c2_t">Meta Ads &amp; Amazon Sponsored Products: Paid Media Management</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mt-2 flex-1" data-i18n="c2_r">Managed $380,000+ in cumulative ad spend for North American and UK retail accounts; improved conversion rates by 25% and grew acquisition 76% YoY.</p>
+            <button onclick="openCase('meta')" class="mt-4 self-start inline-flex items-center gap-2 rounded-lg bg-surface-900 border border-slate-700 px-4 min-h-[44px] text-xs font-mono text-brand-300 hover:bg-brand-500 hover:text-white transition"><i data-lucide="eye" class="w-4 h-4"></i> <span data-i18n="open_case">Open case study</span></button>
           </div>
-        </div>
-
-        <div class="md:col-span-4 card-spotlight p-6 rounded-2xl hover-elevate flex flex-col justify-between">
-          <div>
-            <div class="flex items-center gap-2 mb-2"><i data-lucide="target" class="w-5 h-5 text-brand-400"></i><h3 class="text-md font-bold text-white font-serif" data-i18n="case2_title">Paid Media & PPC</h3></div>
-            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="case2_desc">Restructured ad allocations via systematic A/B testing (CBO, TOF lookalikes) managing €380k+ in Meta Ads.</p>
+        </article>
+        <article class="md:col-span-12 card-spotlight hover-elevate rounded-2xl overflow-hidden grid md:grid-cols-3 reveal border-brand-500/30">
+          <img src="proof-thesis.jpg" loading="lazy" alt="SmartPLS path diagram of the MBA thesis model" class="h-40 md:h-full w-full object-cover object-center border-b md:border-b-0 md:border-r border-slate-800">
+          <div class="p-6 md:col-span-2 flex flex-col">
+            <p class="text-[11px] font-mono text-brand-400 uppercase">MBA Thesis · Pakistan</p>
+            <h3 class="text-xl font-bold text-white font-serif mt-1" data-i18n="c3_t">MBA Thesis: AI Personalization &amp; Purchase Intention (SEM)</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mt-2 flex-1" data-i18n="c3_r">Applied Structural Equation Modeling (SEM) to examine how customer engagement, AI-driven personalization, and purchase intention relate, finding a strong positive path coefficient (β = 0.835) from customer engagement to AI personalization effectiveness.</p>
+            <button onclick="openCase('thesis')" class="mt-4 self-start inline-flex items-center gap-2 rounded-lg bg-surface-900 border border-slate-700 px-4 min-h-[44px] text-xs font-mono text-brand-300 hover:bg-brand-500 hover:text-white transition"><i data-lucide="eye" class="w-4 h-4"></i> <span data-i18n="open_case">Open case study</span></button>
           </div>
-          <button onclick="openLightboxArtifact('proof-meta.jpg', 'Meta Ads Manager: Campaign Optimization & Scaling')" class="mt-4 bg-surface-900 px-2 py-1.5 rounded text-[10px] font-mono border border-slate-700 text-brand-300 hover:bg-brand-500 hover:text-white transition flex items-center justify-center gap-1"><i data-lucide="eye" class="w-3 h-3"></i> View Meta Ads Artifact</button>
-        </div>
-
-        <div class="md:col-span-12 card-spotlight p-6 rounded-2xl hover-elevate border-brand-500/30">
-           <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-              <div class="flex items-center gap-3">
-                <i data-lucide="cpu" class="w-5 h-5 text-brand-400"></i>
-                <div>
-                  <h3 class="text-md font-bold text-white font-serif" data-i18n="case3_title">MBA Thesis: SEM Path Model (SmartPLS)</h3>
-                  <p class="text-xs text-slate-400" data-i18n="case3_desc">Empirical SEM model proving Customer Engagement drives AI Personalization (β = 0.835) and Purchase Intention.</p>
-                </div>
-              </div>
-              <button onclick="openLightboxArtifact('proof-thesis.jpg', 'SmartPLS: Structural Equation Modeling Path Diagram')" class="bg-surface-900 px-3 py-2 rounded text-[10px] font-mono border border-slate-700 text-brand-300 hover:bg-brand-500 hover:text-white transition flex items-center gap-1 whitespace-nowrap"><i data-lucide="eye" class="w-3 h-3"></i> View SmartPLS Artifact</button>
-           </div>
-        </div>
-
+        </article>
       </div>
     </section>
 
-    <!-- NEELUM VALLEY 5-IMAGE GALLERY -->
-    <section id="gallery" class="max-w-6xl mx-auto px-4 sm:px-6 py-20 border-t border-slate-800/80">
+    <!-- GALLERY -->
+    <section id="gallery" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/80 reveal">
       <div class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span class="text-xs font-mono text-brand-400 tracking-widest uppercase">Visual Proof & Expeditions</span>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-1 font-serif">Neelum Valley Expeditions</h2>
+          <span class="text-xs font-mono text-brand-400 tracking-widest uppercase" data-i18n="gal_sub">Visual Proof &amp; Expeditions</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-1 font-serif" data-i18n="gal_title">Neelum Valley Expeditions</h2>
         </div>
-        <div class="inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-3.5 py-1 text-xs font-mono text-brand-300 backdrop-blur-md self-start">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-          <span>Hover photos to reveal full color</span>
+        <div class="inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-3.5 py-2 text-xs font-mono text-brand-300 self-start">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span data-i18n="gal_hint">Tap or hover a photo to explore.</span>
         </div>
       </div>
-
-      <!-- EXACT FILENAMES FROM GITHUB REPO -->
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div class="md:col-span-2 md:row-span-2 relative rounded-2xl overflow-hidden border border-slate-800 aspect-[4/3] md:aspect-auto group cursor-pointer" onclick="openLightboxGallery(0, neelumImages)">
-          <img src="neelam1.JPG" alt="Neelum Valley Trek" class="w-full h-full object-cover filter grayscale contrast-105 group-hover:grayscale-0 transition duration-500 hover-elevate" />
-        </div>
-        <div class="relative rounded-2xl overflow-hidden border border-slate-800 aspect-[4/3] group cursor-pointer" onclick="openLightboxGallery(1, neelumImages)">
-          <img src="neelam2.jpg" alt="Neelum Valley 2" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition duration-500 hover-elevate" />
-        </div>
-        <div class="relative rounded-2xl overflow-hidden border border-slate-800 aspect-[4/3] group cursor-pointer" onclick="openLightboxGallery(2, neelumImages)">
-          <img src="neelam3.JPG" alt="Neelum Valley 3" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition duration-500 hover-elevate" />
-        </div>
-        <div class="relative rounded-2xl overflow-hidden border border-slate-800 aspect-[4/3] group cursor-pointer" onclick="openLightboxGallery(3, neelumImages)">
-          <img src="neelam4.jpg" alt="Neelum Valley 4" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition duration-500 hover-elevate" />
-        </div>
-        <div class="relative rounded-2xl overflow-hidden border border-slate-800 aspect-[4/3] group cursor-pointer" onclick="openLightboxGallery(4, neelumImages)">
-          <img src="neelam5.JPG" alt="Neelum Valley 5" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition duration-500 hover-elevate" />
-        </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+        <button class="col-span-2 md:row-span-2 relative rounded-2xl overflow-hidden border border-slate-800 aspect-[4/3] md:aspect-auto group" onclick="openLightboxGallery(0, neelumImages)" aria-label="Open photo: Neelum Valley mountain pass">
+          <img src="neelam1.JPG" loading="lazy" alt="Mountain pass trail in Neelum Valley, Pakistan" class="gal-img w-full h-full object-cover grayscale contrast-105 group-hover:grayscale-0 group-hover:scale-105 transition duration-500" />
+        </button>
+        <button class="relative rounded-2xl overflow-hidden border border-slate-800 aspect-[4/3] group" onclick="openLightboxGallery(1, neelumImages)" aria-label="Open photo 2">
+          <img src="neelam2.jpg" loading="lazy" alt="Expedition view in Neelum Valley" class="gal-img w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition duration-500" />
+        </button>
+        <button class="relative rounded-2xl overflow-hidden border border-slate-800 aspect-[4/3] group" onclick="openLightboxGallery(2, neelumImages)" aria-label="Open photo 3">
+          <img src="neelam3.JPG" loading="lazy" alt="River basin in Neelum Valley" class="gal-img w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition duration-500" />
+        </button>
+        <button class="relative rounded-2xl overflow-hidden border border-slate-800 aspect-[4/3] group" onclick="openLightboxGallery(3, neelumImages)" aria-label="Open photo 4">
+          <img src="neelam4.jpg" loading="lazy" alt="High-altitude landscape in Neelum Valley" class="gal-img w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition duration-500" />
+        </button>
+        <button class="relative rounded-2xl overflow-hidden border border-slate-800 aspect-[4/3] group" onclick="openLightboxGallery(4, neelumImages)" aria-label="Open photo 5">
+          <img src="neelam5.JPG" loading="lazy" alt="Ascent route in Neelum Valley" class="gal-img w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition duration-500" />
+        </button>
       </div>
     </section>
 
     <!-- CREDENTIALS -->
-    <section id="credentials" class="max-w-6xl mx-auto px-4 sm:px-6 py-20 border-t border-slate-800/80">
-      <div class="mb-12">
+    <section id="credentials" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/80 reveal">
+      <div class="mb-10">
         <span class="text-xs font-mono text-brand-400 tracking-widest uppercase" data-i18n="cred_sub">Verified Proof</span>
         <h2 class="text-3xl font-bold text-white mt-1 font-serif" data-i18n="cred_title">Licenses &amp; Endorsements</h2>
       </div>
-
-      <!-- Certificates -->
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        <div class="card-spotlight p-4 rounded-xl flex items-center justify-between hover-elevate cursor-pointer" onclick="window.open('cert-digiskills-dm.pdf', '_blank')">
-          <div class="flex items-center gap-3"><div class="p-2 rounded-lg bg-surface-900 text-brand-400"><i data-lucide="award" class="w-4 h-4"></i></div><div><p class="text-sm font-bold text-white">Digital Marketing</p><p class="text-[11px] font-mono text-slate-400">DigiSkills.pk</p></div></div>
-          <span class="text-[10px] font-mono text-brand-400">View PDF</span>
+        <button class="card-spotlight hover-elevate text-left p-4 rounded-xl flex items-center justify-between min-h-[64px]" onclick="window.open('cert-digiskills-dm.pdf','_blank')">
+          <span class="flex items-center gap-3"><span class="p-2 rounded-lg bg-surface-900 text-brand-400"><i data-lucide="award" class="w-4 h-4"></i></span><span><span class="block text-sm font-bold text-white">Digital Marketing</span><span class="block text-[11px] font-mono text-slate-400">DigiSkills.pk</span></span></span>
+          <span class="text-[10px] font-mono text-brand-400">PDF</span>
+        </button>
+        <button class="card-spotlight hover-elevate text-left p-4 rounded-xl flex items-center justify-between min-h-[64px]" onclick="window.open('cert-digiskills-fl.pdf','_blank')">
+          <span class="flex items-center gap-3"><span class="p-2 rounded-lg bg-surface-900 text-brand-400"><i data-lucide="briefcase" class="w-4 h-4"></i></span><span><span class="block text-sm font-bold text-white">Freelancing &amp; Client Ops</span><span class="block text-[11px] font-mono text-slate-400">DigiSkills.pk</span></span></span>
+          <span class="text-[10px] font-mono text-brand-400">PDF</span>
+        </button>
+        <div class="card-spotlight p-4 rounded-xl flex items-center justify-between min-h-[64px]">
+          <span class="flex items-center gap-3"><span class="p-2 rounded-lg bg-surface-900 text-amber-400"><i data-lucide="bar-chart" class="w-4 h-4"></i></span><span><span class="block text-sm font-bold text-white">Google Analytics 4 (GA4)</span><span class="block text-[11px] font-mono text-slate-400">Google Skillshop</span></span></span>
         </div>
-
-        <div class="card-spotlight p-4 rounded-xl flex items-center justify-between hover-elevate cursor-pointer" onclick="window.open('cert-digiskills-fl.pdf', '_blank')">
-          <div class="flex items-center gap-3"><div class="p-2 rounded-lg bg-surface-900 text-brand-400"><i data-lucide="briefcase" class="w-4 h-4"></i></div><div><p class="text-sm font-bold text-white">Freelancing &amp; Client Ops</p><p class="text-[11px] font-mono text-slate-400">DigiSkills.pk</p></div></div>
-          <span class="text-[10px] font-mono text-brand-400">View PDF</span>
+        <div class="card-spotlight p-4 rounded-xl flex items-center justify-between min-h-[64px]">
+          <span class="flex items-center gap-3"><span class="p-2 rounded-lg bg-surface-900 text-amber-400"><i data-lucide="search" class="w-4 h-4"></i></span><span><span class="block text-sm font-bold text-white">Google Ads Search</span><span class="block text-[11px] font-mono text-slate-400">Google Skillshop</span></span></span>
         </div>
-
-        <div class="card-spotlight p-4 rounded-xl flex items-center justify-between hover-elevate cursor-default">
-          <div class="flex items-center gap-3"><div class="p-2 rounded-lg bg-surface-900 text-amber-400"><i data-lucide="bar-chart" class="w-4 h-4"></i></div><div><p class="text-sm font-bold text-white">Google Analytics 4 (GA4)</p><p class="text-[11px] font-mono text-slate-400">Google Skillshop</p></div></div>
-          <span class="text-[10px] font-mono text-slate-500">Certificate</span>
+        <div class="card-spotlight p-4 rounded-xl flex items-center justify-between min-h-[64px]">
+          <span class="flex items-center gap-3"><span class="p-2 rounded-lg bg-surface-900 text-brand-400"><i data-lucide="megaphone" class="w-4 h-4"></i></span><span><span class="block text-sm font-bold text-white">Meta Certified Associate</span><span class="block text-[11px] font-mono text-slate-400">Meta Blueprint</span></span></span>
         </div>
-
-        <div class="card-spotlight p-4 rounded-xl flex items-center justify-between hover-elevate cursor-default">
-          <div class="flex items-center gap-3"><div class="p-2 rounded-lg bg-surface-900 text-amber-400"><i data-lucide="search" class="w-4 h-4"></i></div><div><p class="text-sm font-bold text-white">Google Ads Search</p><p class="text-[11px] font-mono text-slate-400">Google Skillshop</p></div></div>
-          <span class="text-[10px] font-mono text-slate-500">Certificate</span>
-        </div>
-
-        <div class="card-spotlight p-4 rounded-xl flex items-center justify-between hover-elevate cursor-default">
-          <div class="flex items-center gap-3"><div class="p-2 rounded-lg bg-surface-900 text-brand-400"><i data-lucide="megaphone" class="w-4 h-4"></i></div><div><p class="text-sm font-bold text-white">Meta Certified Associate</p><p class="text-[11px] font-mono text-slate-400">Meta Blueprint</p></div></div>
-          <span class="text-[10px] font-mono text-slate-500">Certificate</span>
-        </div>
-
-        <div class="card-spotlight p-4 rounded-xl flex items-center justify-between hover-elevate cursor-default">
-          <div class="flex items-center gap-3"><div class="p-2 rounded-lg bg-surface-900 text-brand-400"><i data-lucide="users" class="w-4 h-4"></i></div><div><p class="text-sm font-bold text-white">Inbound Marketing</p><p class="text-[11px] font-mono text-slate-400">HubSpot Academy</p></div></div>
-          <span class="text-[10px] font-mono text-slate-500">Certificate</span>
+        <div class="card-spotlight p-4 rounded-xl flex items-center justify-between min-h-[64px]">
+          <span class="flex items-center gap-3"><span class="p-2 rounded-lg bg-surface-900 text-brand-400"><i data-lucide="users" class="w-4 h-4"></i></span><span><span class="block text-sm font-bold text-white">Inbound Marketing</span><span class="block text-[11px] font-mono text-slate-400">HubSpot Academy</span></span></span>
         </div>
       </div>
 
-      <!-- Endorsements -->
       <div class="grid md:grid-cols-2 gap-4 mt-8">
-        <div class="card-spotlight p-5 rounded-2xl hover-elevate">
+        <figure class="card-spotlight hover-elevate p-5 rounded-2xl">
           <div class="flex items-center justify-between mb-3">
-            <div><p class="text-sm font-bold text-white">Naveed Shah</p><p class="text-xs font-mono text-brand-400">CEO · Semicolon Tech</p></div><i data-lucide="quote" class="w-5 h-5 text-slate-600"></i>
+            <figcaption><p class="text-sm font-bold text-white">Naveed Shah</p><p class="text-xs font-mono text-brand-400">CEO · Semicolon Tech</p></figcaption><i data-lucide="quote" class="w-5 h-5 text-slate-600"></i>
           </div>
-          <p class="text-xs text-slate-300 italic leading-relaxed" data-i18n="quote1">"Recognized for exceptional leadership in driving customer acquisition and digital growth across international e-commerce channels, resulting in up to 39% revenue acceleration in the first operational cycle."</p>
-        </div>
-        <div class="card-spotlight p-5 rounded-2xl hover-elevate">
+          <blockquote class="text-xs text-slate-300 italic leading-relaxed" data-i18n="quote1">“Recognized for exceptional leadership in driving customer acquisition and digital growth across international e-commerce channels, resulting in up to 39% revenue acceleration in the first operational cycle.”</blockquote>
+        </figure>
+        <figure class="card-spotlight hover-elevate p-5 rounded-2xl">
           <div class="flex items-center justify-between mb-3">
-            <div><p class="text-sm font-bold text-white">Dr. Asif Khurshid</p><p class="text-xs font-mono text-brand-400">Associate Professor · Bahria Univ.</p></div><i data-lucide="quote" class="w-5 h-5 text-slate-600"></i>
+            <figcaption><p class="text-sm font-bold text-white">Dr. Asif Khurshid</p><p class="text-xs font-mono text-brand-400">Associate Professor · Bahria Univ.</p></figcaption><i data-lucide="quote" class="w-5 h-5 text-slate-600"></i>
           </div>
-          <p class="text-xs text-slate-300 italic leading-relaxed" data-i18n="quote2">"Praised for sustained leadership, academic excellence leading to Summa Cum Laude honors (CGPA 4.00), and innovative empirical research on AI-driven personalization in digital marketplaces."</p>
-        </div>
+          <blockquote class="text-xs text-slate-300 italic leading-relaxed" data-i18n="quote2">“Praised for sustained leadership, academic excellence leading to Summa Cum Laude honors (CGPA 4.00/4.00), and innovative empirical research on AI-driven personalization in digital marketplaces.”</blockquote>
+        </figure>
       </div>
     </section>
   </main>
 
-  <footer id="impressum" class="border-t border-slate-800/80 bg-surface-950 mt-20 hover-elevate">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 text-xs text-slate-500">
-      <div class="flex flex-col md:flex-row justify-between gap-8">
-        <div>
+  <!-- FOOTER: IMPRESSUM + DATENSCHUTZ -->
+  <footer class="border-t border-slate-800/80 bg-surface-950 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 text-xs text-slate-500">
+      <nav class="flex flex-wrap gap-x-6 gap-y-2 mb-8 font-mono text-[12px]" aria-label="Legal">
+        <a href="#impressum" class="py-2 text-slate-300 hover:text-brand-400">Impressum</a>
+        <a href="#datenschutz" class="py-2 text-slate-300 hover:text-brand-400">Datenschutz</a>
+        <a href="#top" class="py-2 text-slate-300 hover:text-brand-400 ml-auto" data-i18n="to_top">Back to top ↑</a>
+      </nav>
+
+      <div class="grid md:grid-cols-2 gap-10">
+        <div id="impressum">
           <p class="font-bold text-slate-400 uppercase tracking-widest text-[11px] mb-2 font-mono" data-i18n="imp_title">Impressum / Legal Disclosure</p>
-          <p class="text-slate-400" data-i18n="imp_law">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG):</p>
+          <p class="text-slate-400">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG):</p>
           <p class="mt-2 text-slate-300 font-medium">Syed Muhammad Baqar Ali Shah</p>
           <p>Schillerallee 1, 15745 Wildau, Germany</p>
           <p class="mt-2">E-Mail: <a href="mailto:baaqi55@gmail.com" class="text-brand-400 hover:underline">baaqi55@gmail.com</a></p>
+          <p class="mt-3" data-i18n="imp_note">Academic portfolio project for TH Wildau.</p>
+        </div>
+
+        <div id="datenschutz" class="space-y-3 leading-relaxed">
+          <p class="font-bold text-slate-400 uppercase tracking-widest text-[11px] font-mono" data-i18n="dp_title">Privacy Policy (Datenschutzerklärung)</p>
+          <div><p class="text-slate-300 font-semibold" data-i18n="dp1h">1. Controller</p><p data-i18n="dp1">Syed Muhammad Baqar Ali Shah, Schillerallee 1, 15745 Wildau, Germany, baaqi55@gmail.com.</p></div>
+          <div><p class="text-slate-300 font-semibold" data-i18n="dp2h">2. Hosting (GitHub Pages)</p><p data-i18n="dp2">This site is hosted on GitHub Pages (GitHub, Inc., USA). When you visit, the host processes technically necessary data (e.g. IP address, date and time, requested file, browser type) in server logs. Legal basis: Art. 6(1)(f) GDPR (legitimate interest in a secure and reliable website). A transfer to the USA cannot be excluded.</p></div>
+          <div><p class="text-slate-300 font-semibold" data-i18n="dp3h">3. External resources</p><p data-i18n="dp3">To display the page, fonts are loaded from Google Fonts (Google Ireland Ltd.), and scripts and map data from cdn.tailwindcss.com, unpkg.com, cdn.jsdelivr.net and d3js.org. Your IP address is transmitted to these providers when loading. Legal basis: Art. 6(1)(f) GDPR. The optional background music (Pixabay) is only loaded if you press the play button.</p></div>
+          <div><p class="text-slate-300 font-semibold" data-i18n="dp4h">4. No cookies, no tracking</p><p data-i18n="dp4">This site sets no cookies, uses no analytics or tracking services, has no contact form and embeds no social media plug-ins.</p></div>
+          <div><p class="text-slate-300 font-semibold" data-i18n="dp5h">5. Contact by email</p><p data-i18n="dp5">If you email me, your details are processed to handle your request (Art. 6(1)(b) or (f) GDPR) and deleted once no longer required.</p></div>
+          <div><p class="text-slate-300 font-semibold" data-i18n="dp6h">6. Your rights</p><p data-i18n="dp6">You have the right of access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction (Art. 18), data portability (Art. 20) and objection (Art. 21) as well as the right to lodge a complaint with a supervisory authority (Art. 77 GDPR), e.g. the State Commissioner for Data Protection and Access to Information of Brandenburg.</p></div>
         </div>
       </div>
-      <div class="border-t border-slate-900 mt-8 pt-6 flex justify-between">
+
+      <div class="border-t border-slate-900 mt-8 pt-6 flex flex-col sm:flex-row justify-between gap-2">
         <p>© 2026 Syed Muhammad Baqar Ali Shah.</p>
         <p class="font-mono text-slate-600">D3.js · HTML5 · Tailwind CSS</p>
       </div>
@@ -578,287 +544,390 @@
   </footer>
 
   <script>
-    lucide.createIcons();
-
-    // Scroll Progress
-    window.addEventListener('scroll', () => {
-      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      document.getElementById('scroll-progress').style.width = scrolled + '%';
-    });
-
-    // D3.js EXPANDED KNOWLEDGE GRAPH MIND MAP
-    const d3Data = {
-      nodes: [
-        { id: "Baqar Shah", group: 0, size: 26 },
-        { id: "E-Commerce", group: 1, size: 18 },
-        { id: "Shopify Plus", group: 1, size: 12 },
-        { id: "TikTok Shop", group: 1, size: 12 },
-        { id: "eBay US", group: 1, size: 12 },
-        { id: "Supply Chain", group: 1, size: 12 },
-        { id: "Catalog Mgmt (12k SKUs)", group: 1, size: 12 },
-        { id: "MarTech", group: 2, size: 18 },
-        { id: "Meta Ads (CBO)", group: 2, size: 12 },
-        { id: "HubSpot CRM", group: 2, size: 12 },
-        { id: "Klaviyo Flows", group: 2, size: 12 },
-        { id: "A/B Testing", group: 2, size: 12 },
-        { id: "Conversion Rate (CRO)", group: 2, size: 12 },
-        { id: "AI & Data", group: 3, size: 18 },
-        { id: "SmartPLS (SEM)", group: 3, size: 12 },
-        { id: "GA4 Analytics", group: 3, size: 12 },
-        { id: "Predictive AI", group: 3, size: 12 },
-        { id: "Python / SQL", group: 3, size: 12 },
-        { id: "Data Visualization", group: 3, size: 12 },
-        { id: "European Strategy", group: 4, size: 18 },
-        { id: "GDPR Compliance", group: 4, size: 12 },
-        { id: "Agile Scrum", group: 4, size: 12 },
-        { id: "Consumer Behavior", group: 4, size: 12 },
-        { id: "Cross-Border Logistics", group: 4, size: 12 }
-      ],
-      links: [
-        { source: "Baqar Shah", target: "E-Commerce" },
-        { source: "Baqar Shah", target: "MarTech" },
-        { source: "Baqar Shah", target: "AI & Data" },
-        { source: "Baqar Shah", target: "European Strategy" },
-        { source: "E-Commerce", target: "Shopify Plus" },
-        { source: "E-Commerce", target: "TikTok Shop" },
-        { source: "E-Commerce", target: "eBay US" },
-        { source: "E-Commerce", target: "Supply Chain" },
-        { source: "E-Commerce", target: "Catalog Mgmt (12k SKUs)" },
-        { source: "MarTech", target: "Meta Ads (CBO)" },
-        { source: "MarTech", target: "HubSpot CRM" },
-        { source: "MarTech", target: "Klaviyo Flows" },
-        { source: "MarTech", target: "A/B Testing" },
-        { source: "MarTech", target: "Conversion Rate (CRO)" },
-        { source: "AI & Data", target: "SmartPLS (SEM)" },
-        { source: "AI & Data", target: "GA4 Analytics" },
-        { source: "AI & Data", target: "Predictive AI" },
-        { source: "AI & Data", target: "Python / SQL" },
-        { source: "AI & Data", target: "Data Visualization" },
-        { source: "European Strategy", target: "GDPR Compliance" },
-        { source: "European Strategy", target: "Agile Scrum" },
-        { source: "European Strategy", target: "Consumer Behavior" },
-        { source: "European Strategy", target: "Cross-Border Logistics" },
-        { source: "Shopify Plus", target: "GA4 Analytics" },
-        { source: "Meta Ads (CBO)", target: "Shopify Plus" },
-        { source: "A/B Testing", target: "Conversion Rate (CRO)" },
-        { source: "Predictive AI", target: "Consumer Behavior" }
-      ]
-    };
-
-    const width = document.getElementById('d3-container').clientWidth;
-    const height = 650;
-    const svg = d3.select("#d3-container").append("svg").attr("width", width).attr("height", height).call(d3.zoom().on("zoom", (event) => { g.attr("transform", event.transform); })).append("g");
-    const g = svg.append("g");
-    
-    const color = d3.scaleOrdinal().domain([0,1,2,3,4]).range(["#f97316", "#fb923c", "#fdba74", "#ea580c", "#c2410c"]);
-
-    const simulation = d3.forceSimulation(d3Data.nodes)
-      .force("link", d3.forceLink(d3Data.links).id(d => d.id).distance(95))
-      .force("charge", d3.forceManyBody().strength(-380))
-      .force("center", d3.forceCenter(width / 2, height / 2));
-
-    const link = g.append("g").attr("class", "links").selectAll("line").data(d3Data.links).enter().append("line").attr("class", "link");
-    const node = g.append("g").attr("class", "nodes").selectAll("g").data(d3Data.nodes).enter().append("g")
-      .call(d3.drag().on("start", dragstarted).on("drag", dragged).on("end", dragended));
-
-    node.append("circle").attr("r", d => d.size).attr("fill", d => color(d.group));
-    node.append("text").text(d => d.id).attr('x', 18).attr('y', 4).attr('fill', '#ffffff').style('font-weight', '600').style('text-shadow', '0px 2px 4px rgba(0,0,0,0.9)');
-
-    simulation.on("tick", () => {
-      link.attr("x1", d => d.source.x).attr("y1", d => d.source.y).attr("x2", d => d.target.x).attr("y2", d => d.target.y);
-      node.attr("transform", d => `translate(${d.x},${d.y})`);
-    });
-
-    function dragstarted(event, d) { if (!event.active) simulation.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; }
-    function dragged(event, d) { d.fx = event.x; d.fy = event.y; }
-    function dragended(event, d) { if (!event.active) simulation.alphaTarget(0); d.fx = null; d.fy = null; }
-
-    // WATER RIPPLE EFFECT
-    const canvas = document.getElementById('water-canvas');
-    const ctx = canvas.getContext('2d');
-    let ripples = [];
-    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    window.addEventListener('mousemove', e => {
-      if (Math.random() > 0.7) {
-        ripples.push({ x: e.clientX, y: e.clientY, radius: 2, maxRadius: Math.random() * 30 + 20, alpha: 0.35, speed: Math.random() * 1.5 + 0.5 });
-      }
-    });
-    function animateWater() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const r = ripples[i];
-        r.radius += r.speed; r.alpha -= 0.01;
-        if (r.alpha <= 0 || r.radius >= r.maxRadius) { ripples.splice(i, 1); continue; }
-        ctx.beginPath(); ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(251, 146, 60, ${r.alpha})`; ctx.lineWidth = 1.5; ctx.stroke();
-      }
-      requestAnimationFrame(animateWater);
-    }
-    animateWater();
-
-    // LIGHTBOX LOGIC
-    const neelumImages = [
-      { src: "neelam1.JPG", caption: "Neelum Valley Mountain Pass" },
-      { src: "neelam2.jpg", caption: "Expedition II" },
-      { src: "neelam3.JPG", caption: "River Basin" },
-      { src: "neelam4.jpg", caption: "Altitude Contingency" },
-      { src: "neelam5.JPG", caption: "The Ascent" }
-    ];
-
-    let currentGallery = [];
-    let currentSlide = 0;
-    let isGallery = false;
-
-    function openLightboxGallery(index, galleryArray) {
-      isGallery = true;
-      currentGallery = galleryArray;
-      currentSlide = index;
-      document.getElementById('lb-prev').style.display = 'block';
-      document.getElementById('lb-next').style.display = 'block';
-      updateLightbox();
-      document.getElementById('lightbox-modal').classList.remove('hidden');
-    }
-
-    function openLightboxArtifact(imgSrc, captionText) {
-      isGallery = false;
-      document.getElementById('lb-prev').style.display = 'none';
-      document.getElementById('lb-next').style.display = 'none';
-      document.getElementById('lightbox-img').src = imgSrc;
-      document.getElementById('lightbox-caption').innerText = captionText;
-      document.getElementById('lightbox-modal').classList.remove('hidden');
-    }
-
-    function closeLightbox() { document.getElementById('lightbox-modal').classList.add('hidden'); }
-    function nextSlide() { if(isGallery){ currentSlide = (currentSlide + 1) % currentGallery.length; updateLightbox(); } }
-    function prevSlide() { if(isGallery){ currentSlide = (currentSlide - 1 + currentGallery.length) % currentGallery.length; updateLightbox(); } }
-    function updateLightbox() {
-      document.getElementById('lightbox-img').src = currentGallery[currentSlide].src;
-      document.getElementById('lightbox-caption').innerText = currentGallery[currentSlide].caption;
-    }
-
-    window.addEventListener('keydown', e => {
-      if (document.getElementById('lightbox-modal').classList.contains('hidden')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowRight') nextSlide();
-      if (e.key === 'ArrowLeft') prevSlide();
-    });
-
-    // FULL SITE TRANSLATION DICTIONARY
-    const dict = {
-      nav_story: { en: "Story", de: "Geschichte" },
-      nav_trajectory: { en: "Trajectory", de: "Verlauf" },
-      nav_experience: { en: "Experience", de: "Erfahrung" },
-      nav_evidence: { en: "Evidence", de: "Beweise" },
-      hero_badge: { en: "The biggest campaign I managed was starting over in Germany.", de: "Die größte Kampagne war der Neuanfang in Deutschland." },
-      hero_title1: { en: "E-Commerce Operations", de: "E-Commerce Operations" },
-      hero_title2: { en: "& MarTech Specialist", de: "& MarTech Spezialist" },
-      hero_desc: { en: "Bridging 4+ years of hands-on marketplace scaling with European business compliance, predictive AI personalization research, and automated growth funnels.", de: "Verbindung von 4+ Jahren Marktplatz-Skalierung mit europäischer Compliance und KI-Forschung." },
-      stat1: { en: "Multi-Channel GMV", de: "Multi-Channel GMV" },
-      stat2: { en: "Managed Ad Spend", de: "Verwaltetes Ad-Budget" },
-      stat3: { en: "Active Listings", de: "Aktive Listings" },
-      stat4: { en: "MBA (Pakistan)", de: "MBA (Pakistan)" },
-      hero_subtext: { en: "*Metrics reflect verified operational scale across independent retail catalogs. The 1.00 CGPA (Summa Cum Laude) was achieved during my MBA in Pakistan...", de: "*Die Metriken spiegeln die verifizierte operative Skalierung wider. Der 1.00 CGPA (Summa Cum Laude) wurde im MBA in Pakistan erreicht..." },
-      mtn_sub: { en: "Perspective & Character", de: "Perspektive & Charakter" },
-      mtn_title: { en: "The Mountain of Destiny", de: "Der Schicksalsberg" },
-      mtn_p1: { 
-        en: "In climbing history, Nanga Parbat is famously known as the <em>Schicksalsberg</em> (Mountain of Destiny)—a place of extreme ambition and unforgiving risk. While I haven't conquered its peak, my expeditions through the surrounding high-altitude valleys taught me the ultimate lesson in risk management. Up there, weather changes in minutes, and survival depends entirely on agile contingency planning.", 
-        de: "In der Klettergeschichte ist der Nanga Parbat als <em>Schicksalsberg</em> bekannt—ein Ort extremer Ambitionen und unerbittlicher Risiken. Obwohl ich den Gipfel nicht bezwungen habe, lehrten mich meine Expeditionen in den umliegenden Hochtälern die ultimative Lektion im Risikomanagement." 
-      },
-      mtn_p2: { en: "Scaling high-velocity e-commerce operations presents the exact same dynamic. When ad algorithms crash, supply chains break, or acquisition costs spike, panic isn't an option. You trust your data, adapt the system, and keep climbing. I bring this exact resilience to European marketing operations.", de: "Die Skalierung von E-Commerce-Operationen bietet die gleiche Dynamik. Wenn Algorithmen abstürzen oder Lieferketten brechen, ist Panik keine Option." },
-      mtn_note: { en: "The Ultimate Test", de: "Der ultimative Test" },
-      flight_sub: { en: "Global Trajectory", de: "Globale Flugbahn" },
-      flight_title: { en: "Intercontinental Flight Path", de: "Interkontinentale Flugroute" },
-      node1_desc: { en: "B.Com Operations", de: "B.Com Operations" },
-      node2_desc: { en: "MBA Summa Cum Laude", de: "MBA Summa Cum Laude" },
-      node3_desc: { en: "M.Sc. European Business Management", de: "M.Sc. European Business" },
-      exp_sub: { en: "Career Progression", de: "Karriereverlauf" },
-      exp_title: { en: "The Experience Staircase", de: "Die Erfahrungstreppe" },
-      job1_date: { en: "Apr 2026 – Present · Germany", de: "Apr 2026 – Heute · Deutschland" },
-      job1_title: { en: "M.Sc. European Business Management · TH Wildau", de: "M.Sc. European Business · TH Wildau" },
-      job1_desc: { en: "Advancing technical expertise in Data Science and Artificial Intelligence, International Marketing Strategy, and EU Regulatory Frameworks (GDPR/DSA), building high-converting, compliant automated personalization engines.", de: "Vertiefung der technischen Expertise in Data Science und KI, Internationale Marketingstrategie und EU-Regulierungsrahmen..." },
-      job2_date: { en: "Jul 2023 – Mar 2026 · Semicolon Tech", de: "Jul 2023 – Mär 2026 · Semicolon Tech" },
-      job2_title: { en: "Growth Marketing Manager", de: "Growth Marketing Manager" },
-      job2_desc: { en: "Directed international digital growth across North American and British retail accounts. Managed over €380,000+ in cumulative ad spend across Meta Ads and Amazon Sponsored Products. Elevated conversion rates by 25% and scaled acquisition by 76% YoY.", de: "Leitete internationales digitales Wachstum in Nordamerika und UK. Verwaltete über €380.000+ an kumulierten Werbeausgaben..." },
-      job3_date: { en: "Aug 2020 – Jun 2023 · Semicolon Tech", de: "Aug 2020 – Jun 2023 · Semicolon Tech" },
-      job3_title: { en: "E-Commerce Project Manager", de: "E-Commerce Projektmanager" },
-      job3_desc: { en: "Managed catalog operations and storefront launches across Shopify, Amazon, and eBay, orchestrating over 12,000+ SKUs. Streamlined multi-channel product rollouts and drove 92% sales expansion through cohort segmentation.", de: "Leitete Katalogoperationen über Shopify, Amazon und eBay (12.000+ SKUs). Erzielte 92% Umsatzwachstum." },
-      job4_date: { en: "Jul 2019 – Aug 2019 · Meezan Bank Ltd.", de: "Jul 2019 – Aug 2019 · Meezan Bank" },
-      job4_title: { en: "Operations & Retail Banking Intern", de: "Praktikant im Retail Banking" },
-      job4_desc: { en: "Completed an 8-week rotational internship covering branch cash-flow reconciliation, client compliance verification, and commercial banking systems, building a rigorous operational foundation.", de: "Absolvierte ein 8-wöchiges Praktikum in der Filial-Kassenabstimmung..." },
-      graph_sub: { en: "System Map", de: "Systemkarte" },
-      graph_title: { en: "Interactive Knowledge Graph", de: "Interaktiver Wissensgraph" },
-      graph_desc: { en: "Drag, pull, and zoom nodes to explore the operational ecosystem.", de: "Ziehen und zoomen Sie Knotenpunkte, um das Ökosystem zu erkunden." },
-      ev_sub: { en: "Verified Evidence", de: "Verifizierte Beweise" },
-      ev_title: { en: "Operational Case Studies", de: "Operative Fallstudien" },
-      case1_title: { en: "Multi-Channel Scaling", de: "Multi-Channel Skalierung" },
-      case1_desc: { en: "Directed digital growth across North American and UK retail accounts. Orchestrated high-velocity sales across TikTok Shop and eBay US, managing massive catalogs and achieving a verified <strong class='text-brand-400'>$5.3M+ GMV</strong>.", de: "Steuerte digitales Wachstum in nordamerikanischen und britischen Accounts..." },
-      case2_title: { en: "Paid Media & PPC", de: "Paid Media & PPC" },
-      case2_desc: { en: "Restructured ad allocations via systematic A/B testing (CBO, TOF lookalikes) managing €380k+ in Meta Ads.", de: "Umstrukturierte Anzeigenverteilung durch A/B-Tests für €380k+ in Meta Ads." },
-      case3_title: { en: "MBA Thesis: SEM Path Model (SmartPLS)", de: "MBA Thesis: SEM Pfadmodell (SmartPLS)" },
-      case3_desc: { en: "Empirical SEM model proving Customer Engagement drives AI Personalization (β = 0.835) and Purchase Intention.", de: "Empirisches SEM-Modell, das beweist, dass Customer Engagement KI-Personalisierung antreibt." },
-      cred_sub: { en: "Verified Proof", de: "Geprüfter Nachweis" },
-      cred_title: { en: "Licenses & Endorsements", de: "Lizenzen & Empfehlungen" },
-      quote1: { en: "\"Recognized for exceptional leadership in driving customer acquisition...\"", de: "\"Anerkannt für außergewöhnliche Führung bei der Kundengewinnung...\"" },
-      quote2: { en: "\"Praised for sustained leadership, academic excellence leading to Summa Cum Laude honors...\"", de: "\"Gelobt für anhaltende Führung und akademische Exzellenz (Summa Cum Laude)...\"" },
-      imp_title: { en: "Impressum / Legal Disclosure", de: "Impressum / Rechtliche Hinweise" },
-      imp_law: { en: "Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG):", de: "Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG):" },
-      hero_card_title: { en: "M.Sc. Candidate · TH Wildau", de: "M.Sc. Kandidat · TH Wildau" },
-      hero_card_desc: { en: "European Business Management", de: "European Business Management" }
-    };
-
+    /* ---------- Language ---------- */
     let isGerman = false;
-    function toggleLanguage() {
-      isGerman = !isGerman;
-      document.getElementById('lang-btn').innerText = isGerman ? "DE|EN" : "EN|DE";
-      if(isGerman) document.getElementById('lang-btn').classList.add('text-brand-400');
-      else document.getElementById('lang-btn').classList.remove('text-brand-400');
-      
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if(dict[key]) el.innerHTML = isGerman ? dict[key].de : dict[key].en;
+    const DE = {
+      nav_story:"Geschichte", nav_trajectory:"Verlauf", nav_experience:"Erfahrung", nav_evidence:"Beweise",
+      h1_role:"E-Commerce Operations & Performance Marketing Spezialist",
+      hero_pos:"Skalierung von Marktplätzen, Paid Acquisition und datengetriebenem Wachstum auf internationalen Märkten.",
+      hero_degree:"M.A.-Kandidat · European Business Management · TH Wildau, Deutschland",
+      m1:"Multi-Channel GMV (belegt)", m2:"Verwaltetes Paid-Media-Budget", m3:"Conversion-Rate-Steigerung", m4:"Aktive Listings",
+      cta_cv:"CV herunterladen (PDF)", cta_contact:"Kontakt",
+      hero_card_title:"M.A.-Kandidat · TH Wildau", hero_card_desc:"European Business Management",
+      prof_h:"Berufliches Profil",
+      prof_p:"Baqar Shah ist E-Commerce- und Performance-Marketing-Experte in Wildau und absolviert derzeit den M.A. European Business Management an der TH Wildau. Mit über 4 Jahren bei Semicolon Tech koordinierte er Marktplatz-Operationen über 6.282 aktive Listings, verwaltete mehr als 380.000 $ Paid Media für nordamerikanische und britische Retail-Accounts und trug zu 5,3 Mio. $+ berichtetem Multi-Channel-GMV bei; die Conversion Rate stieg um 25 %.",
+      hook:"Die größte Kampagne, die ich geleitet habe, war der Neuanfang in Deutschland.",
+      mtn_sub:"Perspektive & Charakter", mtn_title:"Der Schicksalsberg",
+      mtn_p1:"Der Nanga Parbat gilt in der Klettergeschichte als <em>Schicksalsberg</em> – ein Ort extremer Ambitionen und unerbittlicher Risiken. Den Gipfel habe ich nicht bezwungen, doch meine Expeditionen in den umliegenden Hochtälern lehrten mich Risikomanagement aus erster Hand: Das Wetter schlägt in Minuten um, und Überleben hängt von agiler Notfallplanung ab.",
+      mtn_p2:"Dieselbe Disziplin wende ich im E-Commerce-Wachstum an: operative Risiken früh erkennen, Budgets anhand von Leistungsdaten umschichten und die Marktplatzstrategie anpassen, wenn sich Bedingungen ändern.",
+      mtn_note:"Operative Resilienz",
+      flight_sub:"Globaler Werdegang", flight_title:"Von Jhelum nach Berlin", replay:"Flug wiederholen",
+      s1_t:"B.Com · Fundament in Operations", s2_t:"MBA (Pakistan) · Summa Cum Laude · CGPA 4,00/4,00", s3_t:"M.A. European Business Management",
+      exp_sub:"Karriereverlauf", exp_title:"Berufserfahrung",
+      job1_date:"Apr 2026 – Heute · Deutschland", job1_title:"M.A. European Business Management · TH Wildau",
+      job1_desc:"Vertiefung in Data Science und Künstlicher Intelligenz, internationaler Marketingstrategie und EU-Regulierung (DSGVO/DSA) für konforme, datengetriebene Personalisierung.",
+      job2_date:"Jul 2023 – Mär 2026 · Semicolon Tech", job2_title:"Growth Marketing Manager",
+      job2_desc:"Leitete internationales digitales Wachstum für Retail-Accounts in Nordamerika und Großbritannien. Verwaltete insgesamt 380.000 $+ Werbebudget über Meta Ads und Amazon Sponsored Products. Steigerte die Conversion Rate um 25 % und die Kundengewinnung um 76 % im Jahresvergleich.",
+      job3_date:"Aug 2020 – Jun 2023 · Semicolon Tech", job3_title:"E-Commerce Projektmanager",
+      job3_desc:"Leitete Katalogoperationen und Storefront-Launches auf Shopify, Amazon und eBay und koordinierte 12.000+ SKUs. Optimierte Multi-Channel-Produkteinführungen und erzielte 92 % Umsatzwachstum durch Kohortensegmentierung.",
+      job4_date:"Jul 2019 – Aug 2019 · Meezan Bank Ltd.", job4_title:"Praktikant Operations & Retail Banking",
+      job4_desc:"8-wöchiges Rotationspraktikum: Kassenabstimmung, Compliance-Prüfung von Kunden und Systeme des Commercial Banking.",
+      graph_sub:"Systemkarte", graph_title:"Wie meine Skills zu Ergebnissen führen",
+      graph_desc:"Cluster anfahren, um die Zusammenhänge zu sehen. Knoten lassen sich ziehen und federn zurück.",
+      outcomes:"Ergebnisse", o1:"GMV (belegt)", o2:"Conversion", o3:"Akquise-Effizienz", o4:"Operative Größe (Listings)",
+      ev_sub:"Verifizierte Nachweise", ev_title:"Operative Fallstudien", open_case:"Fallstudie öffnen",
+      c1_t:"TikTok Shop & eBay US: Multi-Channel-Skalierung",
+      c1_r:"Koordinierte Marktplatz-Operationen über 6.282 aktive Listings und trug zu 5,3 Mio. $+ berichtetem GMV bei.",
+      c2_t:"Meta Ads & Amazon Sponsored Products: Paid-Media-Management",
+      c2_r:"Verwaltete 380.000 $+ Werbebudget für nordamerikanische und britische Retail-Accounts; Conversion Rate +25 %, Kundengewinnung +76 % im Jahresvergleich.",
+      c3_t:"MBA-Thesis: KI-Personalisierung & Kaufabsicht (SEM)",
+      c3_r:"Strukturgleichungsmodellierung (SEM) zur Untersuchung von Customer Engagement, KI-gestützter Personalisierung und Kaufabsicht; starker positiver Pfadkoeffizient (β = 0,835) von Customer Engagement zur Wirksamkeit der KI-Personalisierung.",
+      gal_sub:"Visuelle Nachweise & Expeditionen", gal_title:"Neelum-Tal-Expeditionen", gal_hint:"Foto antippen oder darüberfahren.",
+      cred_sub:"Geprüfter Nachweis", cred_title:"Zertifikate & Empfehlungen",
+      quote1:"„Anerkannt für außergewöhnliche Führung bei der Kundengewinnung und dem digitalen Wachstum über internationale E-Commerce-Kanäle, mit bis zu 39 % Umsatzbeschleunigung im ersten Betriebszyklus.“",
+      quote2:"„Gelobt für anhaltende Führung, akademische Exzellenz mit Summa-Cum-Laude-Auszeichnung (CGPA 4,00/4,00) und innovative empirische Forschung zu KI-gestützter Personalisierung in digitalen Marktplätzen.“",
+      to_top:"Nach oben ↑", imp_title:"Impressum / Rechtliche Hinweise", imp_note:"Akademisches Portfolio-Projekt der TH Wildau.",
+      dp_title:"Datenschutzerklärung",
+      dp1h:"1. Verantwortlicher", dp1:"Syed Muhammad Baqar Ali Shah, Schillerallee 1, 15745 Wildau, Deutschland, baaqi55@gmail.com.",
+      dp2h:"2. Hosting (GitHub Pages)", dp2:"Diese Website wird über GitHub Pages gehostet (GitHub, Inc., USA). Beim Aufruf verarbeitet der Hosting-Anbieter technisch notwendige Daten (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Datei, Browsertyp) in Server-Logfiles. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung). Eine Übermittlung in die USA kann nicht ausgeschlossen werden.",
+      dp3h:"3. Externe Ressourcen", dp3:"Zur Darstellung werden Schriftarten von Google Fonts (Google Ireland Ltd.) sowie Skripte und Kartendaten von cdn.tailwindcss.com, unpkg.com, cdn.jsdelivr.net und d3js.org geladen. Dabei wird Ihre IP-Adresse an die Anbieter übermittelt. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Die optionale Hintergrundmusik (Pixabay) wird nur geladen, wenn Sie selbst auf Wiedergabe klicken.",
+      dp4h:"4. Keine Cookies, kein Tracking", dp4:"Diese Website setzt keine Cookies, nutzt keine Analyse- oder Tracking-Dienste, bietet kein Kontaktformular und bindet keine Social-Media-Plug-ins ein.",
+      dp5h:"5. Kontakt per E-Mail", dp5:"Wenn Sie mir eine E-Mail senden, werden Ihre Angaben zur Bearbeitung Ihrer Anfrage verarbeitet (Art. 6 Abs. 1 lit. b bzw. f DSGVO) und gelöscht, sobald sie nicht mehr erforderlich sind.",
+      dp6h:"6. Ihre Rechte", dp6:"Sie haben das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21) sowie das Recht auf Beschwerde bei einer Aufsichtsbehörde (Art. 77 DSGVO), z. B. der Landesbeauftragten für Datenschutz und für das Recht auf Akteneinsicht Brandenburg."
+    };
+    const GRAPH_INFO = {
+      def:{ en:"Hover a cluster to see how it connects to the outcomes below.", de:"Cluster anfahren, um die Verbindung zu den Ergebnissen zu sehen." },
+      ops:{ en:"Marketplace Operations: TikTok Shop, eBay US and Shopify catalog work across 12,000+ SKUs and 6,282 active listings, supporting $5.3M+ in reported GMV.", de:"Marktplatz-Operationen: Katalogarbeit auf TikTok Shop, eBay US und Shopify über 12.000+ SKUs und 6.282 aktive Listings, mit Beitrag zu 5,3 Mio. $+ berichtetem GMV." },
+      ads:{ en:"Paid Media: $380,000+ managed on Meta Ads and Amazon Sponsored Products. A/B testing and CRO lifted conversion by 25% and acquisition by 76% YoY.", de:"Paid Media: 380.000 $+ verwaltet auf Meta Ads und Amazon Sponsored Products. A/B-Tests und CRO steigerten Conversion um 25 % und Akquise um 76 % im Jahresvergleich." },
+      data:{ en:"Data & AI: GA4 analytics, PLS-SEM research and predictive personalization turn performance data into budget and strategy decisions.", de:"Data & AI: GA4-Analysen, PLS-SEM-Forschung und prädiktive Personalisierung machen Leistungsdaten zu Budget- und Strategieentscheidungen." }
+    };
+    function applyLang(){
+      document.documentElement.lang = isGerman ? 'de' : 'en';
+      document.getElementById('lang-btn').textContent = isGerman ? 'DE|EN' : 'EN|DE';
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        if(el.dataset.en===undefined) el.dataset.en = el.innerHTML;
+        const k = el.dataset.i18n;
+        el.innerHTML = (isGerman && DE[k]) ? DE[k] : el.dataset.en;
       });
+      const gi=document.getElementById('graph-info'); if(gi && gi.dataset.default) gi.textContent = GRAPH_INFO.def[isGerman?'de':'en'];
+      if(currentCase) openCase(currentCase);
+    }
+    function toggleLanguage(){ isGerman=!isGerman; applyLang(); }
+
+    /* ---------- Case studies ---------- */
+    let currentCase=null;
+    const CASES = {
+      tiktok:{
+        title:{en:"TikTok Shop & eBay US: Multi-Channel Scaling",de:"TikTok Shop & eBay US: Multi-Channel-Skalierung"},
+        period:"Jul 2023 – Mar 2026 · Semicolon Tech",
+        challenge:{en:"Scale sales across TikTok Shop and eBay US for North American and UK retail accounts while keeping a large catalog accurate and consistent.",de:"Verkäufe auf TikTok Shop und eBay US für nordamerikanische und britische Retail-Accounts skalieren und dabei einen großen Katalog korrekt und konsistent halten."},
+        strategy:{en:"Standardize listing operations across both marketplaces and prioritize channels and products using performance data.",de:"Listing-Prozesse über beide Marktplätze standardisieren und Kanäle sowie Produkte anhand von Leistungsdaten priorisieren."},
+        execution:{en:"Coordinated catalog and listing operations across 6,282 active listings and managed day-to-day marketplace workflows.",de:"Koordinierte Katalog- und Listing-Operationen über 6.282 aktive Listings und steuerte die täglichen Marktplatz-Abläufe."},
+        results:{en:"Contributed to $5.3M+ in reported multi-channel GMV across 6,282 active listings.",de:"Trug zu 5,3 Mio. $+ berichtetem Multi-Channel-GMV über 6.282 aktive Listings bei."},
+        evidence:[
+          {src:"proof-tiktok.jpg",alt:"TikTok Shop analytics dashboard",cap:{en:"TikTok Shop analytics: reported GMV supporting the $5.3M+ figure.",de:"TikTok-Shop-Analytics: berichteter GMV als Beleg für die 5,3 Mio. $+."}},
+          {src:"proof-ebay.jpg",alt:"eBay seller dashboard showing active listings",cap:{en:"eBay seller dashboard: active listing volume.",de:"eBay-Seller-Dashboard: Anzahl aktiver Listings."}}
+        ]
+      },
+      meta:{
+        title:{en:"Meta Ads & Amazon Sponsored Products: Paid Media Management",de:"Meta Ads & Amazon Sponsored Products: Paid-Media-Management"},
+        period:"Jul 2023 – Mar 2026 · Semicolon Tech",
+        challenge:{en:"Improve the return on a growing paid media budget while scaling customer acquisition in the US and UK.",de:"Den Return eines wachsenden Paid-Media-Budgets verbessern und gleichzeitig die Kundengewinnung in den USA und Großbritannien skalieren."},
+        strategy:{en:"Restructure budget allocation through systematic A/B testing (CBO, top-of-funnel lookalike audiences).",de:"Budgetverteilung durch systematische A/B-Tests neu strukturieren (CBO, Top-of-Funnel-Lookalike-Zielgruppen)."},
+        execution:{en:"Managed campaign setup, budget allocation and testing across Meta Ads and Amazon Sponsored Products.",de:"Verantwortete Kampagnen-Setup, Budgetverteilung und Tests auf Meta Ads und Amazon Sponsored Products."},
+        results:{en:"$380,000+ in cumulative ad spend managed; conversion rate +25%; customer acquisition +76% YoY.",de:"380.000 $+ Werbebudget verwaltet; Conversion Rate +25 %; Kundengewinnung +76 % im Jahresvergleich."},
+        evidence:[{src:"proof-meta.jpg",alt:"Meta Ads Manager campaign overview",cap:{en:"Meta Ads Manager: campaign optimization and scaling.",de:"Meta Ads Manager: Kampagnenoptimierung und Skalierung."}}]
+      },
+      thesis:{
+        title:{en:"MBA Thesis: AI Personalization & Purchase Intention (SEM)",de:"MBA-Thesis: KI-Personalisierung & Kaufabsicht (SEM)"},
+        period:"MBA · Pakistan",
+        challenge:{en:"Examine what makes AI-driven personalization effective for online shoppers in Pakistani e-commerce, including the role of privacy concerns.",de:"Untersuchen, was KI-gestützte Personalisierung für Online-Käufer im pakistanischen E-Commerce wirksam macht, einschließlich der Rolle von Datenschutzbedenken."},
+        strategy:{en:"Build a theory-based research model and test it empirically with PLS-SEM.",de:"Ein theoriegestütztes Forschungsmodell entwickeln und es empirisch mit PLS-SEM testen."},
+        execution:{en:"Designed the research model and estimated the structural model in SmartPLS.",de:"Entwickelte das Forschungsmodell und schätzte das Strukturmodell in SmartPLS."},
+        results:{en:"A strong positive path coefficient (β = 0.835) from customer engagement to AI personalization effectiveness. In plain language: in standardized terms, shoppers who are more engaged report markedly more effective personalization. The model supports the hypothesized relationship; it does not prove causation.",de:"Ein starker positiver Pfadkoeffizient (β = 0,835) von Customer Engagement zur Wirksamkeit der KI-Personalisierung. Vereinfacht: In standardisierten Werten berichten stärker engagierte Käufer deutlich wirksamere Personalisierung. Das Modell stützt die vermutete Beziehung, es beweist keine Kausalität."},
+        evidence:[{src:"proof-thesis.jpg",alt:"SmartPLS structural equation model path diagram",cap:{en:"SmartPLS path diagram: standardized path coefficients of the thesis model.",de:"SmartPLS-Pfaddiagramm: standardisierte Pfadkoeffizienten des Thesis-Modells."}}]
+      }
+    };
+    const LBL = { challenge:["Challenge","Herausforderung","target"], strategy:["Strategy","Strategie","compass"], execution:["Execution","Umsetzung","settings-2"], results:["Results","Ergebnisse","trending-up"], evidence:["Evidence","Nachweis","image"] };
+    function openCase(k){
+      currentCase=k; const c=CASES[k], L=isGerman?'de':'en', li=isGerman?1:0;
+      let h=`<button onclick="closeCase()" class="absolute top-4 right-4 p-3 rounded-full border border-slate-700 bg-surface-900 text-slate-300 hover:text-white z-10" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <p class="text-[11px] font-mono text-brand-400 uppercase pr-12">${c.period}</p>
+        <h3 class="text-2xl sm:text-3xl font-bold text-white font-serif mt-1 mb-6 pr-12">${c.title[L]}</h3><div class="space-y-5">`;
+      ['challenge','strategy','execution','results'].forEach(s=>{
+        h+=`<div class="flex gap-4"><div class="shrink-0 w-9 h-9 rounded-lg bg-surface-900 border border-slate-700 text-brand-400 flex items-center justify-center"><i data-lucide="${LBL[s][2]}" class="w-4 h-4"></i></div>
+          <div><p class="text-xs font-mono uppercase tracking-widest text-brand-300">${LBL[s][li]}</p><p class="text-sm text-slate-300 leading-relaxed mt-1">${c[s][L]}</p></div></div>`;
+      });
+      h+=`</div><p class="text-xs font-mono uppercase tracking-widest text-brand-300 mt-7 mb-3">${LBL.evidence[li]}</p><div class="grid gap-4">`;
+      c.evidence.forEach(e=>{ h+=`<figure><img src="${e.src}" alt="${e.alt}" class="w-full max-h-[420px] object-contain rounded-xl border border-slate-800 bg-surface-950"><figcaption class="text-xs text-slate-400 mt-2">${e.cap[L]}</figcaption></figure>`; });
+      h+='</div>';
+      document.getElementById('case-body').innerHTML=h;
+      const m=document.getElementById('case-modal'); m.classList.remove('hidden'); m.classList.add('block');
+      document.body.classList.add('modal-open'); lucide.createIcons();
+    }
+    function closeCase(){ currentCase=null; const m=document.getElementById('case-modal'); m.classList.add('hidden'); m.classList.remove('block'); document.body.classList.remove('modal-open'); }
+
+    /* ---------- Lightbox ---------- */
+    const neelumImages = [
+      { src:"neelam1.JPG", caption:"Neelum Valley mountain pass" },
+      { src:"neelam2.jpg", caption:"Expedition view" },
+      { src:"neelam3.JPG", caption:"River basin" },
+      { src:"neelam4.jpg", caption:"High-altitude landscape" },
+      { src:"neelam5.JPG", caption:"Ascent route" }
+    ];
+    let currentGallery=[], currentSlide=0, isGallery=false;
+    function showLB(){ const m=document.getElementById('lightbox-modal'); m.classList.remove('hidden'); m.classList.add('flex'); document.body.classList.add('modal-open'); }
+    function openLightboxGallery(i,arr){ isGallery=true; currentGallery=arr; currentSlide=i; lbNav(true); updateLightbox(); showLB(); }
+    function openLightboxArtifact(src,cap){ isGallery=false; lbNav(false); const im=document.getElementById('lightbox-img'); im.src=src; im.alt=cap; document.getElementById('lightbox-caption').textContent=cap; showLB(); }
+    function lbNav(v){ document.getElementById('lb-prev').style.display=v?'block':'none'; document.getElementById('lb-next').style.display=v?'block':'none'; }
+    function closeLightbox(){ const m=document.getElementById('lightbox-modal'); m.classList.add('hidden'); m.classList.remove('flex'); document.body.classList.remove('modal-open'); }
+    function nextSlide(){ if(isGallery){ currentSlide=(currentSlide+1)%currentGallery.length; updateLightbox(); } }
+    function prevSlide(){ if(isGallery){ currentSlide=(currentSlide-1+currentGallery.length)%currentGallery.length; updateLightbox(); } }
+    function updateLightbox(){ const im=document.getElementById('lightbox-img'); im.src=currentGallery[currentSlide].src; im.alt=currentGallery[currentSlide].caption; document.getElementById('lightbox-caption').textContent=currentGallery[currentSlide].caption; }
+    window.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){ closeLightbox(); closeCase(); }
+      if(!document.getElementById('lightbox-modal').classList.contains('hidden')){ if(e.key==='ArrowRight') nextSlide(); if(e.key==='ArrowLeft') prevSlide(); }
+    });
+    document.getElementById('lightbox-modal').addEventListener('click',e=>{ if(e.target.id==='lightbox-modal') closeLightbox(); });
+    document.getElementById('case-modal').addEventListener('click',e=>{ if(e.target.id==='case-modal' || e.target.parentElement.id==='case-modal') closeCase(); });
+    let tx=0; const lbm=document.getElementById('lightbox-modal');
+    lbm.addEventListener('touchstart',e=>{ tx=e.changedTouches[0].clientX; },{passive:true});
+    lbm.addEventListener('touchend',e=>{ const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50){ dx<0?nextSlide():prevSlide(); } },{passive:true});
+
+    /* ---------- Audio (muted by default, click to play) ---------- */
+    let isPlaying=false;
+    function toggleAudio(){
+      const a=document.getElementById('bg-audio'), b=document.getElementById('sound-btn'), ic=document.getElementById('sound-icon');
+      if(!isPlaying){ a.volume=.35; a.play().then(()=>{ isPlaying=true; ic.setAttribute('data-lucide','volume-2'); b.setAttribute('aria-pressed','true'); b.setAttribute('aria-label','Toggle background music (on)'); lucide.createIcons(); }).catch(()=>{}); }
+      else { a.pause(); isPlaying=false; ic.setAttribute('data-lucide','volume-x'); b.setAttribute('aria-pressed','false'); b.setAttribute('aria-label','Toggle background music (off)'); lucide.createIcons(); }
     }
 
-    // AUDIO TOAST HANDLER
-    const audio = document.getElementById('bg-audio');
-    const audioToast = document.getElementById('audio-toast');
-    let isPlaying = false;
-    
-    const startAudioInteraction = () => {
-      if (!isPlaying) {
-        audio.volume = 0.35;
-        audio.play().then(() => {
-          isPlaying = true;
-          document.getElementById('sound-icon').setAttribute('data-lucide', 'volume-2');
-          lucide.createIcons();
-          audioToast.style.opacity = '0';
-          setTimeout(() => audioToast.remove(), 500);
-        }).catch(err => console.log("Audio still blocked"));
-      }
-      document.body.removeEventListener('click', startAudioInteraction);
-      document.body.removeEventListener('keydown', startAudioInteraction);
-    };
-    document.body.addEventListener('click', startAudioInteraction);
-    document.body.addEventListener('keydown', startAudioInteraction);
-
-    function toggleAudio(e) {
-      e.stopPropagation();
-      if (!isPlaying) {
-        audio.volume = 0.35; audio.play();
-        isPlaying = true; 
-        document.getElementById('sound-icon').setAttribute('data-lucide', 'volume-2'); 
-      } else {
-        audio.pause(); 
-        isPlaying = false; 
-        document.getElementById('sound-icon').setAttribute('data-lucide', 'music'); 
-      }
+    /* ---------- Page init ---------- */
+    document.addEventListener('DOMContentLoaded',()=>{
       lucide.createIcons();
-      if(audioToast) { audioToast.style.opacity = '0'; setTimeout(() => audioToast.remove(), 500); }
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+      // Mobile menu
+      const mb=document.getElementById('menu-btn'), mm=document.getElementById('mobile-menu');
+      mb.addEventListener('click',()=>{ const o=mm.classList.toggle('hidden'); mb.setAttribute('aria-expanded', String(!o)); });
+      mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.add('hidden')));
+
+      // Scroll progress
+      const bar=document.getElementById('scroll-progress');
+      const onScroll=()=>{ const h=document.documentElement.scrollHeight-document.documentElement.clientHeight; bar.style.width=(h>0? (document.documentElement.scrollTop/h*100):0)+'%'; };
+      window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+      // Reveal + counters + active nav
+      const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:.12});
+      document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+      function animateCount(el){
+        if(reduced) return;
+        const to=parseFloat(el.dataset.to), dec=+el.dataset.dec||0, pre=el.dataset.prefix||'', suf=el.dataset.suffix||'', t0=performance.now();
+        (function f(t){ const p=Math.min(1,(t-t0)/1200), v=to*(1-Math.pow(1-p,3)); el.textContent=pre+(dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US'))+suf; if(p<1) requestAnimationFrame(f); })(t0);
+      }
+      const cio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ animateCount(e.target); cio.unobserve(e.target); } }),{threshold:.6});
+      document.querySelectorAll('.count').forEach(el=>cio.observe(el));
+
+      const links=[...document.querySelectorAll('.nav-link')];
+      const nio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.toggle('text-brand-400', l.dataset.nav===e.target.id)); } }),{rootMargin:'-40% 0px -55% 0px'});
+      ['about','flightpath','journey','evidence'].forEach(id=>{ const s=document.getElementById(id); if(s) nio.observe(s); });
+
+      // Card spotlight
+      document.addEventListener('pointermove',e=>{ const c=e.target.closest && e.target.closest('.card-spotlight'); if(c){ const r=c.getBoundingClientRect(); c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px'); } });
+
+      // Hero tilt
+      const tilt=document.getElementById('tilt');
+      if(fine && !reduced){
+        tilt.addEventListener('pointermove',e=>{ const r=tilt.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; tilt.style.transform=`rotateY(${x*12}deg) rotateX(${-y*12}deg)`; });
+        tilt.addEventListener('pointerleave',()=>{ tilt.style.transform=''; });
+      }
+
+      // Water ripple (desktop only, runs only while ripples exist)
+      if(fine && !reduced){
+        const cv=document.getElementById('water-canvas'), cx=cv.getContext('2d'); let rp=[], running=false;
+        const rs=()=>{ cv.width=innerWidth; cv.height=innerHeight; }; addEventListener('resize',rs); rs();
+        function loop(){ cx.clearRect(0,0,cv.width,cv.height);
+          for(let i=rp.length-1;i>=0;i--){ const r=rp[i]; r.radius+=r.speed; r.alpha-=.01; if(r.alpha<=0||r.radius>=r.max){ rp.splice(i,1); continue; } cx.beginPath(); cx.arc(r.x,r.y,r.radius,0,Math.PI*2); cx.strokeStyle=`rgba(251,146,60,${r.alpha})`; cx.lineWidth=1.5; cx.stroke(); }
+          if(rp.length){ requestAnimationFrame(loop); } else { running=false; } }
+        addEventListener('mousemove',e=>{ if(Math.random()>.7){ rp.push({x:e.clientX,y:e.clientY,radius:2,max:Math.random()*30+20,alpha:.35,speed:Math.random()*1.5+.5}); if(!running){ running=true; requestAnimationFrame(loop); } } });
+      }
+
+      // Lazy-init heavy visuals when near the viewport
+      const lazy=(id,fn)=>{ const el=document.getElementById(id); let done=false; const o=new IntersectionObserver(es=>{ if(es[0].isIntersecting&&!done){ done=true; fn(); o.disconnect(); } },{rootMargin:'400px'}); o.observe(el); };
+      lazy('flightpath',initMap);
+      lazy('mindmap',initGraph);
+    });
+
+    /* ---------- Real world map ---------- */
+    function initMap(){
+      const MAP_URL='https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json';
+      const wrap=document.getElementById('map-wrap');
+      const JH=[73.73,32.93], IS=[73.05,33.68], WI=[13.63,52.32];
+      const route={type:'LineString',coordinates:[JH,IS,WI]};
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const S={t:reduced?1:0,pause:0,visible:false,last:0,L:0,pathEl:null,prog:null,plane:null};
+      let countries=null;
+
+      fetch(MAP_URL).then(r=>r.json()).then(w=>{ countries=topojson.feature(w,w.objects.countries).features; draw(); })
+        .catch(()=>{ wrap.innerHTML='<p class="text-sm text-slate-400 p-6 text-center">Map data could not be loaded. Route: Jhelum → Islamabad → Wildau / Berlin.</p>'; });
+
+      function draw(){
+        if(!countries) return;
+        const W=wrap.clientWidth || wrap.parentElement.clientWidth; if(!W) return;
+        const H=Math.round(Math.min(Math.max(W*.62,250),600));
+        const proj=d3.geoMercator().fitExtent([[6,6],[W-6,H-6]],{type:'MultiPoint',coordinates:[[-12,14],[92,62]]});
+        const path=d3.geoPath(proj);
+        wrap.innerHTML='';
+        const svg=d3.select(wrap).append('svg').attr('width',W).attr('height',H).attr('role','img')
+          .attr('aria-label','World map: route from Jhelum and Islamabad, Pakistan to Wildau near Berlin, Germany');
+        svg.append('path').datum(d3.geoGraticule10()).attr('d',path).attr('class','graticule');
+        svg.append('g').selectAll('path').data(countries).join('path').attr('d',path)
+          .attr('class',d=>'country'+((d.properties.name==='Pakistan'||d.properties.name==='Germany')?' hl':''));
+
+        const d=path(route);
+        svg.append('path').attr('d',d).attr('fill','none').attr('stroke','rgba(251,146,60,.28)').attr('stroke-width',2).attr('stroke-dasharray','5 6');
+        S.pathEl=svg.append('path').attr('d',d).attr('fill','none').attr('stroke','transparent').node();
+        S.L=S.pathEl.getTotalLength();
+        S.prog=svg.append('path').attr('d',d).attr('fill','none').attr('stroke','#fb923c').attr('stroke-width',2.8).attr('stroke-linecap','round').attr('stroke-dasharray',S.L).attr('stroke-dashoffset',S.L);
+
+        const P=[proj(JH),proj(IS),proj(WI)];
+        const showLabels=W>=720;
+        const badgeOff=[[30,28],[30,-28],[0,34]];     // Jhelum, Islamabad, Wildau
+        const names=['Jhelum, PK','Islamabad, PK','Wildau / Berlin, DE'];
+
+        // Wildau pulse
+        svg.append('circle').attr('cx',P[2][0]).attr('cy',P[2][1]).attr('r',7).attr('fill','none').attr('stroke','#fb923c').attr('stroke-width',2).attr('class','pulse-ring');
+
+        P.forEach((p,i)=>{
+          const bx=p[0]+badgeOff[i][0], by=p[1]+badgeOff[i][1];
+          svg.append('line').attr('x1',p[0]).attr('y1',p[1]).attr('x2',bx).attr('y2',by).attr('stroke','rgba(243,244,246,.55)').attr('stroke-width',1);
+          svg.append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',4.5).attr('fill','#0f0f0f').attr('stroke','#fb923c').attr('stroke-width',2.5);
+          const g=svg.append('g').attr('class','badge').attr('data-i',i).attr('transform',`translate(${bx},${by})`);
+          g.append('circle').attr('r',11);
+          g.append('text').attr('text-anchor','middle').attr('dy','.35em').text(i+1);
+          if(showLabels){
+            svg.append('text').attr('class','map-label').attr('x',bx+17).attr('y',by+4.5).text(names[i]);
+          }
+        });
+
+        S.plane=svg.append('g').attr('class','plane');
+        S.plane.append('path').attr('d','M 12 0 L 3 -3 L -2 -11 L -5 -11 L -2 -3 L -9 -2 L -10 -4.5 L -12.5 -4.5 L -11 0 L -12.5 4.5 L -10 4.5 L -9 2 L -2 3 L -5 11 L -2 11 L 3 3 Z')
+          .attr('fill','#fb923c').attr('stroke','#0f0f0f').attr('stroke-width',1.2).attr('stroke-linejoin','round').attr('transform','scale(1.15)');
+        update();
+      }
+
+      function update(){
+        if(!S.pathEl) return;
+        const e=d3.easeCubicInOut(S.t), L=S.L;
+        const p=S.pathEl.getPointAtLength(L*e), a=S.pathEl.getPointAtLength(Math.max(0,L*e-3)), b=S.pathEl.getPointAtLength(Math.min(L,L*e+3));
+        const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+        S.plane.attr('transform',`translate(${p.x},${p.y}) rotate(${ang})`);
+        S.prog.attr('stroke-dashoffset',L*(1-e));
+      }
+      function tick(ts){
+        requestAnimationFrame(tick);
+        if(!S.visible||reduced) { S.last=ts; return; }
+        const dt=Math.min(.1,(ts-(S.last||ts))/1000); S.last=ts;
+        if(S.pause>0){ S.pause-=dt; if(S.pause<=0) S.t=0; else return; }
+        S.t+=dt/9; if(S.t>=1){ S.t=1; S.pause=2; }
+        update();
+      }
+      requestAnimationFrame(tick);
+
+      new IntersectionObserver(es=>{ S.visible=es[0].isIntersecting; },{threshold:.25}).observe(wrap);
+      document.getElementById('replay-btn').addEventListener('click',()=>{ S.t=0; S.pause=0; update(); });
+
+      // Sync step cards <-> map badges
+      document.querySelectorAll('.step-card').forEach(c=>{
+        const on=()=>{ const b=wrap.querySelectorAll('.badge')[+c.dataset.step]; if(b) b.classList.add('active'); };
+        const off=()=>wrap.querySelectorAll('.badge').forEach(b=>b.classList.remove('active'));
+        c.addEventListener('mouseenter',on); c.addEventListener('mouseleave',off); c.addEventListener('focus',on); c.addEventListener('blur',off);
+      });
+
+      let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(draw,200); });
+    }
+
+    /* ---------- Knowledge graph (no overlapping text) ---------- */
+    function initGraph(){
+      const box=document.getElementById('d3-container');
+      const info=document.getElementById('graph-info');
+      let sim=null, lastW=0;
+      const CL=[
+        {id:'ops', name:'Marketplace Operations', color:'#fb923c', angle:-150, leaves:['Shopify','TikTok Shop','eBay US','Catalog Mgmt','Supply Chain']},
+        {id:'ads', name:'Paid Media', color:'#fbbf24', angle:-30, leaves:['Meta Ads (CBO)','Amazon Ads','A/B Testing','CRO','CRM (HubSpot / Klaviyo)']},
+        {id:'data',name:'Data & AI', color:'#fb7185', angle:90, leaves:['GA4 Analytics','SmartPLS (SEM)','Predictive AI','Python / SQL','Data Viz']}
+      ];
+      function setInfo(k){ info.dataset.default = k?'' :'1'; info.textContent=(GRAPH_INFO[k||'def'])[isGerman?'de':'en']; }
+
+      function build(){
+        if(sim) sim.stop();
+        box.innerHTML='';
+        const W=box.clientWidth; lastW=W;
+        if(W<780) return;
+        const H=660, cx=W/2, cy=300;
+        const Lr=Math.max(80,Math.min(130,(W/2-170)/2)), hr=Lr*1.15, rad=a=>a*Math.PI/180;
+        const nodes=[{id:'root',type:'root',cluster:null,label:'Baqar Shah',r:36,color:'#f3f4f6',tx:cx,ty:cy}];
+        const links=[];
+        CL.forEach(c=>{
+          const hub={id:c.id,type:'hub',cluster:c.id,label:c.name,r:24,color:c.color,tx:cx+hr*Math.cos(rad(c.angle)),ty:cy+hr*Math.sin(rad(c.angle))};
+          nodes.push(hub); links.push({source:'root',target:hub.id,cluster:c.id});
+          c.leaves.forEach((lb,k)=>{
+            const ang=c.angle-60+120*k/(c.leaves.length-1);
+            const leaf={id:c.id+k,type:'leaf',cluster:c.id,label:lb,r:9,color:c.color,cos:Math.cos(rad(ang)),sin:Math.sin(rad(ang)),
+              tx:hub.tx+Lr*Math.cos(rad(ang)),ty:hub.ty+Lr*Math.sin(rad(ang))};
+            nodes.push(leaf); links.push({source:hub.id,target:leaf.id,cluster:c.id});
+          });
+        });
+        nodes.forEach(n=>{ n.x=cx+(Math.random()-.5)*20; n.y=cy+(Math.random()-.5)*20; });
+
+        const svg=d3.select(box).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label','Skills graph: Marketplace Operations, Paid Media and Data and AI clusters');
+        const link=svg.append('g').selectAll('line').data(links).join('line').attr('class','g-link');
+        const node=svg.append('g').selectAll('g').data(nodes).join('g').attr('class','g-node');
+        node.append('circle').attr('r',d=>d.r).attr('fill',d=>d.color).attr('stroke','#0f0f0f').attr('stroke-width',2);
+
+        node.each(function(d){
+          const g=d3.select(this);
+          if(d.type==='root'){
+            g.append('text').attr('text-anchor','middle').attr('y',-2).attr('font-size',12).attr('font-weight',700).attr('fill','#0a0a0a').text('Baqar');
+            g.append('text').attr('text-anchor','middle').attr('y',13).attr('font-size',12).attr('font-weight',700).attr('fill','#0a0a0a').text('Shah');
+          } else if(d.type==='hub'){
+            g.append('text').attr('class','g-label').attr('text-anchor','middle').attr('y',d.r+17).attr('font-size',13.5).attr('font-weight',700).attr('fill',d.color).text(d.label);
+          } else {
+            const side=d.cos>.3?1:(d.cos<-.3?-1:0);
+            const t=g.append('text').attr('class','g-label').attr('font-size',12.5).attr('font-weight',500).attr('fill','#f3f4f6').text(d.label);
+            if(side!==0) t.attr('x',side*14).attr('y',4).attr('text-anchor',side>0?'start':'end');
+            else t.attr('x',0).attr('y',d.sin<0?-15:25).attr('text-anchor','middle');
+          }
+        });
+
+        node.on('mouseenter',(e,d)=>focus(d.cluster)).on('mouseleave',()=>focus(null))
+            .on('click',(e,d)=>focus(d.cluster));
+        function focus(cl){
+          node.style('opacity',d=>!cl||d.type==='root'||d.cluster===cl?1:.18);
+          link.style('opacity',d=>!cl||d.cluster===cl?1:.12);
+          setInfo(cl);
+        }
+
+        sim=d3.forceSimulation(nodes)
+          .force('x',d3.forceX(d=>d.tx).strength(d=>d.type==='leaf'?.14:.25))
+          .force('y',d3.forceY(d=>d.ty).strength(d=>d.type==='leaf'?.14:.25))
+          .force('collide',d3.forceCollide(d=>d.r+5))
+          .alphaDecay(.035)
+          .on('tick',()=>{
+            link.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
+            node.attr('transform',d=>`translate(${d.x},${d.y})`);
+          });
+        sim.force('link',d3.forceLink(links).id(d=>d.id).strength(0).distance(0)); // resolves id refs only
+
+        node.call(d3.drag()
+          .on('start',(e,d)=>{ if(!e.active) sim.alphaTarget(.3).restart(); d.fx=d.x; d.fy=d.y; })
+          .on('drag',(e,d)=>{ d.fx=e.x; d.fy=e.y; })
+          .on('end',(e,d)=>{ if(!e.active) sim.alphaTarget(0); d.fx=null; d.fy=null; }));
+      }
+      build();
+      let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(Math.abs(box.clientWidth-lastW)>20) build(); },250); });
     }
   </script>
 </body>
