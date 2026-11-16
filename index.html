@@ -106,9 +106,18 @@
       100% { transform: rotate(360deg); }
     }
 
-    /* Flight path dashed line animation */
+    /* Flight path dashed line animation (Pakistan -> Germany) */
     .flight-path-line { stroke-dasharray: 6 6; animation: dashMove 28s linear infinite; }
     @keyframes dashMove { to { stroke-dashoffset: -600; } }
+    .flight-plane {
+      offset-path: path("M 780 240 L 720 190 C 600 90, 400 55, 220 85");
+      animation: planeFlyForward 12s ease-in-out infinite;
+    }
+    @keyframes planeFlyForward {
+      0% { offset-distance: 0%; transform: scale(0.85); }
+      50% { transform: scale(1.15); }
+      100% { offset-distance: 100%; transform: scale(0.85); }
+    }
   </style>
 </head>
 <body class="selection:bg-brand-500/30 selection:text-white font-sans antialiased overflow-x-hidden">
@@ -119,13 +128,13 @@
       <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
       <span class="relative inline-flex rounded-full h-3 w-3 bg-brand-500"></span>
     </span>
-    <p class="text-sm font-mono text-brand-300">Click anywhere to enter</p>
+    <p class="text-sm font-mono text-brand-300">Click anywhere to start experience</p>
   </div>
 
   <!-- WATER RIPPLE CANVAS OVERLAY -->
   <canvas id="water-canvas"></canvas>
 
-  <!-- SCROLL PROGRESS INDICATOR WITH MOUNTAIN + FLAG ICON -->
+  <!-- SCROLL PROGRESS INDICATOR -->
   <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-brand-500 to-amber-300 z-[60] transition-all duration-75" style="width: 0%;">
     <svg class="hiker-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
       <path d="M2 27 L12 9 L17 17 L21 11 L30 27 Z" fill="#f97316" stroke="#7c2d12" stroke-width="1.5" stroke-linejoin="round"/>
@@ -145,12 +154,12 @@
         </a>
       </div>
 
-      <!-- Clean Single-Word Nav Links -->
+      <!-- Clean De-cluttered Nav Links -->
       <div class="hidden md:flex items-center gap-7 text-xs uppercase tracking-wider font-mono text-slate-300">
         <a href="#about" class="hover:text-brand-400 transition" data-i18n="nav_story">Story</a>
         <a href="#flightpath" class="hover:text-brand-400 transition" data-i18n="nav_trajectory">Trajectory</a>
         <a href="#journey" class="hover:text-brand-400 transition" data-i18n="nav_experience">Experience</a>
-        <a href="#projects" class="hover:text-brand-400 transition" data-i18n="nav_evidence">Evidence</a>
+        <a href="#evidence" class="hover:text-brand-400 transition" data-i18n="nav_evidence">Evidence</a>
         <button onclick="toggleLanguage()" class="hover:text-brand-400 transition font-bold" id="lang-btn">EN|DE</button>
       </div>
 
@@ -176,7 +185,7 @@
       <a href="#about" class="block py-1 hover:text-brand-400">Story</a>
       <a href="#flightpath" class="block py-1 hover:text-brand-400">Trajectory</a>
       <a href="#journey" class="block py-1 hover:text-brand-400">Experience</a>
-      <a href="#projects" class="block py-1 hover:text-brand-400">Evidence</a>
+      <a href="#evidence" class="block py-1 hover:text-brand-400">Evidence</a>
       <a href="cv.pdf" download class="block py-1 text-brand-400 font-bold">Download CV (PDF)</a>
     </div>
   </header>
@@ -186,7 +195,7 @@
     <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
   </audio>
 
-  <!-- LIGHTBOX MODAL (Neelum gallery + proof artifacts) -->
+  <!-- LIGHTBOX MODAL -->
   <div id="lightbox-modal" class="fixed inset-0 z-[100] bg-surface-950/95 backdrop-blur-xl hidden flex items-center justify-center p-4">
     <button onclick="closeLightbox()" class="absolute top-6 right-6 p-2 rounded-full border border-slate-700 bg-surface-900 text-slate-300 hover:text-white transition z-10"><i data-lucide="x" class="w-6 h-6"></i></button>
     <button onclick="prevSlide()" id="lb-prev" class="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full border border-slate-700 bg-surface-900/80 text-white hover:border-brand-400 transition z-10"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
@@ -273,22 +282,22 @@
             <h2 class="text-3xl font-bold tracking-tight text-white mt-2 mb-4 font-serif" data-i18n="mtn_title">The Mountain of Destiny</h2>
             <div class="space-y-4 text-slate-300 text-sm leading-relaxed">
               <p data-i18n="mtn_p1">
-                In climbing history, Nanga Parbat is famously known as the <em>Schicksalsberg</em> (Mountain of Destiny), a place of extreme ambition and unforgiving risk. While I am still navigating the ascent and haven't conquered its peak just yet, my expeditions through the surrounding high-altitude valleys taught me the ultimate lesson in risk management. Up there, weather changes in minutes, and survival depends entirely on agile contingency planning.
+                In climbing history, Nanga Parbat is famously known as the <em>Schicksalsberg</em> (Mountain of Destiny)—a place of extreme ambition and unforgiving risk. While I haven't conquered its peak, my expeditions through the surrounding high-altitude valleys taught me the ultimate lesson in risk management. Up there, weather changes in minutes, and survival depends entirely on agile contingency planning.
               </p>
               <p class="text-slate-400" data-i18n="mtn_p2">
                 Scaling high-velocity e-commerce operations presents the exact same dynamic. When ad algorithms crash, supply chains break, or acquisition costs spike, panic isn't an option. You trust your data, adapt the system, and keep climbing. I bring this exact resilience to European marketing operations.
               </p>
             </div>
           </div>
-          <!-- Nanga Parbat photos: static, not clickable, same position -->
+          <!-- Nanga Parbat photos -->
           <div class="grid grid-cols-2 gap-3 relative">
-            <img src="nanga-tent.jpg" data-base="nanga-tent" onerror="imgFallback(this)"
-                 class="rounded-xl border border-slate-700 object-cover aspect-square" alt="Base Camp">
+            <img src="nanga-tent.jpg" onclick="openLightboxArtifact('nanga-tent.jpg', 'Expedition Base Camp')"
+                 class="rounded-xl border border-slate-700 object-cover aspect-square cursor-pointer hover-elevate" alt="Base Camp">
             <div class="space-y-3">
-              <img src="nanga-group.jpg" data-base="nanga-group" onerror="imgFallback(this)"
-                   class="rounded-xl border border-slate-700 object-cover aspect-square" alt="The Team">
-              <img src="nanga-summit.jpg" data-base="nanga-summit" onerror="imgFallback(this)"
-                   class="rounded-xl border border-slate-700 object-cover aspect-[4/3]" alt="The Ascent">
+              <img src="nanga-group.jpg" onclick="openLightboxArtifact('nanga-group.jpg', 'The Expedition Team')"
+                   class="rounded-xl border border-slate-700 object-cover aspect-square cursor-pointer hover-elevate" alt="The Team">
+              <img src="nanga-summit.jpg" onclick="openLightboxArtifact('nanga-summit.jpg', 'High Altitude Ascent')"
+                   class="rounded-xl border border-slate-700 object-cover aspect-[4/3] cursor-pointer hover-elevate" alt="The Ascent">
             </div>
             <div class="absolute -bottom-4 right-6 transform -rotate-6">
               <p class="font-hand text-3xl text-brand-400 tracking-wide drop-shadow-md" data-i18n="mtn_note">The Ultimate Test</p>
@@ -334,12 +343,9 @@
               <text x="-10" y="-6" fill="#fb923c" font-family="'JetBrains Mono'" font-size="10" data-i18n="node3_desc">M.Sc. European Business Management</text>
             </g>
 
-            <!-- Airplane: nose points along +x and auto-rotates along the route -->
-            <g>
-              <path d="M 14 0 L 4 -3 L -2 -12 L -6 -12 L -2 -3 L -9 -2 L -11 -5 L -14 -5 L -12 0 L -14 5 L -11 5 L -9 2 L -2 3 L -6 12 L -2 12 L 4 3 Z"
-                    fill="#fb923c" stroke="#7c2d12" stroke-width="1" stroke-linejoin="round"/>
-              <animateMotion dur="12s" repeatCount="indefinite" rotate="auto" calcMode="linear"
-                             path="M 780 240 L 720 190 C 600 90, 400 55, 220 85"/>
+            <!-- Airplane -->
+            <g class="flight-plane text-brand-400">
+              <path d="M 0 -12 L 8 8 L 0 4 L -8 8 Z" fill="#fb923c" stroke="#7c2d12" stroke-width="1.5" transform="rotate(-115)"/>
             </g>
           </svg>
         </div>
@@ -355,7 +361,7 @@
 
       <div class="relative timeline-line space-y-12">
         
-        <!-- TH Wildau (Latest) -->
+        <!-- TH Wildau -->
         <div class="relative pl-10 group hover-elevate hover:translate-x-2 transition-transform">
           <div class="absolute left-3.5 top-1.5 h-3.5 w-3.5 rounded-full bg-brand-400 ring-4 ring-surface-950 animate-pulse"></div>
           <div class="card-spotlight p-6 rounded-2xl border border-brand-500/40 bg-surface-900/60">
@@ -391,7 +397,7 @@
           </div>
         </div>
 
-        <!-- Meezan Bank (Oldest) -->
+        <!-- Meezan Bank -->
         <div class="relative pl-10 group hover-elevate hover:translate-x-2 transition-transform">
           <div class="absolute left-3.5 top-1.5 h-3.5 w-3.5 rounded-full bg-slate-800 border-2 border-slate-600 group-hover:scale-150 group-hover:bg-brand-400 transition-all"></div>
           <div class="card-spotlight p-6 rounded-2xl border border-slate-800/80">
@@ -417,7 +423,7 @@
     </section>
 
     <!-- OPERATIONAL CASE STUDIES & ARTIFACTS -->
-    <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 py-20 border-t border-slate-800/80">
+    <section id="evidence" class="max-w-6xl mx-auto px-4 sm:px-6 py-20 border-t border-slate-800/80">
       <div class="mb-12">
         <span class="text-xs font-mono text-brand-400 tracking-widest uppercase" data-i18n="ev_sub">Verified Evidence</span>
         <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-1 font-serif" data-i18n="ev_title">Operational Case Studies</h2>
@@ -464,12 +470,18 @@
 
     <!-- NEELUM VALLEY 5-IMAGE GALLERY -->
     <section id="gallery" class="max-w-6xl mx-auto px-4 sm:px-6 py-20 border-t border-slate-800/80">
-      <div class="mb-8">
-        <span class="text-xs font-mono text-brand-400 tracking-widest uppercase">Visual Proof & Expeditions</span>
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-1 font-serif">Neelum Valley Expeditions</h2>
+      <div class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono text-brand-400 tracking-widest uppercase">Visual Proof & Expeditions</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-1 font-serif">Neelum Valley Expeditions</h2>
+        </div>
+        <div class="inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-3.5 py-1 text-xs font-mono text-brand-300 backdrop-blur-md self-start">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Hover photos to reveal full color</span>
+        </div>
       </div>
 
-      <!-- EXACT FILENAMES FROM GITHUB REPO (Case Sensitive) -->
+      <!-- EXACT FILENAMES FROM GITHUB REPO -->
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div class="md:col-span-2 md:row-span-2 relative rounded-2xl overflow-hidden border border-slate-800 aspect-[4/3] md:aspect-auto group cursor-pointer" onclick="openLightboxGallery(0, neelumImages)">
           <img src="neelam1.JPG" alt="Neelum Valley Trek" class="w-full h-full object-cover filter grayscale contrast-105 group-hover:grayscale-0 transition duration-500 hover-elevate" />
@@ -527,21 +539,6 @@
           <div class="flex items-center gap-3"><div class="p-2 rounded-lg bg-surface-900 text-brand-400"><i data-lucide="users" class="w-4 h-4"></i></div><div><p class="text-sm font-bold text-white">Inbound Marketing</p><p class="text-[11px] font-mono text-slate-400">HubSpot Academy</p></div></div>
           <span class="text-[10px] font-mono text-slate-500">Certificate</span>
         </div>
-
-        <div class="card-spotlight p-4 rounded-xl flex items-center justify-between hover-elevate cursor-default">
-          <div class="flex items-center gap-3"><div class="p-2 rounded-lg bg-surface-900 text-brand-400"><i data-lucide="mail" class="w-4 h-4"></i></div><div><p class="text-sm font-bold text-white">Email Marketing</p><p class="text-[11px] font-mono text-slate-400">HubSpot Academy</p></div></div>
-          <span class="text-[10px] font-mono text-slate-500">Certificate</span>
-        </div>
-
-        <div class="card-spotlight p-4 rounded-xl flex items-center justify-between hover-elevate cursor-default">
-          <div class="flex items-center gap-3"><div class="p-2 rounded-lg bg-surface-900 text-amber-400"><i data-lucide="trending-up" class="w-4 h-4"></i></div><div><p class="text-sm font-bold text-white">SEO Toolkit Course</p><p class="text-[11px] font-mono text-slate-400">Semrush Academy</p></div></div>
-          <span class="text-[10px] font-mono text-slate-500">Certificate</span>
-        </div>
-
-        <div class="card-spotlight p-4 rounded-xl flex items-center justify-between hover-elevate cursor-default">
-          <div class="flex items-center gap-3"><div class="p-2 rounded-lg bg-surface-900 text-brand-400"><i data-lucide="shopping-cart" class="w-4 h-4"></i></div><div><p class="text-sm font-bold text-white">Digital Marketing</p><p class="text-[11px] font-mono text-slate-400">Google / Coursera</p></div></div>
-          <span class="text-[10px] font-mono text-slate-500">Certificate</span>
-        </div>
       </div>
 
       <!-- Endorsements -->
@@ -583,21 +580,7 @@
   <script>
     lucide.createIcons();
 
-    // Tries other extensions if an image fails to load
-    const imgExts = ['jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG', 'webp'];
-    function imgFallback(img) {
-      const i = parseInt(img.dataset.try || '1', 10);
-      if (i >= imgExts.length) { img.onerror = null; return; }
-      img.dataset.try = i + 1;
-      img.src = img.dataset.base + '.' + imgExts[i];
-    }
-
-    // Mobile menu toggle
-    const menuBtn = document.getElementById('menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (menuBtn) menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-
-    // Scroll Progress & Icon
+    // Scroll Progress
     window.addEventListener('scroll', () => {
       const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
       const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -605,26 +588,33 @@
       document.getElementById('scroll-progress').style.width = scrolled + '%';
     });
 
-    // D3.js INTERACTIVE MIND MAP
+    // D3.js EXPANDED KNOWLEDGE GRAPH MIND MAP
     const d3Data = {
       nodes: [
-        { id: "Baqar Shah", group: 0, size: 25 },
+        { id: "Baqar Shah", group: 0, size: 26 },
         { id: "E-Commerce", group: 1, size: 18 },
         { id: "Shopify Plus", group: 1, size: 12 },
         { id: "TikTok Shop", group: 1, size: 12 },
-        { id: "eBay Scaled", group: 1, size: 12 },
+        { id: "eBay US", group: 1, size: 12 },
         { id: "Supply Chain", group: 1, size: 12 },
+        { id: "Catalog Mgmt (12k SKUs)", group: 1, size: 12 },
         { id: "MarTech", group: 2, size: 18 },
         { id: "Meta Ads (CBO)", group: 2, size: 12 },
-        { id: "HubSpot", group: 2, size: 12 },
+        { id: "HubSpot CRM", group: 2, size: 12 },
+        { id: "Klaviyo Flows", group: 2, size: 12 },
         { id: "A/B Testing", group: 2, size: 12 },
+        { id: "Conversion Rate (CRO)", group: 2, size: 12 },
         { id: "AI & Data", group: 3, size: 18 },
         { id: "SmartPLS (SEM)", group: 3, size: 12 },
-        { id: "GA4 / Analytics", group: 3, size: 12 },
+        { id: "GA4 Analytics", group: 3, size: 12 },
         { id: "Predictive AI", group: 3, size: 12 },
+        { id: "Python / SQL", group: 3, size: 12 },
+        { id: "Data Visualization", group: 3, size: 12 },
         { id: "European Strategy", group: 4, size: 18 },
         { id: "GDPR Compliance", group: 4, size: 12 },
-        { id: "Agile Scrum", group: 4, size: 12 }
+        { id: "Agile Scrum", group: 4, size: 12 },
+        { id: "Consumer Behavior", group: 4, size: 12 },
+        { id: "Cross-Border Logistics", group: 4, size: 12 }
       ],
       links: [
         { source: "Baqar Shah", target: "E-Commerce" },
@@ -633,18 +623,27 @@
         { source: "Baqar Shah", target: "European Strategy" },
         { source: "E-Commerce", target: "Shopify Plus" },
         { source: "E-Commerce", target: "TikTok Shop" },
-        { source: "E-Commerce", target: "eBay Scaled" },
+        { source: "E-Commerce", target: "eBay US" },
         { source: "E-Commerce", target: "Supply Chain" },
+        { source: "E-Commerce", target: "Catalog Mgmt (12k SKUs)" },
         { source: "MarTech", target: "Meta Ads (CBO)" },
-        { source: "MarTech", target: "HubSpot" },
+        { source: "MarTech", target: "HubSpot CRM" },
+        { source: "MarTech", target: "Klaviyo Flows" },
         { source: "MarTech", target: "A/B Testing" },
+        { source: "MarTech", target: "Conversion Rate (CRO)" },
         { source: "AI & Data", target: "SmartPLS (SEM)" },
-        { source: "AI & Data", target: "GA4 / Analytics" },
+        { source: "AI & Data", target: "GA4 Analytics" },
         { source: "AI & Data", target: "Predictive AI" },
+        { source: "AI & Data", target: "Python / SQL" },
+        { source: "AI & Data", target: "Data Visualization" },
         { source: "European Strategy", target: "GDPR Compliance" },
         { source: "European Strategy", target: "Agile Scrum" },
-        { source: "Shopify Plus", target: "GA4 / Analytics" },
-        { source: "Meta Ads (CBO)", target: "Shopify Plus" }
+        { source: "European Strategy", target: "Consumer Behavior" },
+        { source: "European Strategy", target: "Cross-Border Logistics" },
+        { source: "Shopify Plus", target: "GA4 Analytics" },
+        { source: "Meta Ads (CBO)", target: "Shopify Plus" },
+        { source: "A/B Testing", target: "Conversion Rate (CRO)" },
+        { source: "Predictive AI", target: "Consumer Behavior" }
       ]
     };
 
@@ -656,8 +655,8 @@
     const color = d3.scaleOrdinal().domain([0,1,2,3,4]).range(["#f97316", "#fb923c", "#fdba74", "#ea580c", "#c2410c"]);
 
     const simulation = d3.forceSimulation(d3Data.nodes)
-      .force("link", d3.forceLink(d3Data.links).id(d => d.id).distance(90))
-      .force("charge", d3.forceManyBody().strength(-350))
+      .force("link", d3.forceLink(d3Data.links).id(d => d.id).distance(95))
+      .force("charge", d3.forceManyBody().strength(-380))
       .force("center", d3.forceCenter(width / 2, height / 2));
 
     const link = g.append("g").attr("class", "links").selectAll("line").data(d3Data.links).enter().append("line").attr("class", "link");
@@ -702,7 +701,7 @@
     }
     animateWater();
 
-    // LIGHTBOX / SLIDER LOGIC (Neelum gallery + proof artifacts only)
+    // LIGHTBOX LOGIC
     const neelumImages = [
       { src: "neelam1.JPG", caption: "Neelum Valley Mountain Pass" },
       { src: "neelam2.jpg", caption: "Expedition II" },
@@ -749,7 +748,7 @@
       if (e.key === 'ArrowLeft') prevSlide();
     });
 
-    // TRANSLATION DICTIONARY
+    // FULL SITE TRANSLATION DICTIONARY
     const dict = {
       nav_story: { en: "Story", de: "Geschichte" },
       nav_trajectory: { en: "Trajectory", de: "Verlauf" },
@@ -767,10 +766,10 @@
       mtn_sub: { en: "Perspective & Character", de: "Perspektive & Charakter" },
       mtn_title: { en: "The Mountain of Destiny", de: "Der Schicksalsberg" },
       mtn_p1: { 
-        en: "In climbing history, Nanga Parbat is famously known as the <em>Schicksalsberg</em> (Mountain of Destiny), a place of extreme ambition and unforgiving risk. While I am still navigating the ascent and haven't conquered its peak just yet, my expeditions through the surrounding high-altitude valleys taught me the ultimate lesson in risk management. Up there, weather changes in minutes, and survival depends entirely on agile contingency planning.", 
-        de: "In der Klettergeschichte ist der Nanga Parbat als <em>Schicksalsberg</em> bekannt, ein Ort extremer Ambitionen und unerbittlicher Risiken. Obwohl ich mich noch auf halbem Weg befinde und den Gipfel noch nicht bezwungen habe, lehrten mich meine Expeditionen in den umliegenden Hochtälern die ultimative Lektion im Risikomanagement. Dort oben ändert sich das Wetter in Minuten, und das Überleben hängt vollständig von agiler Notfallplanung ab." 
+        en: "In climbing history, Nanga Parbat is famously known as the <em>Schicksalsberg</em> (Mountain of Destiny)—a place of extreme ambition and unforgiving risk. While I haven't conquered its peak, my expeditions through the surrounding high-altitude valleys taught me the ultimate lesson in risk management. Up there, weather changes in minutes, and survival depends entirely on agile contingency planning.", 
+        de: "In der Klettergeschichte ist der Nanga Parbat als <em>Schicksalsberg</em> bekannt—ein Ort extremer Ambitionen und unerbittlicher Risiken. Obwohl ich den Gipfel nicht bezwungen habe, lehrten mich meine Expeditionen in den umliegenden Hochtälern die ultimative Lektion im Risikomanagement." 
       },
-      mtn_p2: { en: "Scaling high-velocity e-commerce operations presents the exact same dynamic. When ad algorithms crash, supply chains break, or acquisition costs spike, panic isn't an option. You trust your data, adapt the system, and keep climbing. I bring this exact resilience to European marketing operations.", de: "Die Skalierung von E-Commerce-Operationen bietet die gleiche Dynamik. Wenn Algorithmen abstürzen oder Lieferketten brechen, ist Panik keine Option. Man vertraut den Daten und klettert weiter." },
+      mtn_p2: { en: "Scaling high-velocity e-commerce operations presents the exact same dynamic. When ad algorithms crash, supply chains break, or acquisition costs spike, panic isn't an option. You trust your data, adapt the system, and keep climbing. I bring this exact resilience to European marketing operations.", de: "Die Skalierung von E-Commerce-Operationen bietet die gleiche Dynamik. Wenn Algorithmen abstürzen oder Lieferketten brechen, ist Panik keine Option." },
       mtn_note: { en: "The Ultimate Test", de: "Der ultimative Test" },
       flight_sub: { en: "Global Trajectory", de: "Globale Flugbahn" },
       flight_title: { en: "Intercontinental Flight Path", de: "Interkontinentale Flugroute" },
@@ -781,7 +780,7 @@
       exp_title: { en: "The Experience Staircase", de: "Die Erfahrungstreppe" },
       job1_date: { en: "Apr 2026 – Present · Germany", de: "Apr 2026 – Heute · Deutschland" },
       job1_title: { en: "M.Sc. European Business Management · TH Wildau", de: "M.Sc. European Business · TH Wildau" },
-      job1_desc: { en: "Advancing technical expertise in Data Science and Artificial Intelligence, International Marketing Strategy, and EU Regulatory Frameworks (GDPR/DSA), building high-converting, compliant automated personalization engines.", de: "Vertiefung der technischen Expertise in Data Science und KI, Internationale Marketingstrategie und EU-Regulierungsrahmen (DSGVO/DSA)..." },
+      job1_desc: { en: "Advancing technical expertise in Data Science and Artificial Intelligence, International Marketing Strategy, and EU Regulatory Frameworks (GDPR/DSA), building high-converting, compliant automated personalization engines.", de: "Vertiefung der technischen Expertise in Data Science und KI, Internationale Marketingstrategie und EU-Regulierungsrahmen..." },
       job2_date: { en: "Jul 2023 – Mar 2026 · Semicolon Tech", de: "Jul 2023 – Mär 2026 · Semicolon Tech" },
       job2_title: { en: "Growth Marketing Manager", de: "Growth Marketing Manager" },
       job2_desc: { en: "Directed international digital growth across North American and British retail accounts. Managed over €380,000+ in cumulative ad spend across Meta Ads and Amazon Sponsored Products. Elevated conversion rates by 25% and scaled acquisition by 76% YoY.", de: "Leitete internationales digitales Wachstum in Nordamerika und UK. Verwaltete über €380.000+ an kumulierten Werbeausgaben..." },
@@ -804,8 +803,8 @@
       case3_desc: { en: "Empirical SEM model proving Customer Engagement drives AI Personalization (β = 0.835) and Purchase Intention.", de: "Empirisches SEM-Modell, das beweist, dass Customer Engagement KI-Personalisierung antreibt." },
       cred_sub: { en: "Verified Proof", de: "Geprüfter Nachweis" },
       cred_title: { en: "Licenses & Endorsements", de: "Lizenzen & Empfehlungen" },
-      quote1: { en: "\"Recognized for exceptional leadership in driving customer acquisition and digital growth across international e-commerce channels, resulting in up to 39% revenue acceleration in the first operational cycle.\"", de: "\"Anerkannt für außergewöhnliche Führung bei der Kundengewinnung...\"" },
-      quote2: { en: "\"Praised for sustained leadership, academic excellence leading to Summa Cum Laude honors (CGPA 4.00), and innovative empirical research on AI-driven personalization in digital marketplaces.\"", de: "\"Gelobt für anhaltende Führung und akademische Exzellenz (Summa Cum Laude)...\"" },
+      quote1: { en: "\"Recognized for exceptional leadership in driving customer acquisition...\"", de: "\"Anerkannt für außergewöhnliche Führung bei der Kundengewinnung...\"" },
+      quote2: { en: "\"Praised for sustained leadership, academic excellence leading to Summa Cum Laude honors...\"", de: "\"Gelobt für anhaltende Führung und akademische Exzellenz (Summa Cum Laude)...\"" },
       imp_title: { en: "Impressum / Legal Disclosure", de: "Impressum / Rechtliche Hinweise" },
       imp_law: { en: "Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG):", de: "Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG):" },
       hero_card_title: { en: "M.Sc. Candidate · TH Wildau", de: "M.Sc. Kandidat · TH Wildau" },
