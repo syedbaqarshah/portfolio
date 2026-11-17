@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Baqar Shah | E-Commerce Operations & Performance Marketing Specialist</title>
-  <meta name="description" content="E-Commerce and Performance Marketing professional in Wildau, Germany. M.A. candidate at TH Wildau. $5.3M+ multi-channel GMV, $380K+ paid media managed, +25% conversion improvement." />
+  <meta name="description" content="E-Commerce and Performance Marketing professional in Wildau, Germany. M.A. candidate at TH Wildau. $5.3M+ TikTok Shop account GMV, $380K+ paid media managed, +25% conversion improvement." />
   <meta name="author" content="Syed Muhammad Baqar Ali Shah" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0f0f0f" />
@@ -13,8 +13,11 @@
   <meta property="og:title" content="Baqar Shah | E-Commerce Operations & Performance Marketing Specialist" />
   <meta property="og:description" content="Marketplace growth, paid media, and data-driven e-commerce. M.A. candidate, TH Wildau, Germany." />
   <meta property="og:url" content="https://syedbaqarshah.github.io/portfolio/" />
-  <meta property="og:image" content="https://syedbaqarshah.github.io/portfolio/headshot.jpg" />
+  <meta property="og:image" content="https://syedbaqarshah.github.io/portfolio/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://syedbaqarshah.github.io/portfolio/og-image.png" />
 
   <script type="application/ld+json">
   {
@@ -32,7 +35,8 @@
   }
   </script>
 
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Precompiled Tailwind (no CDN) -->
+  <link rel="stylesheet" href="tailwind.css" />
   <script defer src="https://unpkg.com/lucide@0.469.0"></script>
   <script defer src="https://d3js.org/d3.v7.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
@@ -40,15 +44,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      theme: { extend: {
-        fontFamily: { sans: ['Space Grotesk','sans-serif'], serif: ['Lora','serif'], mono: ['JetBrains Mono','monospace'], hand: ['Caveat','cursive'] },
-        colors: { brand: { 300:'#fdba74', 400:'#fb923c', 500:'#f97316', 900:'#7c2d12', 950:'#431407' }, surface: { 900:'#171717', 950:'#0a0a0a' } }
-      } }
-    }
-  </script>
 
   <style>
     html { scroll-padding-top: 5rem; }
@@ -60,7 +55,6 @@
     #water-canvas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:40; }
     .glass-nav { background:rgba(15,15,15,.85); backdrop-filter:blur(16px); border-bottom:1px solid rgba(255,255,255,.05); }
 
-    /* Cards with cursor spotlight */
     .card-spotlight { position:relative; background:rgba(23,23,23,.7); backdrop-filter:blur(12px); overflow:hidden; border:1px solid rgba(255,255,255,.08); }
     .card-spotlight::after { content:''; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .3s;
       background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%), rgba(251,146,60,.13), transparent 60%); }
@@ -70,22 +64,18 @@
 
     .timeline-line::before { content:''; position:absolute; top:0; bottom:0; left:19px; width:2px; background:linear-gradient(to bottom,#fb923c 0%,#334155 85%,transparent 100%); }
 
-    /* Scroll reveal */
     .reveal { opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s cubic-bezier(.16,1,.3,1); }
     .reveal.in { opacity:1; transform:none; }
 
-    /* Scroll rocket */
     .scroll-rocket { position:absolute; right:-18px; top:-9px; width:36px; height:22px; filter:drop-shadow(0 2px 4px rgba(0,0,0,.8)); pointer-events:none; }
     .flame { transform-origin:8px 12px; animation:flicker .18s ease-in-out infinite alternate; }
     @keyframes flicker { from { transform:scaleX(.7); } to { transform:scaleX(1.25); } }
 
-    /* Hero orbit */
     .orbit-ring { position:absolute; inset:-20px; border-radius:2.2rem; border:1px dashed rgba(251,146,60,.35); pointer-events:none; animation:rotateRing 22s linear infinite; }
     .orbit-particle { position:absolute; top:-6px; left:50%; width:12px; height:12px; border-radius:9999px; background:#fb923c; box-shadow:0 0 16px #fb923c,0 0 30px #f97316; transform:translateX(-50%); }
     @keyframes rotateRing { to { transform:rotate(360deg); } }
     #tilt { transition:transform .15s ease-out; transform-style:preserve-3d; }
 
-    /* Map */
     #map-wrap svg { display:block; max-width:100%; }
     .graticule { fill:none; stroke:rgba(148,163,184,.08); stroke-width:.6; }
     .country { fill:#1c2433; stroke:#334155; stroke-width:.6; transition:fill .3s; }
@@ -97,17 +87,13 @@
     .pulse-ring { transform-box:fill-box; transform-origin:center; animation:pulseRing 2s ease-out infinite; }
     @keyframes pulseRing { from { transform:scale(.6); opacity:.9; } to { transform:scale(2.6); opacity:0; } }
 
-    /* Knowledge graph */
     #d3-container svg { display:block; }
     .g-link { stroke:rgba(251,146,60,.28); stroke-width:1.5px; transition:opacity .25s; }
     .g-node { cursor:grab; transition:opacity .25s; }
     .g-node:active { cursor:grabbing; }
     .g-label { paint-order:stroke; stroke:#0f0f0f; stroke-width:4px; stroke-linejoin:round; font-family:'Space Grotesk',sans-serif; pointer-events:none; }
 
-    /* Gallery: colour by default on touch devices */
     @media (hover:none) { .gal-img { filter:none !important; } }
-
-    /* Modal */
     .modal-open { overflow:hidden; }
 
     @media (prefers-reduced-motion: reduce) {
@@ -167,7 +153,7 @@
     </div>
   </header>
 
-  <!-- AUDIO (muted by default, no autoplay, loads only on click) -->
+  <!-- AUDIO (off by default; loads only after the visitor presses play) -->
   <audio id="bg-audio" loop preload="none">
     <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
   </audio>
@@ -176,18 +162,18 @@
   </button>
 
   <!-- LIGHTBOX -->
-  <div id="lightbox-modal" class="fixed inset-0 z-[100] bg-surface-950/95 backdrop-blur-xl hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Image viewer">
-    <button onclick="closeLightbox()" class="absolute top-5 right-5 p-3 rounded-full border border-slate-700 bg-surface-900 text-slate-300 hover:text-white transition z-10" aria-label="Close"><i data-lucide="x" class="w-6 h-6"></i></button>
-    <button onclick="prevSlide()" id="lb-prev" class="absolute left-3 top-1/2 -translate-y-1/2 p-3 rounded-full border border-slate-700 bg-surface-900/80 text-white hover:border-brand-400 transition z-10" aria-label="Previous"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+  <div id="lightbox-modal" class="fixed inset-0 z-[100] bg-surface-950/95 backdrop-blur-xl hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" tabindex="-1">
+    <button onclick="closeLightbox()" data-autofocus class="absolute top-5 right-5 p-3 rounded-full border border-slate-700 bg-surface-900 text-slate-300 hover:text-white transition z-10" aria-label="Close image viewer"><i data-lucide="x" class="w-6 h-6"></i></button>
+    <button onclick="prevSlide()" id="lb-prev" class="absolute left-3 top-1/2 -translate-y-1/2 p-3 rounded-full border border-slate-700 bg-surface-900/80 text-white hover:border-brand-400 transition z-10" aria-label="Previous image"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
     <div class="max-w-5xl max-h-[88vh] flex flex-col items-center">
       <img id="lightbox-img" src="" alt="" class="max-h-[75vh] max-w-full w-auto rounded-xl object-contain shadow-2xl border border-slate-800" />
       <p id="lightbox-caption" class="mt-4 font-mono text-xs text-brand-400 text-center"></p>
     </div>
-    <button onclick="nextSlide()" id="lb-next" class="absolute right-3 top-1/2 -translate-y-1/2 p-3 rounded-full border border-slate-700 bg-surface-900/80 text-white hover:border-brand-400 transition z-10" aria-label="Next"><i data-lucide="chevron-right" class="w-6 h-6"></i></button>
+    <button onclick="nextSlide()" id="lb-next" class="absolute right-3 top-1/2 -translate-y-1/2 p-3 rounded-full border border-slate-700 bg-surface-900/80 text-white hover:border-brand-400 transition z-10" aria-label="Next image"><i data-lucide="chevron-right" class="w-6 h-6"></i></button>
   </div>
 
   <!-- CASE STUDY MODAL -->
-  <div id="case-modal" class="fixed inset-0 z-[100] bg-surface-950/95 backdrop-blur-xl hidden overflow-y-auto" role="dialog" aria-modal="true" aria-label="Case study">
+  <div id="case-modal" class="fixed inset-0 z-[100] bg-surface-950/95 backdrop-blur-xl hidden overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="case-title" tabindex="-1">
     <div class="min-h-full flex items-start sm:items-center justify-center p-4 sm:p-8">
       <div class="relative w-full max-w-3xl card-spotlight rounded-2xl p-6 sm:p-8 border border-brand-500/30" id="case-body"></div>
     </div>
@@ -203,13 +189,13 @@
             <span class="block text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white font-serif">Baqar Shah</span>
             <span class="block mt-3 text-2xl sm:text-3xl lg:text-4xl font-semibold text-brand-400 italic font-serif" data-i18n="h1_role">E-Commerce Operations &amp; Performance Marketing Specialist</span>
           </h1>
-          <p class="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed" data-i18n="hero_pos">Scaling marketplaces, paid acquisition, and data-driven growth across international markets.</p>
+          <p class="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed" data-i18n="hero_pos">I help international e-commerce teams improve marketplace performance and paid acquisition through structured operations, experimentation, and data-driven decisions.</p>
           <p class="text-sm font-mono text-slate-400" data-i18n="hero_degree">M.A. Candidate · European Business Management · TH Wildau, Germany</p>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 max-w-2xl">
             <div class="card-spotlight rounded-xl p-4">
               <p class="text-2xl font-bold text-brand-400 font-mono count" data-to="5.3" data-dec="1" data-prefix="$" data-suffix="M+">$5.3M+</p>
-              <p class="text-[11px] text-slate-400 mt-1 leading-snug" data-i18n="m1">Multi-Channel GMV (supported)</p>
+              <p class="text-[11px] text-slate-400 mt-1 leading-snug" data-i18n="m1">TikTok Shop account GMV I operated</p>
             </div>
             <div class="card-spotlight rounded-xl p-4">
               <p class="text-2xl font-bold text-white font-mono count" data-to="380" data-dec="0" data-prefix="$" data-suffix="K+">$380K+</p>
@@ -221,7 +207,7 @@
             </div>
             <div class="card-spotlight rounded-xl p-4">
               <p class="text-2xl font-bold text-white font-mono count" data-to="6282" data-dec="0" data-prefix="" data-suffix="">6,282</p>
-              <p class="text-[11px] text-slate-400 mt-1 leading-snug" data-i18n="m4">Active Listings</p>
+              <p class="text-[11px] text-slate-400 mt-1 leading-snug" data-i18n="m4">Active eBay Listings</p>
             </div>
           </div>
 
@@ -235,6 +221,14 @@
             <a href="mailto:baaqi55@gmail.com" class="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-600 px-6 min-h-[48px] font-medium text-slate-100 hover:border-brand-400 hover:text-brand-400 transition">
               <i data-lucide="mail" class="w-4 h-4"></i> <span data-i18n="cta_contact">Contact</span>
             </a>
+          </div>
+
+          <div class="inline-flex items-start sm:items-center gap-3 rounded-2xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-2.5 text-xs sm:text-sm text-emerald-300 max-w-xl">
+            <span class="relative flex h-2.5 w-2.5 shrink-0 mt-1 sm:mt-0">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+            </span>
+            <span data-i18n="avail">Open to E-Commerce &amp; Performance Marketing roles in Germany · Available now (within student working-hour limits)</span>
           </div>
         </div>
 
@@ -258,7 +252,7 @@
     <section id="profile" class="max-w-6xl mx-auto px-4 sm:px-6 pb-12 reveal">
       <div class="border-l-2 border-brand-400 pl-5 max-w-3xl">
         <h2 class="text-xs font-mono uppercase tracking-widest text-brand-400" data-i18n="prof_h">Professional Profile</h2>
-        <p class="mt-2 text-sm text-slate-300 leading-relaxed" data-i18n="prof_p">Baqar Shah is an E-Commerce and Performance Marketing professional based in Wildau, Germany, currently pursuing an M.A. in European Business Management at TH Wildau. With 4+ years at Semicolon Tech, he coordinated marketplace operations across 6,282 active listings, managed $380,000+ in paid media for North American and UK retail accounts, and contributed to $5.3M+ in reported multi-channel GMV, improving conversion rates by 25%.</p>
+        <p class="mt-2 text-sm text-slate-300 leading-relaxed" data-i18n="prof_p">Baqar Shah is an E-Commerce and Performance Marketing professional based in Wildau, Germany, currently pursuing an M.A. in European Business Management at TH Wildau. With 4+ years at Semicolon Tech, he managed $380,000+ in cumulative paid media for North American and UK retail accounts, operated a TikTok Shop account reaching $5.3M+ GMV, coordinated 6,282 active eBay listings, improved conversion rates by 25%, and delivered customer acquisition growth +76% YoY.</p>
       </div>
     </section>
 
@@ -276,14 +270,42 @@
             </div>
           </div>
           <div class="grid grid-cols-2 gap-3 relative">
-            <img src="nanga-tent.jpg" loading="lazy" onclick="openLightboxArtifact('nanga-tent.jpg','Expedition base camp near Nanga Parbat')" class="rounded-xl border border-slate-700 object-cover aspect-square cursor-pointer hover-elevate" alt="Expedition tent at base camp near Nanga Parbat">
+            <button type="button" onclick="openLightboxArtifact('nanga-tent.jpg','Expedition base camp near Nanga Parbat',this.querySelector('img').alt)" class="rounded-xl border border-slate-700 overflow-hidden aspect-square hover-elevate" aria-label="Enlarge photo: expedition base camp">
+              <img src="nanga-tent.jpg" loading="lazy" class="w-full h-full object-cover" alt="Expedition tent at base camp near Nanga Parbat">
+            </button>
             <div class="space-y-3">
-              <img src="nanga-group.jpg" loading="lazy" onclick="openLightboxArtifact('nanga-group.jpg','The expedition team')" class="rounded-xl border border-slate-700 object-cover aspect-square cursor-pointer hover-elevate" alt="Expedition team group photo in the mountains">
-              <img src="nanga-summit.jpg" loading="lazy" onclick="openLightboxArtifact('nanga-summit.jpg','High-altitude ascent')" class="rounded-xl border border-slate-700 object-cover aspect-[4/3] cursor-pointer hover-elevate" alt="High-altitude ascent view of Nanga Parbat">
+              <button type="button" onclick="openLightboxArtifact('nanga-group.jpg','The expedition team',this.querySelector('img').alt)" class="block w-full rounded-xl border border-slate-700 overflow-hidden aspect-square hover-elevate" aria-label="Enlarge photo: expedition team">
+                <img src="nanga-group.jpg" loading="lazy" class="w-full h-full object-cover" alt="Expedition team group photo in the mountains">
+              </button>
+              <button type="button" onclick="openLightboxArtifact('nanga-summit.jpg','High-altitude ascent',this.querySelector('img').alt)" class="block w-full rounded-xl border border-slate-700 overflow-hidden aspect-[4/3] hover-elevate" aria-label="Enlarge photo: high-altitude ascent">
+                <img src="nanga-summit.jpg" loading="lazy" class="w-full h-full object-cover" alt="High-altitude ascent view of Nanga Parbat">
+              </button>
             </div>
             <div class="absolute -bottom-5 right-4 -rotate-6 pointer-events-none">
               <p class="font-hand text-3xl text-brand-400 tracking-wide drop-shadow-md" data-i18n="mtn_note">Operational Resilience</p>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- What guides my work -->
+      <div class="mt-10">
+        <h3 class="text-xs font-mono uppercase tracking-widest text-brand-400 mb-4" data-i18n="guide_h">What guides my work</h3>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-slate-800 bg-surface-900/60 p-5">
+            <i data-lucide="bar-chart-3" class="w-5 h-5 text-brand-400"></i>
+            <p class="mt-3 font-bold text-white" data-i18n="g1t">Evidence-led thinking</p>
+            <p class="mt-1 text-sm text-slate-400 leading-relaxed" data-i18n="g1d">Decisions informed by data, not adjectives.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-surface-900/60 p-5">
+            <i data-lucide="flag" class="w-5 h-5 text-brand-400"></i>
+            <p class="mt-3 font-bold text-white" data-i18n="g2t">Ownership</p>
+            <p class="mt-1 text-sm text-slate-400 leading-relaxed" data-i18n="g2d">I take responsibility for outcomes, not activities.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-surface-900/60 p-5">
+            <i data-lucide="shield-check" class="w-5 h-5 text-brand-400"></i>
+            <p class="mt-3 font-bold text-white" data-i18n="g3t">Calm under volatility</p>
+            <p class="mt-1 text-sm text-slate-400 leading-relaxed" data-i18n="g3d">Algorithms crash, supply chains break — I reassess, I don’t panic.</p>
           </div>
         </div>
       </div>
@@ -307,10 +329,10 @@
 
       <div class="grid md:grid-cols-3 gap-4 mt-5">
         <div class="step-card card-spotlight rounded-xl p-4 hover-elevate" data-step="0" tabindex="0">
-          <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-brand-400 text-surface-950 font-mono font-bold flex items-center justify-center">1</span><div><p class="font-bold text-white">Jhelum, PK</p><p class="text-[11px] font-mono text-slate-400" data-i18n="s1_t">B.Com · Operations foundation</p></div></div>
+          <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-brand-400 text-surface-950 font-mono font-bold flex items-center justify-center">1</span><div><p class="font-bold text-white">Jhelum, PK</p><p class="text-[11px] font-mono text-slate-400" data-i18n="s1_t">B.Com (Hons) · Operations foundation</p></div></div>
         </div>
         <div class="step-card card-spotlight rounded-xl p-4 hover-elevate" data-step="1" tabindex="0">
-          <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-brand-400 text-surface-950 font-mono font-bold flex items-center justify-center">2</span><div><p class="font-bold text-white">Islamabad, PK</p><p class="text-[11px] font-mono text-brand-300" data-i18n="s2_t">MBA (Pakistan) · Summa Cum Laude · CGPA 4.00/4.00</p></div></div>
+          <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-brand-400 text-surface-950 font-mono font-bold flex items-center justify-center">2</span><div><p class="font-bold text-white">Islamabad, PK</p><p class="text-[11px] font-mono text-brand-300" data-i18n="s2_t">MBA · Summa Cum Laude · CGPA 4.00/4.00</p></div></div>
         </div>
         <div class="step-card card-spotlight rounded-xl p-4 hover-elevate" data-step="2" tabindex="0">
           <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-brand-400 text-surface-950 font-mono font-bold flex items-center justify-center">3</span><div><p class="font-bold text-white">Wildau / Berlin, DE</p><p class="text-[11px] font-mono text-brand-300" data-i18n="s3_t">M.A. European Business Management</p></div></div>
@@ -318,43 +340,69 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
+    <!-- EXPERIENCE + EDUCATION -->
     <section id="journey" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/80">
-      <div class="mb-12 reveal">
+      <div class="mb-10 reveal">
         <span class="text-xs font-mono text-brand-400 tracking-widest uppercase" data-i18n="exp_sub">Career Progression</span>
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-1 font-serif" data-i18n="exp_title">Professional Experience</h2>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-1 font-serif" data-i18n="exp_title">Experience &amp; Education</h2>
       </div>
+
+      <h3 class="text-sm font-mono uppercase tracking-widest text-slate-300 mb-6 reveal flex items-center gap-2"><i data-lucide="briefcase" class="w-4 h-4 text-brand-400"></i> <span data-i18n="sub_exp">Professional Experience</span></h3>
       <div class="relative timeline-line space-y-10">
         <div class="relative pl-10 reveal">
-          <div class="absolute left-3.5 top-1.5 h-3.5 w-3.5 rounded-full bg-brand-400 ring-4 ring-surface-950 animate-pulse"></div>
-          <div class="card-spotlight hover-elevate p-6 rounded-2xl border border-brand-500/40">
-            <span class="text-xs font-mono text-brand-400 font-semibold uppercase" data-i18n="job1_date">Apr 2026 – Present · Germany</span>
-            <h3 class="text-lg font-bold text-white mt-1" data-i18n="job1_title">M.A. European Business Management · TH Wildau</h3>
-            <p class="text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="job1_desc">Advancing expertise in Data Science and Artificial Intelligence, International Marketing Strategy, and EU regulatory frameworks (GDPR/DSA) for compliant, data-driven personalization.</p>
+          <div class="absolute left-3.5 top-1.5 h-3.5 w-3.5 rounded-full bg-slate-800 border-2 border-brand-400"></div>
+          <div class="card-spotlight hover-elevate p-6 rounded-2xl">
+            <span class="text-xs font-mono text-brand-400 font-semibold uppercase" data-i18n="job1_date">Jul 2023 – Mar 2026 · Semicolon Tech (Jhelum, Pakistan)</span>
+            <h4 class="text-lg font-bold text-white mt-1" data-i18n="job1_title">Growth Marketing Manager</h4>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="job1_desc">Directed international digital growth across North American and British retail accounts. Managed $380,000+ in cumulative ad spend across Meta Ads and Amazon Sponsored Products. Improved conversion rates by 25% and delivered customer acquisition growth +76% YoY.</p>
           </div>
         </div>
         <div class="relative pl-10 reveal">
           <div class="absolute left-3.5 top-1.5 h-3.5 w-3.5 rounded-full bg-slate-800 border-2 border-brand-400"></div>
           <div class="card-spotlight hover-elevate p-6 rounded-2xl">
-            <span class="text-xs font-mono text-brand-400 font-semibold uppercase" data-i18n="job2_date">Jul 2023 – Mar 2026 · Semicolon Tech</span>
-            <h3 class="text-lg font-bold text-white mt-1" data-i18n="job2_title">Growth Marketing Manager</h3>
-            <p class="text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="job2_desc">Directed international digital growth across North American and British retail accounts. Managed $380,000+ in cumulative ad spend across Meta Ads and Amazon Sponsored Products. Improved conversion rates by 25% and grew customer acquisition 76% year over year.</p>
-          </div>
-        </div>
-        <div class="relative pl-10 reveal">
-          <div class="absolute left-3.5 top-1.5 h-3.5 w-3.5 rounded-full bg-slate-800 border-2 border-brand-400"></div>
-          <div class="card-spotlight hover-elevate p-6 rounded-2xl">
-            <span class="text-xs font-mono text-brand-400 font-semibold uppercase" data-i18n="job3_date">Aug 2020 – Jun 2023 · Semicolon Tech</span>
-            <h3 class="text-lg font-bold text-white mt-1" data-i18n="job3_title">E-Commerce Project Manager</h3>
-            <p class="text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="job3_desc">Managed catalog operations and storefront launches across Shopify, Amazon, and eBay, coordinating 12,000+ SKUs. Streamlined multi-channel product rollouts and drove 92% sales growth through cohort segmentation.</p>
+            <span class="text-xs font-mono text-brand-400 font-semibold uppercase" data-i18n="job2_date">Aug 2020 – Jun 2023 · Semicolon Tech</span>
+            <h4 class="text-lg font-bold text-white mt-1" data-i18n="job2_title">E-Commerce Project Manager</h4>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="job2_desc">Managed catalog operations and storefront launches across Shopify, Amazon, and eBay, coordinating 12,000+ SKUs. Streamlined multi-channel product rollouts and drove 92% sales growth through cohort segmentation.</p>
           </div>
         </div>
         <div class="relative pl-10 reveal">
           <div class="absolute left-3.5 top-1.5 h-3.5 w-3.5 rounded-full bg-slate-800 border-2 border-slate-600"></div>
           <div class="card-spotlight hover-elevate p-6 rounded-2xl">
-            <span class="text-xs font-mono text-slate-400 font-semibold uppercase" data-i18n="job4_date">Jul 2019 – Aug 2019 · Meezan Bank Ltd.</span>
-            <h3 class="text-lg font-bold text-white mt-1" data-i18n="job4_title">Operations &amp; Retail Banking Intern</h3>
-            <p class="text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="job4_desc">Completed an 8-week rotational internship covering branch cash-flow reconciliation, client compliance verification, and commercial banking systems.</p>
+            <span class="text-xs font-mono text-slate-400 font-semibold uppercase" data-i18n="job3_date">Jun 2019 – Jul 2019 · Meezan Bank Ltd. (Dina, Pakistan)</span>
+            <h4 class="text-lg font-bold text-white mt-1" data-i18n="job3_title">Operations &amp; Retail Banking Intern</h4>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="job3_desc">Completed an 8-week rotational internship covering branch cash-flow reconciliation, client compliance verification, and commercial banking systems.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="text-sm font-mono uppercase tracking-widest text-slate-300 mt-16 mb-6 reveal flex items-center gap-2"><i data-lucide="graduation-cap" class="w-4 h-4 text-brand-400"></i> <span data-i18n="sub_edu">Education</span></h3>
+      <div class="relative timeline-line space-y-10">
+        <div class="relative pl-10 reveal">
+          <div class="absolute left-3.5 top-1.5 h-3.5 w-3.5 rounded-full bg-brand-400 ring-4 ring-surface-950 animate-pulse"></div>
+          <div class="card-spotlight hover-elevate p-6 rounded-2xl border border-brand-500/40">
+            <span class="text-xs font-mono text-brand-400 font-semibold uppercase" data-i18n="e1_date">Apr 2026 – Present · Expected graduation 2028</span>
+            <h4 class="text-lg font-bold text-white mt-1">M.A. European Business Management</h4>
+            <p class="text-sm text-slate-300 mt-1">TH Wildau (Technical University of Applied Sciences), Wildau, Germany</p>
+            <p class="text-slate-400 text-sm mt-2" data-i18n="e1_det">Specialisation: International Marketing Strategy</p>
+          </div>
+        </div>
+        <div class="relative pl-10 reveal">
+          <div class="absolute left-3.5 top-1.5 h-3.5 w-3.5 rounded-full bg-slate-800 border-2 border-brand-400"></div>
+          <div class="card-spotlight hover-elevate p-6 rounded-2xl">
+            <span class="text-xs font-mono text-brand-400 font-semibold uppercase">Aug 2023 – Jan 2025</span>
+            <h4 class="text-lg font-bold text-white mt-1">MBA (Marketing)</h4>
+            <p class="text-sm text-slate-300 mt-1">Bahria University, Islamabad, Pakistan</p>
+            <p class="text-sm text-brand-300 font-mono mt-2" data-i18n="e2_det">Summa Cum Laude · CGPA 4.00/4.00 (German grade equivalent: 1.0) · EQF 7</p>
+            <p class="text-slate-400 text-xs mt-2 leading-relaxed italic">Thesis: “Customer Engagement and Purchase Intention: The Mediating Role of AI-Driven Personalization and the Moderating Effect of Privacy Concerns in E-commerce”</p>
+          </div>
+        </div>
+        <div class="relative pl-10 reveal">
+          <div class="absolute left-3.5 top-1.5 h-3.5 w-3.5 rounded-full bg-slate-800 border-2 border-slate-600"></div>
+          <div class="card-spotlight hover-elevate p-6 rounded-2xl">
+            <span class="text-xs font-mono text-slate-400 font-semibold uppercase">Aug 2016 – Jul 2020</span>
+            <h4 class="text-lg font-bold text-white mt-1">B.Com (Hons)</h4>
+            <p class="text-sm text-slate-300 mt-1">University of the Punjab, Jhelum, Pakistan</p>
+            <p class="text-slate-400 text-sm mt-2 font-mono" data-i18n="e3_det">Grade A- (German grade equivalent: 1.53) · EQF 6</p>
           </div>
         </div>
       </div>
@@ -368,27 +416,24 @@
         <p class="text-xs text-slate-400 mt-2 font-mono hidden lg:block" data-i18n="graph_desc">Hover a cluster to see how it works. Drag any node, it springs back.</p>
       </div>
 
-      <!-- Desktop interactive graph -->
       <div class="hidden lg:block card-spotlight rounded-2xl">
         <div id="d3-container" class="w-full" style="height:660px"></div>
         <div class="px-6 pb-5 -mt-2"><p id="graph-info" class="text-sm text-slate-300 min-h-[40px] border-t border-slate-800 pt-3" data-default="1">Hover a cluster to see how it connects to the outcomes below.</p></div>
       </div>
 
-      <!-- Mobile / tablet static fallback -->
       <div class="lg:hidden grid sm:grid-cols-3 gap-4">
         <div class="card-spotlight rounded-xl p-5"><p class="font-bold text-orange-400 mb-2">Marketplace Operations</p><p class="text-sm text-slate-300 leading-relaxed">Shopify · TikTok Shop · eBay US · Catalog management · Supply chain</p></div>
         <div class="card-spotlight rounded-xl p-5"><p class="font-bold text-amber-300 mb-2">Paid Media</p><p class="text-sm text-slate-300 leading-relaxed">Meta Ads (CBO) · Amazon Ads · A/B testing · CRO · CRM (HubSpot / Klaviyo)</p></div>
         <div class="card-spotlight rounded-xl p-5"><p class="font-bold text-rose-300 mb-2">Data &amp; AI</p><p class="text-sm text-slate-300 leading-relaxed">GA4 · SmartPLS (SEM) · Predictive AI · Python / SQL · Data visualization</p></div>
       </div>
 
-      <!-- Outcomes layer -->
       <div class="mt-5">
         <p class="text-[11px] font-mono uppercase tracking-widest text-slate-500 mb-3 flex items-center gap-2"><i data-lucide="arrow-down" class="w-3.5 h-3.5 text-brand-400"></i> <span data-i18n="outcomes">Outcomes</span></p>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <div class="card-spotlight rounded-xl p-4 text-center"><p class="text-lg font-mono font-bold text-brand-400">$5.3M+</p><p class="text-[11px] text-slate-400" data-i18n="o1">GMV (supported)</p></div>
+          <div class="card-spotlight rounded-xl p-4 text-center"><p class="text-lg font-mono font-bold text-brand-400">$5.3M+</p><p class="text-[11px] text-slate-400" data-i18n="o1">TikTok Shop account GMV</p></div>
           <div class="card-spotlight rounded-xl p-4 text-center"><p class="text-lg font-mono font-bold text-white">+25%</p><p class="text-[11px] text-slate-400" data-i18n="o2">Conversion</p></div>
-          <div class="card-spotlight rounded-xl p-4 text-center"><p class="text-lg font-mono font-bold text-brand-400">+76% YoY</p><p class="text-[11px] text-slate-400" data-i18n="o3">Acquisition efficiency</p></div>
-          <div class="card-spotlight rounded-xl p-4 text-center"><p class="text-lg font-mono font-bold text-white">6,282</p><p class="text-[11px] text-slate-400" data-i18n="o4">Operational scale (listings)</p></div>
+          <div class="card-spotlight rounded-xl p-4 text-center"><p class="text-lg font-mono font-bold text-brand-400">+76% YoY</p><p class="text-[11px] text-slate-400" data-i18n="o3">Acquisition growth</p></div>
+          <div class="card-spotlight rounded-xl p-4 text-center"><p class="text-lg font-mono font-bold text-white">6,282</p><p class="text-[11px] text-slate-400" data-i18n="o4">Operational scale (eBay listings)</p></div>
         </div>
       </div>
     </section>
@@ -401,27 +446,27 @@
       </div>
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
         <article class="md:col-span-7 card-spotlight hover-elevate rounded-2xl overflow-hidden flex flex-col reveal">
-          <img src="proof-tiktok.jpg" loading="lazy" alt="TikTok Shop analytics dashboard showing reported GMV" class="h-40 w-full object-cover object-top border-b border-slate-800">
+          <img src="proof-tiktok.jpg" loading="lazy" alt="TikTok Shop analytics dashboard showing account GMV" class="h-40 w-full object-cover object-top border-b border-slate-800">
           <div class="p-6 flex flex-col flex-1">
-            <p class="text-[11px] font-mono text-brand-400 uppercase">Jul 2023 – Mar 2026 · Semicolon Tech</p>
+            <p class="text-[11px] font-mono text-brand-400 uppercase" data-i18n="c1_eb">Growth Marketing Manager · Semicolon Tech</p>
             <h3 class="text-xl font-bold text-white font-serif mt-1" data-i18n="c1_t">TikTok Shop &amp; eBay US: Multi-Channel Scaling</h3>
-            <p class="text-sm text-slate-400 leading-relaxed mt-2 flex-1" data-i18n="c1_r">Coordinated marketplace operations across 6,282 active listings, contributing to $5.3M+ in reported GMV.</p>
+            <p class="text-sm text-slate-400 leading-relaxed mt-2 flex-1" data-i18n="c1_r">Operated a TikTok Shop account reaching $5.3M+ GMV (10 Jul 2025 – 10 Jul 2026) and coordinated eBay US catalog operations across 6,282 active listings.</p>
             <button onclick="openCase('tiktok')" class="mt-4 self-start inline-flex items-center gap-2 rounded-lg bg-surface-900 border border-slate-700 px-4 min-h-[44px] text-xs font-mono text-brand-300 hover:bg-brand-500 hover:text-white transition"><i data-lucide="eye" class="w-4 h-4"></i> <span data-i18n="open_case">Open case study</span></button>
           </div>
         </article>
         <article class="md:col-span-5 card-spotlight hover-elevate rounded-2xl overflow-hidden flex flex-col reveal">
           <img src="proof-meta.jpg" loading="lazy" alt="Meta Ads Manager campaign overview" class="h-40 w-full object-cover object-top border-b border-slate-800">
           <div class="p-6 flex flex-col flex-1">
-            <p class="text-[11px] font-mono text-brand-400 uppercase">Jul 2023 – Mar 2026 · Semicolon Tech</p>
+            <p class="text-[11px] font-mono text-brand-400 uppercase" data-i18n="c2_eb">Growth Marketing Manager · Semicolon Tech</p>
             <h3 class="text-xl font-bold text-white font-serif mt-1" data-i18n="c2_t">Meta Ads &amp; Amazon Sponsored Products: Paid Media Management</h3>
-            <p class="text-sm text-slate-400 leading-relaxed mt-2 flex-1" data-i18n="c2_r">Managed $380,000+ in cumulative ad spend for North American and UK retail accounts; improved conversion rates by 25% and grew acquisition 76% YoY.</p>
+            <p class="text-sm text-slate-400 leading-relaxed mt-2 flex-1" data-i18n="c2_r">Managed $380,000+ in cumulative ad spend for North American and UK retail accounts; improved conversion rates by 25% and delivered customer acquisition growth +76% YoY.</p>
             <button onclick="openCase('meta')" class="mt-4 self-start inline-flex items-center gap-2 rounded-lg bg-surface-900 border border-slate-700 px-4 min-h-[44px] text-xs font-mono text-brand-300 hover:bg-brand-500 hover:text-white transition"><i data-lucide="eye" class="w-4 h-4"></i> <span data-i18n="open_case">Open case study</span></button>
           </div>
         </article>
         <article class="md:col-span-12 card-spotlight hover-elevate rounded-2xl overflow-hidden grid md:grid-cols-3 reveal border-brand-500/30">
-          <img src="proof-thesis.jpg" loading="lazy" alt="SmartPLS path diagram of the MBA thesis model" class="h-40 md:h-full w-full object-cover object-center border-b md:border-b-0 md:border-r border-slate-800">
+          <img src="proof-thesis.jpg" loading="lazy" alt="SmartPLS structural model results for the MBA thesis" class="h-40 md:h-full w-full object-cover object-center border-b md:border-b-0 md:border-r border-slate-800">
           <div class="p-6 md:col-span-2 flex flex-col">
-            <p class="text-[11px] font-mono text-brand-400 uppercase">MBA Thesis · Pakistan</p>
+            <p class="text-[11px] font-mono text-brand-400 uppercase" data-i18n="c3_eb">MBA Thesis · Bahria University</p>
             <h3 class="text-xl font-bold text-white font-serif mt-1" data-i18n="c3_t">MBA Thesis: AI Personalization &amp; Purchase Intention (SEM)</h3>
             <p class="text-sm text-slate-400 leading-relaxed mt-2 flex-1" data-i18n="c3_r">Applied Structural Equation Modeling (SEM) to examine how customer engagement, AI-driven personalization, and purchase intention relate, finding a strong positive path coefficient (β = 0.835) from customer engagement to AI personalization effectiveness.</p>
             <button onclick="openCase('thesis')" class="mt-4 self-start inline-flex items-center gap-2 rounded-lg bg-surface-900 border border-slate-700 px-4 min-h-[44px] text-xs font-mono text-brand-300 hover:bg-brand-500 hover:text-white transition"><i data-lucide="eye" class="w-4 h-4"></i> <span data-i18n="open_case">Open case study</span></button>
@@ -442,7 +487,7 @@
         </div>
       </div>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-        <button class="col-span-2 md:row-span-2 relative rounded-2xl overflow-hidden border border-slate-800 aspect-[4/3] md:aspect-auto group" onclick="openLightboxGallery(0, neelumImages)" aria-label="Open photo: Neelum Valley mountain pass">
+        <button class="col-span-2 md:row-span-2 relative rounded-2xl overflow-hidden border border-slate-800 aspect-[4/3] md:aspect-auto group" onclick="openLightboxGallery(0, neelumImages)" aria-label="Open photo 1: Neelum Valley mountain pass">
           <img src="neelam1.JPG" loading="lazy" alt="Mountain pass trail in Neelum Valley, Pakistan" class="gal-img w-full h-full object-cover grayscale contrast-105 group-hover:grayscale-0 group-hover:scale-105 transition duration-500" />
         </button>
         <button class="relative rounded-2xl overflow-hidden border border-slate-800 aspect-[4/3] group" onclick="openLightboxGallery(1, neelumImages)" aria-label="Open photo 2">
@@ -494,7 +539,7 @@
           <div class="flex items-center justify-between mb-3">
             <figcaption><p class="text-sm font-bold text-white">Naveed Shah</p><p class="text-xs font-mono text-brand-400">CEO · Semicolon Tech</p></figcaption><i data-lucide="quote" class="w-5 h-5 text-slate-600"></i>
           </div>
-          <blockquote class="text-xs text-slate-300 italic leading-relaxed" data-i18n="quote1">“Recognized for exceptional leadership in driving customer acquisition and digital growth across international e-commerce channels, resulting in up to 39% revenue acceleration in the first operational cycle.”</blockquote>
+          <blockquote class="text-xs text-slate-300 italic leading-relaxed" data-i18n="quote1">“Recognized for exceptional leadership in driving customer acquisition and digital growth across international e-commerce channels.”</blockquote>
         </figure>
         <figure class="card-spotlight hover-elevate p-5 rounded-2xl">
           <div class="flex items-center justify-between mb-3">
@@ -504,10 +549,23 @@
         </figure>
       </div>
     </section>
+
+    <!-- CLOSING CTA -->
+    <section id="contact" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/80 reveal">
+      <div class="card-spotlight rounded-2xl p-8 sm:p-12 text-center border-brand-500/30">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white font-serif" data-i18n="cta_h">Let’s build meaningful growth together.</h2>
+        <p class="mt-4 text-slate-300 max-w-2xl mx-auto leading-relaxed" data-i18n="cta_p">Interested in e-commerce growth, performance marketing, or data-driven digital strategy? Let’s connect.</p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="mailto:baaqi55@gmail.com" class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-400 px-6 min-h-[48px] font-semibold text-surface-950 hover:bg-brand-500 hover:shadow-[0_0_20px_rgba(251,146,60,.45)] transition"><i data-lucide="mail" class="w-4 h-4"></i> <span data-i18n="cta_email">Email</span></a>
+          <a href="https://www.linkedin.com/in/syedbaqar/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-600 px-6 min-h-[48px] font-medium text-slate-100 hover:border-brand-400 hover:text-brand-400 transition"><i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn</a>
+          <a href="cv.pdf" download="Baqar_Shah_CV.pdf" class="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-600 px-6 min-h-[48px] font-medium text-slate-100 hover:border-brand-400 hover:text-brand-400 transition"><i data-lucide="download" class="w-4 h-4"></i> <span data-i18n="cta_cv2">Download CV</span></a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- FOOTER: IMPRESSUM + DATENSCHUTZ -->
-  <footer class="border-t border-slate-800/80 bg-surface-950 mt-10">
+  <footer class="border-t border-slate-800/80 bg-surface-950 mt-6">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 text-xs text-slate-500">
       <nav class="flex flex-wrap gap-x-6 gap-y-2 mb-8 font-mono text-[12px]" aria-label="Legal">
         <a href="#impressum" class="py-2 text-slate-300 hover:text-brand-400">Impressum</a>
@@ -529,8 +587,8 @@
           <p class="font-bold text-slate-400 uppercase tracking-widest text-[11px] font-mono" data-i18n="dp_title">Privacy Policy (Datenschutzerklärung)</p>
           <div><p class="text-slate-300 font-semibold" data-i18n="dp1h">1. Controller</p><p data-i18n="dp1">Syed Muhammad Baqar Ali Shah, Schillerallee 1, 15745 Wildau, Germany, baaqi55@gmail.com.</p></div>
           <div><p class="text-slate-300 font-semibold" data-i18n="dp2h">2. Hosting (GitHub Pages)</p><p data-i18n="dp2">This site is hosted on GitHub Pages (GitHub, Inc., USA). When you visit, the host processes technically necessary data (e.g. IP address, date and time, requested file, browser type) in server logs. Legal basis: Art. 6(1)(f) GDPR (legitimate interest in a secure and reliable website). A transfer to the USA cannot be excluded.</p></div>
-          <div><p class="text-slate-300 font-semibold" data-i18n="dp3h">3. External resources</p><p data-i18n="dp3">To display the page, fonts are loaded from Google Fonts (Google Ireland Ltd.), and scripts and map data from cdn.tailwindcss.com, unpkg.com, cdn.jsdelivr.net and d3js.org. Your IP address is transmitted to these providers when loading. Legal basis: Art. 6(1)(f) GDPR. The optional background music (Pixabay) is only loaded if you press the play button.</p></div>
-          <div><p class="text-slate-300 font-semibold" data-i18n="dp4h">4. No cookies, no tracking</p><p data-i18n="dp4">This site sets no cookies, uses no analytics or tracking services, has no contact form and embeds no social media plug-ins.</p></div>
+          <div><p class="text-slate-300 font-semibold" data-i18n="dp3h">3. External resources</p><p data-i18n="dp3">To display the page, fonts are loaded from Google Fonts (Google Ireland Ltd.), and scripts and map data from unpkg.com, cdn.jsdelivr.net and d3js.org. Your IP address is transmitted to these providers when loading. Legal basis: Art. 6(1)(f) GDPR. The site’s own styles are served from the same host as the page. The optional background music (Pixabay) is only loaded if you press the play button.</p></div>
+          <div><p class="text-slate-300 font-semibold" data-i18n="dp4h">4. No cookies, no tracking</p><p data-i18n="dp4">This site sets no cookies, uses no analytics or tracking services, has no contact form and embeds no social media plug-ins. Your language and music preferences are stored only in your browser’s local storage on your device and are not transmitted to me or anyone else.</p></div>
           <div><p class="text-slate-300 font-semibold" data-i18n="dp5h">5. Contact by email</p><p data-i18n="dp5">If you email me, your details are processed to handle your request (Art. 6(1)(b) or (f) GDPR) and deleted once no longer required.</p></div>
           <div><p class="text-slate-300 font-semibold" data-i18n="dp6h">6. Your rights</p><p data-i18n="dp6">You have the right of access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction (Art. 18), data portability (Art. 20) and objection (Art. 21) as well as the right to lodge a complaint with a supervisory authority (Art. 77 GDPR), e.g. the State Commissioner for Data Protection and Access to Information of Brandenburg.</p></div>
         </div>
@@ -549,56 +607,66 @@
     const DE = {
       nav_story:"Geschichte", nav_trajectory:"Verlauf", nav_experience:"Erfahrung", nav_evidence:"Beweise",
       h1_role:"E-Commerce Operations & Performance Marketing Spezialist",
-      hero_pos:"Skalierung von Marktplätzen, Paid Acquisition und datengetriebenem Wachstum auf internationalen Märkten.",
+      hero_pos:"Ich helfe internationalen E-Commerce-Teams, Marktplatz-Performance und Paid Acquisition durch strukturierte Operations, Experimente und datengetriebene Entscheidungen zu verbessern.",
       hero_degree:"M.A.-Kandidat · European Business Management · TH Wildau, Deutschland",
-      m1:"Multi-Channel GMV (belegt)", m2:"Verwaltetes Paid-Media-Budget", m3:"Conversion-Rate-Steigerung", m4:"Aktive Listings",
+      m1:"TikTok-Shop-Account-GMV, den ich betreut habe", m2:"Verwaltetes Paid-Media-Budget", m3:"Conversion-Rate-Steigerung", m4:"Aktive eBay-Listings",
       cta_cv:"CV herunterladen (PDF)", cta_contact:"Kontakt",
+      avail:"Offen für E-Commerce- und Performance-Marketing-Rollen in Deutschland · Ab sofort verfügbar (im Rahmen der Arbeitszeitgrenzen für Studierende)",
       hero_card_title:"M.A.-Kandidat · TH Wildau", hero_card_desc:"European Business Management",
       prof_h:"Berufliches Profil",
-      prof_p:"Baqar Shah ist E-Commerce- und Performance-Marketing-Experte in Wildau und absolviert derzeit den M.A. European Business Management an der TH Wildau. Mit über 4 Jahren bei Semicolon Tech koordinierte er Marktplatz-Operationen über 6.282 aktive Listings, verwaltete mehr als 380.000 $ Paid Media für nordamerikanische und britische Retail-Accounts und trug zu 5,3 Mio. $+ berichtetem Multi-Channel-GMV bei; die Conversion Rate stieg um 25 %.",
+      prof_p:"Baqar Shah ist E-Commerce- und Performance-Marketing-Experte in Wildau und absolviert derzeit den M.A. European Business Management an der TH Wildau. Mit über 4 Jahren bei Semicolon Tech verwaltete er mehr als 380.000 $ Paid Media für nordamerikanische und britische Retail-Accounts, betreute einen TikTok-Shop-Account mit 5,3 Mio. $+ GMV, koordinierte 6.282 aktive eBay-Listings, steigerte die Conversion Rate um 25 % und erzielte Wachstum der Kundengewinnung +76 % im Jahresvergleich.",
       hook:"Die größte Kampagne, die ich geleitet habe, war der Neuanfang in Deutschland.",
       mtn_sub:"Perspektive & Charakter", mtn_title:"Der Schicksalsberg",
       mtn_p1:"Der Nanga Parbat gilt in der Klettergeschichte als <em>Schicksalsberg</em> – ein Ort extremer Ambitionen und unerbittlicher Risiken. Den Gipfel habe ich nicht bezwungen, doch meine Expeditionen in den umliegenden Hochtälern lehrten mich Risikomanagement aus erster Hand: Das Wetter schlägt in Minuten um, und Überleben hängt von agiler Notfallplanung ab.",
       mtn_p2:"Dieselbe Disziplin wende ich im E-Commerce-Wachstum an: operative Risiken früh erkennen, Budgets anhand von Leistungsdaten umschichten und die Marktplatzstrategie anpassen, wenn sich Bedingungen ändern.",
       mtn_note:"Operative Resilienz",
+      guide_h:"Was meine Arbeit leitet",
+      g1t:"Evidenzbasiertes Denken", g1d:"Entscheidungen auf Basis von Daten, nicht von Adjektiven.",
+      g2t:"Verantwortung", g2d:"Ich übernehme Verantwortung für Ergebnisse, nicht für Aktivitäten.",
+      g3t:"Ruhe bei Volatilität", g3d:"Algorithmen brechen ein, Lieferketten reißen – ich bewerte neu, ich gerate nicht in Panik.",
       flight_sub:"Globaler Werdegang", flight_title:"Von Jhelum nach Berlin", replay:"Flug wiederholen",
-      s1_t:"B.Com · Fundament in Operations", s2_t:"MBA (Pakistan) · Summa Cum Laude · CGPA 4,00/4,00", s3_t:"M.A. European Business Management",
-      exp_sub:"Karriereverlauf", exp_title:"Berufserfahrung",
-      job1_date:"Apr 2026 – Heute · Deutschland", job1_title:"M.A. European Business Management · TH Wildau",
-      job1_desc:"Vertiefung in Data Science und Künstlicher Intelligenz, internationaler Marketingstrategie und EU-Regulierung (DSGVO/DSA) für konforme, datengetriebene Personalisierung.",
-      job2_date:"Jul 2023 – Mär 2026 · Semicolon Tech", job2_title:"Growth Marketing Manager",
-      job2_desc:"Leitete internationales digitales Wachstum für Retail-Accounts in Nordamerika und Großbritannien. Verwaltete insgesamt 380.000 $+ Werbebudget über Meta Ads und Amazon Sponsored Products. Steigerte die Conversion Rate um 25 % und die Kundengewinnung um 76 % im Jahresvergleich.",
-      job3_date:"Aug 2020 – Jun 2023 · Semicolon Tech", job3_title:"E-Commerce Projektmanager",
-      job3_desc:"Leitete Katalogoperationen und Storefront-Launches auf Shopify, Amazon und eBay und koordinierte 12.000+ SKUs. Optimierte Multi-Channel-Produkteinführungen und erzielte 92 % Umsatzwachstum durch Kohortensegmentierung.",
-      job4_date:"Jul 2019 – Aug 2019 · Meezan Bank Ltd.", job4_title:"Praktikant Operations & Retail Banking",
-      job4_desc:"8-wöchiges Rotationspraktikum: Kassenabstimmung, Compliance-Prüfung von Kunden und Systeme des Commercial Banking.",
+      s1_t:"B.Com (Hons) · Fundament in Operations", s2_t:"MBA · Summa Cum Laude · CGPA 4,00/4,00", s3_t:"M.A. European Business Management",
+      exp_sub:"Karriereverlauf", exp_title:"Erfahrung & Ausbildung",
+      sub_exp:"Berufserfahrung", sub_edu:"Ausbildung",
+      job1_date:"Jul 2023 – Mär 2026 · Semicolon Tech (Jhelum, Pakistan)", job1_title:"Growth Marketing Manager",
+      job1_desc:"Leitete internationales digitales Wachstum für Retail-Accounts in Nordamerika und Großbritannien. Verwaltete insgesamt 380.000 $+ Werbebudget über Meta Ads und Amazon Sponsored Products. Steigerte die Conversion Rate um 25 % und erzielte Wachstum der Kundengewinnung +76 % im Jahresvergleich.",
+      job2_date:"Aug 2020 – Jun 2023 · Semicolon Tech", job2_title:"E-Commerce Projektmanager",
+      job2_desc:"Leitete Katalogoperationen und Storefront-Launches auf Shopify, Amazon und eBay und koordinierte 12.000+ SKUs. Optimierte Multi-Channel-Produkteinführungen und erzielte 92 % Umsatzwachstum durch Kohortensegmentierung.",
+      job3_date:"Jun 2019 – Jul 2019 · Meezan Bank Ltd. (Dina, Pakistan)", job3_title:"Praktikant Operations & Retail Banking",
+      job3_desc:"8-wöchiges Rotationspraktikum: Kassenabstimmung, Compliance-Prüfung von Kunden und Systeme des Commercial Banking.",
+      e1_date:"Apr 2026 – Heute · Voraussichtlicher Abschluss 2028", e1_det:"Schwerpunkt: Internationale Marketingstrategie",
+      e2_det:"Summa Cum Laude · CGPA 4,00/4,00 (deutsche Notenäquivalenz: 1,0) · EQR 7",
+      e3_det:"Note A- (deutsche Notenäquivalenz: 1,53) · EQR 6",
       graph_sub:"Systemkarte", graph_title:"Wie meine Skills zu Ergebnissen führen",
       graph_desc:"Cluster anfahren, um die Zusammenhänge zu sehen. Knoten lassen sich ziehen und federn zurück.",
-      outcomes:"Ergebnisse", o1:"GMV (belegt)", o2:"Conversion", o3:"Akquise-Effizienz", o4:"Operative Größe (Listings)",
+      outcomes:"Ergebnisse", o1:"TikTok-Shop-Account-GMV", o2:"Conversion", o3:"Akquise-Wachstum", o4:"Operative Größe (eBay-Listings)",
       ev_sub:"Verifizierte Nachweise", ev_title:"Operative Fallstudien", open_case:"Fallstudie öffnen",
-      c1_t:"TikTok Shop & eBay US: Multi-Channel-Skalierung",
-      c1_r:"Koordinierte Marktplatz-Operationen über 6.282 aktive Listings und trug zu 5,3 Mio. $+ berichtetem GMV bei.",
-      c2_t:"Meta Ads & Amazon Sponsored Products: Paid-Media-Management",
-      c2_r:"Verwaltete 380.000 $+ Werbebudget für nordamerikanische und britische Retail-Accounts; Conversion Rate +25 %, Kundengewinnung +76 % im Jahresvergleich.",
-      c3_t:"MBA-Thesis: KI-Personalisierung & Kaufabsicht (SEM)",
+      c1_eb:"Growth Marketing Manager · Semicolon Tech", c1_t:"TikTok Shop & eBay US: Multi-Channel-Skalierung",
+      c1_r:"Betreute einen TikTok-Shop-Account mit 5,3 Mio. $+ GMV (10. Jul 2025 – 10. Jul 2026) und koordinierte eBay-US-Katalogoperationen über 6.282 aktive Listings.",
+      c2_eb:"Growth Marketing Manager · Semicolon Tech", c2_t:"Meta Ads & Amazon Sponsored Products: Paid-Media-Management",
+      c2_r:"Verwaltete 380.000 $+ Werbebudget für nordamerikanische und britische Retail-Accounts; Conversion Rate +25 %, Wachstum der Kundengewinnung +76 % im Jahresvergleich.",
+      c3_eb:"MBA-Thesis · Bahria University", c3_t:"MBA-Thesis: KI-Personalisierung & Kaufabsicht (SEM)",
       c3_r:"Strukturgleichungsmodellierung (SEM) zur Untersuchung von Customer Engagement, KI-gestützter Personalisierung und Kaufabsicht; starker positiver Pfadkoeffizient (β = 0,835) von Customer Engagement zur Wirksamkeit der KI-Personalisierung.",
       gal_sub:"Visuelle Nachweise & Expeditionen", gal_title:"Neelum-Tal-Expeditionen", gal_hint:"Foto antippen oder darüberfahren.",
       cred_sub:"Geprüfter Nachweis", cred_title:"Zertifikate & Empfehlungen",
-      quote1:"„Anerkannt für außergewöhnliche Führung bei der Kundengewinnung und dem digitalen Wachstum über internationale E-Commerce-Kanäle, mit bis zu 39 % Umsatzbeschleunigung im ersten Betriebszyklus.“",
+      quote1:"„Anerkannt für außergewöhnliche Führung bei der Kundengewinnung und dem digitalen Wachstum über internationale E-Commerce-Kanäle.“",
       quote2:"„Gelobt für anhaltende Führung, akademische Exzellenz mit Summa-Cum-Laude-Auszeichnung (CGPA 4,00/4,00) und innovative empirische Forschung zu KI-gestützter Personalisierung in digitalen Marktplätzen.“",
+      cta_h:"Lassen Sie uns gemeinsam sinnvolles Wachstum aufbauen.",
+      cta_p:"Interessiert an E-Commerce-Wachstum, Performance Marketing oder datengetriebener digitaler Strategie? Lassen Sie uns in Kontakt treten.",
+      cta_email:"E-Mail", cta_cv2:"CV herunterladen",
       to_top:"Nach oben ↑", imp_title:"Impressum / Rechtliche Hinweise", imp_note:"Akademisches Portfolio-Projekt der TH Wildau.",
       dp_title:"Datenschutzerklärung",
       dp1h:"1. Verantwortlicher", dp1:"Syed Muhammad Baqar Ali Shah, Schillerallee 1, 15745 Wildau, Deutschland, baaqi55@gmail.com.",
       dp2h:"2. Hosting (GitHub Pages)", dp2:"Diese Website wird über GitHub Pages gehostet (GitHub, Inc., USA). Beim Aufruf verarbeitet der Hosting-Anbieter technisch notwendige Daten (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Datei, Browsertyp) in Server-Logfiles. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung). Eine Übermittlung in die USA kann nicht ausgeschlossen werden.",
-      dp3h:"3. Externe Ressourcen", dp3:"Zur Darstellung werden Schriftarten von Google Fonts (Google Ireland Ltd.) sowie Skripte und Kartendaten von cdn.tailwindcss.com, unpkg.com, cdn.jsdelivr.net und d3js.org geladen. Dabei wird Ihre IP-Adresse an die Anbieter übermittelt. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Die optionale Hintergrundmusik (Pixabay) wird nur geladen, wenn Sie selbst auf Wiedergabe klicken.",
-      dp4h:"4. Keine Cookies, kein Tracking", dp4:"Diese Website setzt keine Cookies, nutzt keine Analyse- oder Tracking-Dienste, bietet kein Kontaktformular und bindet keine Social-Media-Plug-ins ein.",
+      dp3h:"3. Externe Ressourcen", dp3:"Zur Darstellung werden Schriftarten von Google Fonts (Google Ireland Ltd.) sowie Skripte und Kartendaten von unpkg.com, cdn.jsdelivr.net und d3js.org geladen. Dabei wird Ihre IP-Adresse an die Anbieter übermittelt. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Die Stylesheets dieser Website werden vom selben Host wie die Seite selbst ausgeliefert. Die optionale Hintergrundmusik (Pixabay) wird nur geladen, wenn Sie selbst auf Wiedergabe klicken.",
+      dp4h:"4. Keine Cookies, kein Tracking", dp4:"Diese Website setzt keine Cookies, nutzt keine Analyse- oder Tracking-Dienste, bietet kein Kontaktformular und bindet keine Social-Media-Plug-ins ein. Ihre Sprach- und Musikeinstellung wird ausschließlich im lokalen Speicher Ihres Browsers auf Ihrem Gerät abgelegt und weder an mich noch an Dritte übermittelt.",
       dp5h:"5. Kontakt per E-Mail", dp5:"Wenn Sie mir eine E-Mail senden, werden Ihre Angaben zur Bearbeitung Ihrer Anfrage verarbeitet (Art. 6 Abs. 1 lit. b bzw. f DSGVO) und gelöscht, sobald sie nicht mehr erforderlich sind.",
       dp6h:"6. Ihre Rechte", dp6:"Sie haben das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21) sowie das Recht auf Beschwerde bei einer Aufsichtsbehörde (Art. 77 DSGVO), z. B. der Landesbeauftragten für Datenschutz und für das Recht auf Akteneinsicht Brandenburg."
     };
     const GRAPH_INFO = {
       def:{ en:"Hover a cluster to see how it connects to the outcomes below.", de:"Cluster anfahren, um die Verbindung zu den Ergebnissen zu sehen." },
-      ops:{ en:"Marketplace Operations: TikTok Shop, eBay US and Shopify catalog work across 12,000+ SKUs and 6,282 active listings, supporting $5.3M+ in reported GMV.", de:"Marktplatz-Operationen: Katalogarbeit auf TikTok Shop, eBay US und Shopify über 12.000+ SKUs und 6.282 aktive Listings, mit Beitrag zu 5,3 Mio. $+ berichtetem GMV." },
-      ads:{ en:"Paid Media: $380,000+ managed on Meta Ads and Amazon Sponsored Products. A/B testing and CRO lifted conversion by 25% and acquisition by 76% YoY.", de:"Paid Media: 380.000 $+ verwaltet auf Meta Ads und Amazon Sponsored Products. A/B-Tests und CRO steigerten Conversion um 25 % und Akquise um 76 % im Jahresvergleich." },
+      ops:{ en:"Marketplace Operations: TikTok Shop, eBay US and Shopify catalog work across 12,000+ SKUs, with 6,282 active eBay listings and a TikTok Shop account reaching $5.3M+ GMV.", de:"Marktplatz-Operationen: Katalogarbeit auf TikTok Shop, eBay US und Shopify über 12.000+ SKUs, mit 6.282 aktiven eBay-Listings und einem TikTok-Shop-Account mit 5,3 Mio. $+ GMV." },
+      ads:{ en:"Paid Media: $380,000+ managed on Meta Ads and Amazon Sponsored Products. A/B testing and CRO lifted conversion by 25%, with customer acquisition growth +76% YoY.", de:"Paid Media: 380.000 $+ verwaltet auf Meta Ads und Amazon Sponsored Products. A/B-Tests und CRO steigerten die Conversion um 25 %, bei Wachstum der Kundengewinnung +76 % im Jahresvergleich." },
       data:{ en:"Data & AI: GA4 analytics, PLS-SEM research and predictive personalization turn performance data into budget and strategy decisions.", de:"Data & AI: GA4-Analysen, PLS-SEM-Forschung und prädiktive Personalisierung machen Leistungsdaten zu Budget- und Strategieentscheidungen." }
     };
     function applyLang(){
@@ -612,113 +680,191 @@
       const gi=document.getElementById('graph-info'); if(gi && gi.dataset.default) gi.textContent = GRAPH_INFO.def[isGerman?'de':'en'];
       if(currentCase) openCase(currentCase);
     }
-    function toggleLanguage(){ isGerman=!isGerman; applyLang(); }
+    function toggleLanguage(){ isGerman=!isGerman; try{ localStorage.setItem('lang', isGerman?'de':'en'); }catch(e){} applyLang(); }
+
+    /* ---------- Accessible modal manager (focus trap, inert background, focus return) ---------- */
+    let activeModal=null, lastTrigger=null;
+    function focusables(m){
+      return [...m.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>el.getClientRects().length>0);
+    }
+    function openModal(m){
+      if(activeModal===m) return;
+      lastTrigger=document.activeElement;
+      activeModal=m;
+      m.classList.remove('hidden'); m.classList.add(m.id==='lightbox-modal'?'flex':'block');
+      document.body.classList.add('modal-open');
+      [...document.body.children].forEach(c=>{
+        if(c===m || c.tagName==='SCRIPT' || c.tagName==='NOSCRIPT') return;
+        c.setAttribute('inert',''); c.dataset.mInert='1';
+        if(!c.hasAttribute('aria-hidden')){ c.setAttribute('aria-hidden','true'); c.dataset.mAria='1'; }
+      });
+      const f=focusables(m);
+      (m.querySelector('[data-autofocus]')||f[0]||m).focus();
+    }
+    function closeModal(m){
+      if(activeModal!==m) return;
+      m.classList.add('hidden'); m.classList.remove('flex','block');
+      document.body.classList.remove('modal-open');
+      [...document.body.children].forEach(c=>{
+        if(c.dataset.mInert){ c.removeAttribute('inert'); delete c.dataset.mInert; }
+        if(c.dataset.mAria){ c.removeAttribute('aria-hidden'); delete c.dataset.mAria; }
+      });
+      activeModal=null;
+      if(lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
+      lastTrigger=null;
+    }
+    document.addEventListener('keydown',e=>{
+      if(!activeModal) return;
+      if(e.key==='Escape'){ activeModal.id==='case-modal'?closeCase():closeLightbox(); return; }
+      if(activeModal.id==='lightbox-modal'){ if(e.key==='ArrowRight') nextSlide(); if(e.key==='ArrowLeft') prevSlide(); }
+      if(e.key==='Tab'){
+        const f=focusables(activeModal);
+        if(!f.length){ e.preventDefault(); return; }
+        const first=f[0], last=f[f.length-1];
+        if(!activeModal.contains(document.activeElement)){ e.preventDefault(); first.focus(); }
+        else if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+      }
+    });
 
     /* ---------- Case studies ---------- */
     let currentCase=null;
     const CASES = {
       tiktok:{
         title:{en:"TikTok Shop & eBay US: Multi-Channel Scaling",de:"TikTok Shop & eBay US: Multi-Channel-Skalierung"},
-        period:"Jul 2023 – Mar 2026 · Semicolon Tech",
+        period:"Growth Marketing Manager · Semicolon Tech",
+        role:{en:"Growth Marketing Manager — paid-media execution and catalog coordination across TikTok Shop and eBay US.",de:"Growth Marketing Manager – Paid-Media-Umsetzung und Katalogkoordination über TikTok Shop und eBay US."},
+        tools:["TikTok Shop","eBay US","Shopify","Catalog Ops"],
         challenge:{en:"Scale sales across TikTok Shop and eBay US for North American and UK retail accounts while keeping a large catalog accurate and consistent.",de:"Verkäufe auf TikTok Shop und eBay US für nordamerikanische und britische Retail-Accounts skalieren und dabei einen großen Katalog korrekt und konsistent halten."},
         strategy:{en:"Standardize listing operations across both marketplaces and prioritize channels and products using performance data.",de:"Listing-Prozesse über beide Marktplätze standardisieren und Kanäle sowie Produkte anhand von Leistungsdaten priorisieren."},
-        execution:{en:"Coordinated catalog and listing operations across 6,282 active listings and managed day-to-day marketplace workflows.",de:"Koordinierte Katalog- und Listing-Operationen über 6.282 aktive Listings und steuerte die täglichen Marktplatz-Abläufe."},
-        results:{en:"Contributed to $5.3M+ in reported multi-channel GMV across 6,282 active listings.",de:"Trug zu 5,3 Mio. $+ berichtetem Multi-Channel-GMV über 6.282 aktive Listings bei."},
+        execution:{en:"Operated the TikTok Shop account and coordinated eBay US catalog and listing operations, managing day-to-day marketplace workflows.",de:"Betreute den TikTok-Shop-Account und koordinierte Katalog- und Listing-Operationen auf eBay US inklusive der täglichen Marktplatz-Abläufe."},
+        results:{en:"TikTok Shop account reaching $5.3M+ GMV, and 6,282 active eBay listings.",de:"TikTok-Shop-Account mit 5,3 Mio. $+ GMV sowie 6.282 aktive eBay-Listings."},
         evidence:[
-          {src:"proof-tiktok.jpg",alt:"TikTok Shop analytics dashboard",cap:{en:"TikTok Shop analytics: reported GMV supporting the $5.3M+ figure.",de:"TikTok-Shop-Analytics: berichteter GMV als Beleg für die 5,3 Mio. $+."}},
-          {src:"proof-ebay.jpg",alt:"eBay seller dashboard showing active listings",cap:{en:"eBay seller dashboard: active listing volume.",de:"eBay-Seller-Dashboard: Anzahl aktiver Listings."}}
+          {src:"proof-tiktok.jpg",alt:"TikTok Shop analytics dashboard showing account GMV",cap:{en:"TikTok Shop account GMV · 10 Jul 2025 – 10 Jul 2026",de:"TikTok-Shop-Account-GMV · 10. Jul 2025 – 10. Jul 2026"}},
+          {src:"proof-ebay.jpg",alt:"eBay Seller Hub showing active listings",cap:{en:"eBay Seller Hub — platform snapshot · 6,282 active listings · captured Aug 2026",de:"eBay Seller Hub – Plattform-Snapshot · 6.282 aktive Listings · erfasst im Aug 2026"}}
         ]
       },
       meta:{
         title:{en:"Meta Ads & Amazon Sponsored Products: Paid Media Management",de:"Meta Ads & Amazon Sponsored Products: Paid-Media-Management"},
-        period:"Jul 2023 – Mar 2026 · Semicolon Tech",
+        period:"Growth Marketing Manager · Semicolon Tech",
+        role:{en:"Managed cumulative paid budgets across Meta Ads and Amazon Sponsored Products; structured CBO and TOF/BOF testing.",de:"Verwaltete kumulierte Paid-Budgets über Meta Ads und Amazon Sponsored Products; strukturierte CBO- sowie TOF/BOF-Tests."},
+        tools:["Meta Ads Manager","Amazon Sponsored Products","CBO","Lookalike Audiences"],
         challenge:{en:"Improve the return on a growing paid media budget while scaling customer acquisition in the US and UK.",de:"Den Return eines wachsenden Paid-Media-Budgets verbessern und gleichzeitig die Kundengewinnung in den USA und Großbritannien skalieren."},
         strategy:{en:"Restructure budget allocation through systematic A/B testing (CBO, top-of-funnel lookalike audiences).",de:"Budgetverteilung durch systematische A/B-Tests neu strukturieren (CBO, Top-of-Funnel-Lookalike-Zielgruppen)."},
         execution:{en:"Managed campaign setup, budget allocation and testing across Meta Ads and Amazon Sponsored Products.",de:"Verantwortete Kampagnen-Setup, Budgetverteilung und Tests auf Meta Ads und Amazon Sponsored Products."},
-        results:{en:"$380,000+ in cumulative ad spend managed; conversion rate +25%; customer acquisition +76% YoY.",de:"380.000 $+ Werbebudget verwaltet; Conversion Rate +25 %; Kundengewinnung +76 % im Jahresvergleich."},
-        evidence:[{src:"proof-meta.jpg",alt:"Meta Ads Manager campaign overview",cap:{en:"Meta Ads Manager: campaign optimization and scaling.",de:"Meta Ads Manager: Kampagnenoptimierung und Skalierung."}}]
+        results:{en:"$380,000+ in cumulative ad spend managed; conversion rate +25%; customer acquisition growth +76% YoY.",de:"380.000 $+ Werbebudget verwaltet; Conversion Rate +25 %; Wachstum der Kundengewinnung +76 % im Jahresvergleich."},
+        evidence:[{src:"proof-meta.jpg",alt:"Meta Ads Manager campaign results overview",cap:{en:"Meta Ads Manager — campaign spend and results (account currency: PKR) · Jul 2023 – Mar 2026",de:"Meta Ads Manager – Kampagnenausgaben und -ergebnisse (Kontowährung: PKR) · Jul 2023 – Mär 2026"}}]
       },
       thesis:{
         title:{en:"MBA Thesis: AI Personalization & Purchase Intention (SEM)",de:"MBA-Thesis: KI-Personalisierung & Kaufabsicht (SEM)"},
-        period:"MBA · Pakistan",
+        period:"MBA · Bahria University, Islamabad",
+        role:{en:"Sole researcher — model design, survey, and PLS-SEM analysis.",de:"Alleiniger Forscher – Modelldesign, Umfrage und PLS-SEM-Analyse."},
+        tools:["SmartPLS","PLS-SEM","Survey Design"],
         challenge:{en:"Examine what makes AI-driven personalization effective for online shoppers in Pakistani e-commerce, including the role of privacy concerns.",de:"Untersuchen, was KI-gestützte Personalisierung für Online-Käufer im pakistanischen E-Commerce wirksam macht, einschließlich der Rolle von Datenschutzbedenken."},
         strategy:{en:"Build a theory-based research model and test it empirically with PLS-SEM.",de:"Ein theoriegestütztes Forschungsmodell entwickeln und es empirisch mit PLS-SEM testen."},
-        execution:{en:"Designed the research model and estimated the structural model in SmartPLS.",de:"Entwickelte das Forschungsmodell und schätzte das Strukturmodell in SmartPLS."},
+        execution:{en:"Designed the research model, ran the survey and estimated the structural model in SmartPLS.",de:"Entwickelte das Forschungsmodell, führte die Umfrage durch und schätzte das Strukturmodell in SmartPLS."},
         results:{en:"A strong positive path coefficient (β = 0.835) from customer engagement to AI personalization effectiveness. In plain language: in standardized terms, shoppers who are more engaged report markedly more effective personalization. The model supports the hypothesized relationship; it does not prove causation.",de:"Ein starker positiver Pfadkoeffizient (β = 0,835) von Customer Engagement zur Wirksamkeit der KI-Personalisierung. Vereinfacht: In standardisierten Werten berichten stärker engagierte Käufer deutlich wirksamere Personalisierung. Das Modell stützt die vermutete Beziehung, es beweist keine Kausalität."},
-        evidence:[{src:"proof-thesis.jpg",alt:"SmartPLS structural equation model path diagram",cap:{en:"SmartPLS path diagram: standardized path coefficients of the thesis model.",de:"SmartPLS-Pfaddiagramm: standardisierte Pfadkoeffizienten des Thesis-Modells."}}]
+        evidence:[
+          {src:"proof-thesis-concept.jpg",optional:true,alt:"Conceptual research model of the thesis with hypotheses H1 to H5",cap:{en:"Conceptual research model (H1–H5)",de:"Konzeptionelles Forschungsmodell (H1–H5)"}},
+          {src:"proof-thesis.jpg",alt:"SmartPLS structural model results with path coefficients",cap:{en:"SmartPLS structural model results — path coefficient β = 0.835",de:"SmartPLS-Strukturmodell-Ergebnisse – Pfadkoeffizient β = 0,835"}}
+        ]
       }
     };
-    const LBL = { challenge:["Challenge","Herausforderung","target"], strategy:["Strategy","Strategie","compass"], execution:["Execution","Umsetzung","settings-2"], results:["Results","Ergebnisse","trending-up"], evidence:["Evidence","Nachweis","image"] };
+    const LBL = { challenge:["Challenge","Herausforderung","target"], strategy:["Strategy","Strategie","compass"], execution:["Execution","Umsetzung","settings-2"], results:["Results","Ergebnisse","trending-up"], evidence:["Evidence","Nachweis","image"], role:["My Role","Meine Rolle"], tools:["Tools","Tools"] };
     function openCase(k){
       currentCase=k; const c=CASES[k], L=isGerman?'de':'en', li=isGerman?1:0;
-      let h=`<button onclick="closeCase()" class="absolute top-4 right-4 p-3 rounded-full border border-slate-700 bg-surface-900 text-slate-300 hover:text-white z-10" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
+      let h=`<button onclick="closeCase()" data-autofocus class="absolute top-4 right-4 p-3 rounded-full border border-slate-700 bg-surface-900 text-slate-300 hover:text-white z-10" aria-label="${isGerman?'Fallstudie schließen':'Close case study'}"><i data-lucide="x" class="w-5 h-5"></i></button>
         <p class="text-[11px] font-mono text-brand-400 uppercase pr-12">${c.period}</p>
-        <h3 class="text-2xl sm:text-3xl font-bold text-white font-serif mt-1 mb-6 pr-12">${c.title[L]}</h3><div class="space-y-5">`;
+        <h3 id="case-title" class="text-2xl sm:text-3xl font-bold text-white font-serif mt-1 mb-5 pr-12">${c.title[L]}</h3>
+        <div class="mb-6 rounded-xl border border-slate-800 bg-surface-900/60 p-4">
+          <p class="text-xs font-mono uppercase tracking-widest text-brand-300">${LBL.role[li]}</p>
+          <p class="text-sm text-slate-200 leading-relaxed mt-1">${c.role[L]}</p>
+          <p class="text-xs font-mono uppercase tracking-widest text-brand-300 mt-4 mb-2">${LBL.tools[li]}</p>
+          <div class="flex flex-wrap gap-2">${c.tools.map(t=>`<span class="rounded-full border border-slate-700 bg-surface-950 px-3 py-1 text-xs text-slate-200">${t}</span>`).join('')}</div>
+        </div><div class="space-y-5">`;
       ['challenge','strategy','execution','results'].forEach(s=>{
         h+=`<div class="flex gap-4"><div class="shrink-0 w-9 h-9 rounded-lg bg-surface-900 border border-slate-700 text-brand-400 flex items-center justify-center"><i data-lucide="${LBL[s][2]}" class="w-4 h-4"></i></div>
           <div><p class="text-xs font-mono uppercase tracking-widest text-brand-300">${LBL[s][li]}</p><p class="text-sm text-slate-300 leading-relaxed mt-1">${c[s][L]}</p></div></div>`;
       });
       h+=`</div><p class="text-xs font-mono uppercase tracking-widest text-brand-300 mt-7 mb-3">${LBL.evidence[li]}</p><div class="grid gap-4">`;
-      c.evidence.forEach(e=>{ h+=`<figure><img src="${e.src}" alt="${e.alt}" class="w-full max-h-[420px] object-contain rounded-xl border border-slate-800 bg-surface-950"><figcaption class="text-xs text-slate-400 mt-2">${e.cap[L]}</figcaption></figure>`; });
+      c.evidence.forEach(e=>{ h+=`<figure><img src="${e.src}" alt="${e.alt}" ${e.optional?`onerror="this.closest('figure').remove()"`:''} class="w-full max-h-[420px] object-contain rounded-xl border border-slate-800 bg-surface-950"><figcaption class="text-xs text-slate-400 mt-2">${e.cap[L]}</figcaption></figure>`; });
       h+='</div>';
       document.getElementById('case-body').innerHTML=h;
-      const m=document.getElementById('case-modal'); m.classList.remove('hidden'); m.classList.add('block');
-      document.body.classList.add('modal-open'); lucide.createIcons();
+      lucide.createIcons();
+      openModal(document.getElementById('case-modal'));
     }
-    function closeCase(){ currentCase=null; const m=document.getElementById('case-modal'); m.classList.add('hidden'); m.classList.remove('block'); document.body.classList.remove('modal-open'); }
+    function closeCase(){ currentCase=null; closeModal(document.getElementById('case-modal')); }
 
     /* ---------- Lightbox ---------- */
     const neelumImages = [
-      { src:"neelam1.JPG", caption:"Neelum Valley mountain pass" },
-      { src:"neelam2.jpg", caption:"Expedition view" },
-      { src:"neelam3.JPG", caption:"River basin" },
-      { src:"neelam4.jpg", caption:"High-altitude landscape" },
-      { src:"neelam5.JPG", caption:"Ascent route" }
+      { src:"neelam1.JPG", caption:"Neelum Valley mountain pass", alt:"Mountain pass trail in Neelum Valley, Pakistan" },
+      { src:"neelam2.jpg", caption:"Expedition view", alt:"Expedition view in Neelum Valley" },
+      { src:"neelam3.JPG", caption:"River basin", alt:"River basin in Neelum Valley" },
+      { src:"neelam4.jpg", caption:"High-altitude landscape", alt:"High-altitude landscape in Neelum Valley" },
+      { src:"neelam5.JPG", caption:"Ascent route", alt:"Ascent route in Neelum Valley" }
     ];
     let currentGallery=[], currentSlide=0, isGallery=false;
-    function showLB(){ const m=document.getElementById('lightbox-modal'); m.classList.remove('hidden'); m.classList.add('flex'); document.body.classList.add('modal-open'); }
+    function showLB(){ openModal(document.getElementById('lightbox-modal')); }
     function openLightboxGallery(i,arr){ isGallery=true; currentGallery=arr; currentSlide=i; lbNav(true); updateLightbox(); showLB(); }
-    function openLightboxArtifact(src,cap){ isGallery=false; lbNav(false); const im=document.getElementById('lightbox-img'); im.src=src; im.alt=cap; document.getElementById('lightbox-caption').textContent=cap; showLB(); }
+    function openLightboxArtifact(src,cap,alt){ isGallery=false; lbNav(false); const im=document.getElementById('lightbox-img'); im.src=src; im.alt=alt||cap; document.getElementById('lightbox-caption').textContent=cap; showLB(); }
     function lbNav(v){ document.getElementById('lb-prev').style.display=v?'block':'none'; document.getElementById('lb-next').style.display=v?'block':'none'; }
-    function closeLightbox(){ const m=document.getElementById('lightbox-modal'); m.classList.add('hidden'); m.classList.remove('flex'); document.body.classList.remove('modal-open'); }
+    function closeLightbox(){ closeModal(document.getElementById('lightbox-modal')); }
     function nextSlide(){ if(isGallery){ currentSlide=(currentSlide+1)%currentGallery.length; updateLightbox(); } }
     function prevSlide(){ if(isGallery){ currentSlide=(currentSlide-1+currentGallery.length)%currentGallery.length; updateLightbox(); } }
-    function updateLightbox(){ const im=document.getElementById('lightbox-img'); im.src=currentGallery[currentSlide].src; im.alt=currentGallery[currentSlide].caption; document.getElementById('lightbox-caption').textContent=currentGallery[currentSlide].caption; }
-    window.addEventListener('keydown',e=>{
-      if(e.key==='Escape'){ closeLightbox(); closeCase(); }
-      if(!document.getElementById('lightbox-modal').classList.contains('hidden')){ if(e.key==='ArrowRight') nextSlide(); if(e.key==='ArrowLeft') prevSlide(); }
-    });
+    function updateLightbox(){ const it=currentGallery[currentSlide], im=document.getElementById('lightbox-img'); im.src=it.src; im.alt=it.alt||it.caption; document.getElementById('lightbox-caption').textContent=it.caption; }
     document.getElementById('lightbox-modal').addEventListener('click',e=>{ if(e.target.id==='lightbox-modal') closeLightbox(); });
     document.getElementById('case-modal').addEventListener('click',e=>{ if(e.target.id==='case-modal' || e.target.parentElement.id==='case-modal') closeCase(); });
     let tx=0; const lbm=document.getElementById('lightbox-modal');
     lbm.addEventListener('touchstart',e=>{ tx=e.changedTouches[0].clientX; },{passive:true});
     lbm.addEventListener('touchend',e=>{ const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50){ dx<0?nextSlide():prevSlide(); } },{passive:true});
 
-    /* ---------- Audio (muted by default, click to play) ---------- */
+    /* ---------- Audio (off by default; preference remembered) ---------- */
     let isPlaying=false;
+    function setAudioUI(on){
+      const b=document.getElementById('sound-btn'), ic=document.getElementById('sound-icon');
+      ic.setAttribute('data-lucide', on?'volume-2':'volume-x');
+      b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', 'Toggle background music ('+(on?'on':'off')+')');
+      lucide.createIcons();
+    }
     function toggleAudio(){
-      const a=document.getElementById('bg-audio'), b=document.getElementById('sound-btn'), ic=document.getElementById('sound-icon');
-      if(!isPlaying){ a.volume=.35; a.play().then(()=>{ isPlaying=true; ic.setAttribute('data-lucide','volume-2'); b.setAttribute('aria-pressed','true'); b.setAttribute('aria-label','Toggle background music (on)'); lucide.createIcons(); }).catch(()=>{}); }
-      else { a.pause(); isPlaying=false; ic.setAttribute('data-lucide','volume-x'); b.setAttribute('aria-pressed','false'); b.setAttribute('aria-label','Toggle background music (off)'); lucide.createIcons(); }
+      const a=document.getElementById('bg-audio');
+      if(!isPlaying){
+        a.volume=.35;
+        a.play().then(()=>{ isPlaying=true; setAudioUI(true); try{ localStorage.setItem('audio','on'); }catch(e){} }).catch(()=>{});
+      } else {
+        a.pause(); isPlaying=false; setAudioUI(false); try{ localStorage.setItem('audio','off'); }catch(e){}
+      }
+    }
+    function armAudioResume(){
+      let saved=null; try{ saved=localStorage.getItem('audio'); }catch(e){}
+      if(saved!=='on') return;
+      const cleanup=()=>{ document.removeEventListener('pointerdown',go,true); document.removeEventListener('keydown',go,true); };
+      function go(e){
+        cleanup();
+        if(e.target && e.target.closest && e.target.closest('#sound-btn')) return; // the click itself will toggle
+        if(!isPlaying) toggleAudio();
+      }
+      document.addEventListener('pointerdown',go,true); document.addEventListener('keydown',go,true);
     }
 
     /* ---------- Page init ---------- */
     document.addEventListener('DOMContentLoaded',()=>{
       lucide.createIcons();
+      try{ if(localStorage.getItem('lang')==='de'){ isGerman=true; applyLang(); } }catch(e){}
+      armAudioResume();
+
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
 
-      // Mobile menu
       const mb=document.getElementById('menu-btn'), mm=document.getElementById('mobile-menu');
       mb.addEventListener('click',()=>{ const o=mm.classList.toggle('hidden'); mb.setAttribute('aria-expanded', String(!o)); });
       mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.add('hidden')));
 
-      // Scroll progress
       const bar=document.getElementById('scroll-progress');
       const onScroll=()=>{ const h=document.documentElement.scrollHeight-document.documentElement.clientHeight; bar.style.width=(h>0? (document.documentElement.scrollTop/h*100):0)+'%'; };
       window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
-      // Reveal + counters + active nav
       const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:.12});
       document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
@@ -734,17 +880,14 @@
       const nio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.toggle('text-brand-400', l.dataset.nav===e.target.id)); } }),{rootMargin:'-40% 0px -55% 0px'});
       ['about','flightpath','journey','evidence'].forEach(id=>{ const s=document.getElementById(id); if(s) nio.observe(s); });
 
-      // Card spotlight
       document.addEventListener('pointermove',e=>{ const c=e.target.closest && e.target.closest('.card-spotlight'); if(c){ const r=c.getBoundingClientRect(); c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px'); } });
 
-      // Hero tilt
       const tilt=document.getElementById('tilt');
       if(fine && !reduced){
         tilt.addEventListener('pointermove',e=>{ const r=tilt.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; tilt.style.transform=`rotateY(${x*12}deg) rotateX(${-y*12}deg)`; });
         tilt.addEventListener('pointerleave',()=>{ tilt.style.transform=''; });
       }
 
-      // Water ripple (desktop only, runs only while ripples exist)
       if(fine && !reduced){
         const cv=document.getElementById('water-canvas'), cx=cv.getContext('2d'); let rp=[], running=false;
         const rs=()=>{ cv.width=innerWidth; cv.height=innerHeight; }; addEventListener('resize',rs); rs();
@@ -754,7 +897,6 @@
         addEventListener('mousemove',e=>{ if(Math.random()>.7){ rp.push({x:e.clientX,y:e.clientY,radius:2,max:Math.random()*30+20,alpha:.35,speed:Math.random()*1.5+.5}); if(!running){ running=true; requestAnimationFrame(loop); } } });
       }
 
-      // Lazy-init heavy visuals when near the viewport
       const lazy=(id,fn)=>{ const el=document.getElementById(id); let done=false; const o=new IntersectionObserver(es=>{ if(es[0].isIntersecting&&!done){ done=true; fn(); o.disconnect(); } },{rootMargin:'400px'}); o.observe(el); };
       lazy('flightpath',initMap);
       lazy('mindmap',initGraph);
@@ -794,10 +936,9 @@
 
         const P=[proj(JH),proj(IS),proj(WI)];
         const showLabels=W>=720;
-        const badgeOff=[[30,28],[30,-28],[0,34]];     // Jhelum, Islamabad, Wildau
+        const badgeOff=[[30,28],[30,-28],[0,34]];
         const names=['Jhelum, PK','Islamabad, PK','Wildau / Berlin, DE'];
 
-        // Wildau pulse
         svg.append('circle').attr('cx',P[2][0]).attr('cy',P[2][1]).attr('r',7).attr('fill','none').attr('stroke','#fb923c').attr('stroke-width',2).attr('class','pulse-ring');
 
         P.forEach((p,i)=>{
@@ -839,7 +980,6 @@
       new IntersectionObserver(es=>{ S.visible=es[0].isIntersecting; },{threshold:.25}).observe(wrap);
       document.getElementById('replay-btn').addEventListener('click',()=>{ S.t=0; S.pause=0; update(); });
 
-      // Sync step cards <-> map badges
       document.querySelectorAll('.step-card').forEach(c=>{
         const on=()=>{ const b=wrap.querySelectorAll('.badge')[+c.dataset.step]; if(b) b.classList.add('active'); };
         const off=()=>wrap.querySelectorAll('.badge').forEach(b=>b.classList.remove('active'));
@@ -919,7 +1059,7 @@
             link.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
             node.attr('transform',d=>`translate(${d.x},${d.y})`);
           });
-        sim.force('link',d3.forceLink(links).id(d=>d.id).strength(0).distance(0)); // resolves id refs only
+        sim.force('link',d3.forceLink(links).id(d=>d.id).strength(0).distance(0));
 
         node.call(d3.drag()
           .on('start',(e,d)=>{ if(!e.active) sim.alphaTarget(.3).restart(); d.fx=d.x; d.fy=d.y; })
